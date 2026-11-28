@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Security &amp; credentials · Orthanc</title>
+  <meta name="description" content="How Orthanc stores your Foundry token, what it connects to, how installs are verified, and how to report a vulnerability.">
+  <meta property="og:title" content="Security &amp; credentials · Orthanc">
+  <meta property="og:description" content="How Orthanc stores your Foundry token, what it connects to, how installs are verified, and how to report a vulnerability.">
+  <meta property="og:url" content="https://orthanc.sh/security/">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead"><div class="wrap">
+    <a class="brand" href="/">orthanc.sh</a>
+    <nav class="nav" aria-label="Primary"><a href="/#demo">Demo</a><a href="/#install">Install</a><a href="/changelog/">Changelog</a><a href="/security/" aria-current="page">Security</a><a href="https://github.com/zaycruz/orthanc">GitHub</a></nav>
+  </div></header>
+  <main id="main" class="wrap">
+
+<section id="security" class="changelog-page">
+  <div class="part"><span>ORT-05</span>Security &amp; credentials</div>
+  <div class="head"><h1>Security &amp; credentials</h1><p>What Orthanc does with your Foundry token and your network, stated from the shipped binary and installer. Current as of v0.7.14.</p></div>
+  <div class="rows">
+    <div class="row"><div class="row-head"><h3>Where the token is stored</h3><p>Once per profile, in the operating system's credential store.</p></div>
+      <div>
+        <p>On macOS the token goes in the Keychain. On Linux it goes in the Secret Service. On a headless Linux host with no Secret Service, Orthanc falls back to a file. Set <code>ORTHANC_CREDENTIAL_STORE</code> to choose the store.</p>
+        <div class="cmd"><pre><code>~/.config/foundry/orthanc-credentials.json   # mode 0600, in a 0700 directory
+~/.config/foundry/profiles.json              # profile names and the default; no token</code></pre></div>
+        <p class="note">The file fallback holds the token as plain JSON, protected by file permissions only. It is not encrypted. On a shared or untrusted host, use a token with narrow scope or the short-lived tokens below.</p>
+      </div></div>
+    <div class="row"><div class="row-head"><h3>How the token gets in, and out</h3><p>Out of band, and never in command arguments.</p></div>
+      <div>
+        <p><code>orthanc onboarding</code> reads the token from a prompt, from <code>FOUNDRY_TOKEN</code>, or from stdin with <code>--token-stdin</code>. Tokens do not enter argv, logs, or command output. <code>orthanc auth delete</code> and <code>orthanc configure delete</code> remove a stored token.</p>
+        <p><code>orthanc auth mint</code> exchanges an OAuth client profile for a short-lived bearer token and hands it to one place: a command you run with <code>--exec</code>, a new 0600 file with <code>--env-file</code>, or the terminal with <code>--print</code>. <code>--print</code> is refused under <code>--agent</code>, and the result reports host, scopes and expiry, never the token. Agents are not meant to handle tokens: store the token in a terminal, then let the agent use the profile.</p>
+        <div class="cmd"><pre><code>orthanc configure profile set PROFILE --read-only   # refuse every write on this profile
+orthanc auth mint --exec -- orthanc verify          # short-lived token for one command</code></pre><button class="copy" type="button" data-copy>Copy</button></div>
+      </div></div>
+    <div class="row"><div class="row-head"><h3>Limits on what an agent can change</h3><p>Plan first, then apply.</p></div>
+      <div>
+        <p>Every command that changes Foundry prints the exact request as a plan and sends nothing until you add <code>--apply</code>. A profile marked read-only refuses every write before credentials load and before any request, while reads, plans and local commands still run. Writes that cannot be undone also need <code>--yes</code>.</p>
+      </div></div>
+    <div class="row"><div class="row-head"><h3>Network calls</h3><p>Where Orthanc connects, by command.</p></div>
+      <div>
+        <details class="manual" open>
+          <summary>Hosts contacted</summary>
+          <table>
+            <thead><tr><th>Destination</th><th>When</th><th>What is sent</th></tr></thead>
+            <tbody>
+              <tr><td>The Foundry host of your profile</td><td>Every command that reads or changes Foundry, and <code>verify</code></td><td>Requests with your token, to that host only</td></tr>
+              <tr><td>Your OAuth token endpoint</td><td><code>auth mint</code></td><td>A token request for the OAuth client profile you configured</td></tr>
+              <tr><td>github.com, api.github.com, and GitHub's release asset hosts</td><td><code>orthanc update</code>, and the installer</td><td>Release lookups and archive downloads. <code>update</code> reads no profile and sends no Foundry token</td></tr>
+              <tr><td>palantir.com/docs</td><td><code>orthanc docs</code></td><td>Fetches Palantir's public documentation pages</td></tr>
+            </tbody>
+          </table>
+        </details>
+        <p class="note">Local commands such as <code>version</code>, <code>hello</code>, <code>capabilities</code> and <code>agent-manifest</code> make no Foundry call. <code>hello</code> prints <code>ok</code> to check that the binary runs.</p>
+        <!-- TODO(zay): confirm this table against the source (any other host, proxy handling, and whether `update` or `docs` ever sends anything beyond the request itself). Not verified from source by the author of this page; it comes from `orthanc <cmd> --help` and the strings in the v0.7.14 binary. -->
+      </div></div>
+    <div class="row"><div class="row-head"><h3>Telemetry</h3><p>What the installer and updater send.</p></div>
+      <div>
+        <p>The installer downloads the archive and its checksum from GitHub and sends nothing else. <code>orthanc update</code> contacts only GitHub, as above.</p>
+        <!-- TODO(zay): add a no-telemetry statement here only once you confirm from source that the binary sends no usage, crash or analytics data to anyone. A scan of the v0.7.14 binary found no analytics or crash-reporting endpoint, but the source is private and that is not proof. -->
+      </div></div>
+    <div class="row"><div class="row-head"><h3>Install integrity</h3><p>SHA-256 on every download.</p></div>
+      <div>
+        <p>The installer downloads the release archive and its <code>.sha256</code> file over HTTPS from GitHub Releases, checks the archive with <code>shasum</code> or <code>sha256sum</code>, and stops if neither tool exists or the check fails. It needs no administrator rights and installs to <code>~/.local/bin</code>. On macOS it also signs the binary locally so Keychain access survives.</p>
+        <p><code>orthanc update --apply</code> checks the SHA-256 from the same release, runs the new binary's <code>version</code>, keeps the old binary as <code>orthanc.bak-VERSION</code>, and rolls back if the new binary fails to run.</p>
+        <p class="note">The checksum is published next to the archive, so it catches corrupted or truncated downloads. It is not an independent signature from the publisher. To inspect the installer before running it, download it first: <code>curl -fsSLo /tmp/orthanc-install.sh https://github.com/zaycruz/orthanc/releases/latest/download/install.sh</code>. The manual download steps are in the <a href="/#install">install section</a>.</p>
+      </div></div>
+    <div class="row"><div class="row-head"><h3>Closed source</h3><p>What you can and cannot inspect.</p></div>
+      <div>
+        <p>Orthanc is proprietary software distributed as compiled binaries under the <a href="https://github.com/zaycruz/orthanc/blob/main/LICENSE" rel="noopener">license</a> in each archive. You cannot read the source. You can watch its network traffic, run it with a read-only profile, and give it a token that has only the access the job needs.</p>
+      </div></div>
+    <div class="row"><div class="row-head"><h3>Report a vulnerability</h3><p>Privately, by email.</p></div>
+      <div>
+        <p>Email <a href="mailto:zay@zapgroupllc.com">zay@zapgroupllc.com</a> with the output of <code>orthanc version</code>, your platform, and the steps to reproduce. Please do not include a real token or customer data, and please do not open a public issue for a vulnerability.</p>
+      </div></div>
+  </div>
+</section>
+
+  </main>
+  <footer><div class="wrap">
+    <p>Orthanc is proprietary software distributed as compiled binaries under the <a href="https://github.com/zaycruz/orthanc/blob/main/LICENSE" rel="noopener">license</a> in each archive. Palantir and Foundry are trademarks of Palantir Technologies Inc. Not affiliated.</p>
+    <nav aria-label="Footer"><a href="/security/">Security</a><a href="https://github.com/zaycruz/orthanc" rel="noopener">GitHub</a><a href="https://github.com/zaycruz/orthanc/releases" rel="noopener">Releases</a><a href="https://github.com/zaycruz/orthanc/issues" rel="noopener">Issues</a></nav>
+  </div></footer>
+  <script src="/site.js" defer></script>
+</body>
+</html>
