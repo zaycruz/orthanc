@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://orthanc.sh/</loc>
+  </url>
+  <url>
+    <loc>https://orthanc.sh/docs/</loc>
+  </url>
+  <url>
+    <loc>https://orthanc.sh/changelog/</loc>
+  </url>
+  <url>
+    <loc>https://orthanc.sh/security/</loc>
+  </url>
+  <url>
+    <loc>https://orthanc.sh/llms.txt</loc>
+  </url>
+  <url>
+    <loc>https://orthanc.sh/llms-full.txt</loc>
+  </url>
+  <url>
+    <loc>https://orthanc.sh/agent-manifest.json</loc>
+  </url>
+</urlset>
