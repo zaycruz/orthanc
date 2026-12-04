@@ -5,9 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Security &amp; credentials · Orthanc</title>
   <meta name="description" content="How Orthanc stores your Foundry token, what it connects to, how installs are verified, and how to report a vulnerability.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Orthanc">
   <meta property="og:title" content="Security &amp; credentials · Orthanc">
   <meta property="og:description" content="How Orthanc stores your Foundry token, what it connects to, how installs are verified, and how to report a vulnerability.">
   <meta property="og:url" content="https://orthanc.sh/security/">
+  <meta property="og:image" content="https://orthanc.sh/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Orthanc: a Foundry CLI built for agents. 572 commands, plan-first writes, v0.7.19.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Security &amp; credentials · Orthanc">
+  <meta name="twitter:description" content="How Orthanc stores your Foundry token, what it connects to, how installs are verified, and how to report a vulnerability.">
+  <meta name="twitter:image" content="https://orthanc.sh/assets/og.png">
+  <meta name="twitter:image:alt" content="Orthanc: a Foundry CLI built for agents. 572 commands, plan-first writes, v0.7.19.">
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/style.css">
@@ -16,13 +27,13 @@
   <a class="skip" href="#main">Skip to content</a>
   <header class="masthead"><div class="wrap">
     <a class="brand" href="/">orthanc.sh</a>
-    <nav class="nav" aria-label="Primary"><a href="/#demo">Demo</a><a href="/#install">Install</a><a href="/docs/">Docs</a><a href="/changelog/">Changelog</a><a href="/security/" aria-current="page">Security</a><a href="https://github.com/zaycruz/orthanc">GitHub</a></nav>
+    <nav class="nav" aria-label="Primary"><a href="/#demo">Demo</a><a href="/#install">Install</a><a href="/docs/">Docs</a><a href="/compare/">Compare</a><a href="/changelog/">Changelog</a><a href="/security/" aria-current="page">Security</a><a href="https://github.com/zaycruz/orthanc">GitHub</a></nav>
   </div></header>
   <main id="main" class="wrap">
 
 <section id="security" class="changelog-page">
   <div class="part"><span>ORT-05</span>Security &amp; credentials</div>
-  <div class="head"><h1>Security &amp; credentials</h1><p>What Orthanc does with your Foundry token and your network, stated from the shipped binary and installer. Current as of v0.7.14.</p></div>
+  <div class="head"><h1>Security &amp; credentials</h1><p>What Orthanc does with your Foundry token and your network, stated from the shipped binary and installer. Current as of v0.7.19.</p></div>
   <div class="rows">
     <div class="row"><div class="row-head"><h3>Where the token is stored</h3><p>Once per profile, in the operating system's credential store.</p></div>
       <div>
@@ -52,17 +63,19 @@ orthanc auth mint --exec -- orthanc verify          # short-lived token for one 
               <tr><td>The Foundry host of your profile</td><td>Every command that reads or changes Foundry, and <code>verify</code></td><td>Requests with your token, to that host only</td></tr>
               <tr><td>Your OAuth token endpoint</td><td><code>auth mint</code></td><td>A token request for the OAuth client profile you configured</td></tr>
               <tr><td>github.com, api.github.com, and GitHub's release asset hosts</td><td><code>orthanc update</code>, and the installer</td><td>Release lookups and archive downloads. <code>update</code> reads no profile and sends no Foundry token</td></tr>
-              <tr><td>palantir.com/docs</td><td><code>orthanc docs</code></td><td>Fetches Palantir's public documentation pages</td></tr>
+              <tr><td>palantir.com/docs</td><td><code>orthanc docs</code> (topic bundles, <code>search</code>, <code>page</code>, <code>summaries</code>)</td><td>Fetches Palantir's public documentation pages. <code>docs platform-sdk</code> reads the API reference of your own stack, from your Foundry host, with your profile</td></tr>
+              <tr><td>Your Artifacts repository on Foundry, through your local <code>docker</code></td><td><code>artifacts docker push</code></td><td>Runs <code>docker login</code> and a push with a token scoped to that repository. The token goes to <code>docker</code> on stdin and a throwaway Docker config, never argv or output</td></tr>
+              <tr><td>Whatever your local <code>claude</code> CLI contacts</td><td><code>orthanc update --plugin</code> only</td><td>Orthanc runs <code>claude plugin marketplace update</code> and <code>claude plugin update foundry@claude-foundry</code> and sends nothing itself. Without <code>--plugin</code>, Orthanc does not run <code>claude</code></td></tr>
             </tbody>
           </table>
         </details>
-        <p class="note">Local commands such as <code>version</code>, <code>hello</code>, <code>capabilities</code> and <code>agent-manifest</code> make no Foundry call. <code>hello</code> prints <code>ok</code> to check that the binary runs.</p>
-        <!-- TODO(zay): confirm this table against the source (any other host, proxy handling, and whether `update` or `docs` ever sends anything beyond the request itself). Not verified from source by the author of this page; it comes from `orthanc <cmd> --help` and the strings in the v0.7.14 binary. -->
+        <p class="note">Local commands such as <code>version</code>, <code>hello</code>, <code>capabilities</code> and <code>agent-manifest</code> make no Foundry call. <code>hello</code> checks that the binary runs.</p>
+        <!-- TODO(zay): confirm this table against the source (any other host, proxy handling, and whether `update` or `docs` ever sends anything beyond the request itself). Not verified from source by the author of this page; it comes from `orthanc <cmd> --help` and the strings in the v0.7.14 binary. Re-checked against the v0.7.19 binary (strings scan: only github.com, api.github.com and palantir.com URLs; `--help` for update, auth, onboarding, docs, artifacts) and the v0.7.15 to v0.7.19 changelog: no new external host and no credential-store change. Still unverified: the registry host that `artifacts docker push` pushes to (the push-token request goes through the Foundry API at `/artifacts/api/admin/container-registry`) and what `docker` itself contacts. -->
       </div></div>
     <div class="row"><div class="row-head"><h3>Telemetry</h3><p>What the installer and updater send.</p></div>
       <div>
         <p>The installer downloads the archive and its checksum from GitHub and sends nothing else. <code>orthanc update</code> contacts only GitHub, as above.</p>
-        <!-- TODO(zay): add a no-telemetry statement here only once you confirm from source that the binary sends no usage, crash or analytics data to anyone. A scan of the v0.7.14 binary found no analytics or crash-reporting endpoint, but the source is private and that is not proof. -->
+        <!-- TODO(zay): add a no-telemetry statement here only once you confirm from source that the binary sends no usage, crash or analytics data to anyone. A scan of the v0.7.14 and v0.7.19 binaries found no analytics or crash-reporting endpoint, but the source is private and that is not proof. -->
       </div></div>
     <div class="row"><div class="row-head"><h3>Install integrity</h3><p>SHA-256 on every download.</p></div>
       <div>
@@ -84,7 +97,7 @@ orthanc auth mint --exec -- orthanc verify          # short-lived token for one 
   </main>
   <footer><div class="wrap">
     <p>Orthanc is proprietary software distributed as compiled binaries under the <a href="https://github.com/zaycruz/orthanc/blob/main/LICENSE" rel="noopener">license</a> in each archive. Palantir and Foundry are trademarks of Palantir Technologies Inc. Not affiliated.</p>
-    <nav aria-label="Footer"><a href="/docs/">Docs</a><a href="/security/">Security</a><a href="https://github.com/zaycruz/orthanc" rel="noopener">GitHub</a><a href="https://github.com/zaycruz/orthanc/releases" rel="noopener">Releases</a><a href="https://github.com/zaycruz/orthanc/issues" rel="noopener">Issues</a></nav>
+    <nav aria-label="Footer"><a href="/docs/">Docs</a><a href="/compare/">Compare</a><a href="/security/">Security</a><a href="https://github.com/zaycruz/orthanc" rel="noopener">GitHub</a><a href="https://github.com/zaycruz/orthanc/releases" rel="noopener">Releases</a><a href="https://github.com/zaycruz/orthanc/issues" rel="noopener">Issues</a></nav>
   </div></footer>
   <script src="/site.js" defer></script>
 </body>

@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Compare &amp; FAQ · Orthanc</title>
+  <meta name="description" content="How Orthanc compares with Palantir MCP, Ontology MCP, the Foundry Platform SDK, OSDK and pltr-cli, plus answers on licensing, data flow, platforms and trying it without Foundry.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Orthanc">
+  <meta property="og:title" content="Compare &amp; FAQ · Orthanc">
+  <meta property="og:description" content="How Orthanc compares with Palantir MCP, Ontology MCP, the Foundry Platform SDK, OSDK and pltr-cli, plus answers on licensing, data flow, platforms and trying it without Foundry.">
+  <meta property="og:url" content="https://orthanc.sh/compare/">
+  <meta property="og:image" content="https://orthanc.sh/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Orthanc: a Foundry CLI built for agents. 572 commands, plan-first writes, v0.7.19.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Compare &amp; FAQ · Orthanc">
+  <meta name="twitter:description" content="How Orthanc compares with Palantir MCP, Ontology MCP, the Foundry Platform SDK, OSDK and pltr-cli, plus answers on licensing, data flow, platforms and trying it without Foundry.">
+  <meta name="twitter:image" content="https://orthanc.sh/assets/og.png">
+  <meta name="twitter:image:alt" content="Orthanc: a Foundry CLI built for agents. 572 commands, plan-first writes, v0.7.19.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead"><div class="wrap">
+    <a class="brand" href="/">orthanc.sh</a>
+    <nav class="nav" aria-label="Primary"><a href="/#demo">Demo</a><a href="/#install">Install</a><a href="/docs/">Docs</a><a href="/compare/" aria-current="page">Compare</a><a href="/changelog/">Changelog</a><a href="/security/">Security</a><a href="https://github.com/zaycruz/orthanc">GitHub</a></nav>
+  </div></header>
+  <main id="main" class="wrap">
+
+<section id="compare" class="changelog-page">
+  <div class="part"><span>ORT-06</span>Compare &amp; FAQ</div>
+  <div class="head"><h1>Orthanc and the other Foundry tools</h1><p>What each one is, what it is good at, and where Orthanc fits. Checked against each project's README and Palantir's documentation on Dec 4, 2026.</p></div>
+
+  <p class="lede">These tools overlap less than they seem to. Most teams will use more than one. Orthanc is for operating a Foundry stack from a terminal or an agent with every write shown as a plan first. It is not a replacement for the SDKs you build applications with.</p>
+
+  <div class="manual compare-table" style="margin-top:28px">
+    <div class="compare-scroll">
+    <table>
+      <thead><tr><th>Tool</th><th>What it is</th><th>License</th><th>Runs on</th><th>How writes are handled</th><th>Best for</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Orthanc</th><td>A command-line interface for Foundry: 572 commands, with <code>--agent</code> returning one JSON envelope.</td><td>Proprietary. Official binaries may be downloaded and used; no source.</td><td>One Rust binary. No Node or Python runtime.</td><td>Every command that changes Foundry prints the request as a plan and sends nothing until <code>--apply</code>. Profiles can be marked read-only.</td><td>Operating a stack end to end from a shell, a script or a coding agent.</td></tr>
+        <tr><th scope="row"><a href="https://github.com/palantir/palantir-mcp" rel="noopener">Palantir MCP</a></th><td>An MCP server for AI IDEs and agents. The open-source wrapper downloads and runs Palantir's <code>@palantir/mcp</code> package from your Foundry environment.</td><td>MIT (the wrapper).</td><td>Node.js 18 or later. Token or OAuth sign-in.</td><td>Per Palantir's documentation it can change ontology types but cannot write ontology data. Its tools are Palantir's; the wrapper README does not describe a plan step.</td><td>Building ontology, OSDK apps and transforms in an MCP-capable editor, with Palantir-supplied context.</td></tr>
+        <tr><th scope="row"><a href="https://www.palantir.com/docs/foundry/ontology-mcp/overview/" rel="noopener">Ontology MCP</a></th><td>A Foundry feature: a Developer Console application exposes its object types, action types and query functions as MCP tools for outside agents.</td><td>Part of Foundry, not a separate download.</td><td>Hosted by your Foundry stack.</td><td>Agents read objects and run the actions you exposed, limited by application restrictions and the signed-in user's permissions.</td><td>Letting an outside agent use production ontology data through a controlled set of actions.</td></tr>
+        <tr><th scope="row"><a href="https://github.com/palantir/foundry-platform-python" rel="noopener">Foundry Platform SDK</a></th><td>Palantir's official client libraries for the Foundry API. Python is at <code>palantir/foundry-platform-python</code>.</td><td>Apache-2.0 (Python).</td><td>Your code, in Python or TypeScript.</td><td>Whatever your code does. The SDK has no plan step.</td><td>Services, jobs and apps that call Foundry from code.</td></tr>
+        <tr><th scope="row"><a href="https://github.com/palantir/osdk-ts" rel="noopener">OSDK</a> (Ontology SDK)</th><td>Typed clients for your own ontology's objects and actions, generated from a Developer Console application. The TypeScript libraries are <code>@osdk/client</code> and related packages.</td><td>Apache-2.0 (<code>@osdk/client</code> on npm).</td><td>Your application. Node 18.19 or later for TypeScript.</td><td>Your application calls the actions you included in the SDK.</td><td>Applications that read and write the ontology.</td></tr>
+        <tr><th scope="row"><a href="https://github.com/anjor/pltr-cli" rel="noopener">pltr-cli</a></th><td>A third-party open-source CLI built on the Foundry Platform SDK, with curated commands and a generated <code>pltr api</code> command for every SDK method.</td><td>MIT.</td><td>Python 3.10 or later, from <code>uv tool install pltr-cli</code> or <code>pip</code>.</td><td>Destructive commands ask for confirmation; <code>--yes</code> skips it, and in JSON mode they fail without it. The README does not describe a plan-first mode.</td><td>An open-source CLI with the SDK's full surface, or when you want to read and change the source.</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+  <p class="note">Orthanc's own numbers come from <a href="/docs/">the command reference</a>. Other projects change; check their repositories for current details. Orthanc is not affiliated with Palantir or the authors of these projects.</p>
+
+  <div class="rows" style="margin-top:40px">
+    <div class="row"><div class="row-head"><h3>Choose Orthanc when</h3><p>The job is operating Foundry.</p></div>
+      <div>
+        <ul class="plain">
+          <li>An agent or script needs to create and change Foundry resources, and a person should read the exact request before it is sent.</li>
+          <li>You want one binary with no Node or Python runtime to install on a laptop, a CI runner or an agent's computer.</li>
+          <li>You want JSON output with typed errors and exit codes that an agent can parse the same way for every command.</li>
+        </ul>
+      </div></div>
+    <div class="row"><div class="row-head"><h3>Choose something else when</h3><p>Orthanc is the wrong tool.</p></div>
+      <div>
+        <ul class="plain">
+          <li>You need to read or modify the source of the tool you run: use pltr-cli, Palantir MCP's wrapper, or the SDKs.</li>
+          <li>You are building an application: use the Platform SDK or OSDK. Orthanc can show SDK context with <code>orthanc osdk</code> and manage Developer Console applications with <code>orthanc dev-console</code>, but it does not replace the SDK in your code.</li>
+          <li>You want your editor's agent to receive Palantir-curated context while it builds: Palantir MCP is made for that.</li>
+          <li>You want an outside agent to act on production ontology data through a fixed set of actions: that is Ontology MCP. Orthanc can inspect and toggle it for an application with <code>orthanc dev-console mcp get|enable|disable</code>.</li>
+        </ul>
+      </div></div>
+    <div class="row"><div class="row-head"><h3>Using them together</h3><p>They do not conflict.</p></div>
+      <div>
+        <p>Palantir MCP can supply editor context while Orthanc, called by the same agent, does the plan-first changes. The <a href="https://github.com/zaycruz/claude-foundry" rel="noopener">claude-foundry</a> and <a href="https://github.com/zaycruz/orthanc-cursor" rel="noopener">orthanc-cursor</a> plugins connect Orthanc to Claude Code and to Grok Bots and Cursor. Both are MIT-licensed and require you to install Orthanc yourself.</p>
+      </div></div>
+    <div class="row"><div class="row-head"><h3>Sources</h3><p>Where the table comes from.</p></div>
+      <div>
+        <ul class="plain">
+          <li><a href="https://github.com/palantir/palantir-mcp" rel="noopener">palantir/palantir-mcp README</a> and Palantir's <a href="https://www.palantir.com/docs/foundry/palantir-mcp/overview/" rel="noopener">Palantir MCP overview</a>.</li>
+          <li>Palantir's <a href="https://www.palantir.com/docs/foundry/ontology-mcp/overview/" rel="noopener">Ontology MCP overview</a>.</li>
+          <li><a href="https://github.com/palantir/foundry-platform-python" rel="noopener">palantir/foundry-platform-python</a> and <a href="https://github.com/palantir/osdk-ts" rel="noopener">palantir/osdk-ts</a>.</li>
+          <li><a href="https://github.com/anjor/pltr-cli" rel="noopener">anjor/pltr-cli README</a> and its <code>pyproject.toml</code>.</li>
+          <li>Orthanc: <a href="/docs/">command reference</a>, <a href="/security/">security page</a> and the <a href="https://github.com/zaycruz/orthanc/blob/main/LICENSE" rel="noopener">license</a>.</li>
+        </ul>
+        <p class="note">Found something out of date or unfair? <a href="https://github.com/zaycruz/orthanc/issues" rel="noopener">Open an issue</a>.</p>
+      </div></div>
+  </div>
+</section>
+
+<section id="faq" class="changelog-page">
+  <div class="part"><span>ORT-07</span>FAQ</div>
+  <div class="head"><h2>Questions people ask first</h2><p>Short answers, with links to the details.</p></div>
+  <div class="rows">
+    <div class="row" id="free"><div class="row-head"><h3>Is Orthanc free?</h3></div>
+      <div>
+        <p>Yes to download and use: there is no sign-up and no price, and you do not need a GitHub account. The <a href="https://github.com/zaycruz/orthanc/blob/main/LICENSE" rel="noopener">license</a> grants permission to download, install and use official compiled releases. It does not grant access to the source or the right to modify, redistribute or resell it. You still need your own access to a Foundry stack.</p>
+        <!-- TODO(zay): confirm "no price" is the intended public position, and add pricing here if that changes. -->
+      </div></div>
+    <div class="row" id="closed-source"><div class="row-head"><h3>Why is Orthanc closed source?</h3></div>
+      <div>
+        <p>Orthanc is proprietary software distributed as compiled binaries; the source is private. What you can check yourself: each download is verified against a published SHA-256, you can watch its network traffic, you can mark a profile read-only, and you can give it a token with only the access the job needs. The <a href="/security/">security page</a> lists every host it contacts. If you must audit the source of the tool you run, pltr-cli and the Palantir MCP wrapper are MIT-licensed alternatives, as the table above shows.</p>
+        <!-- TODO(zay): add your own reasoning for keeping the source private, in a sentence or two, if you want it public. -->
+      </div></div>
+    <div class="row" id="data"><div class="row-head"><h3>What data leaves my machine?</h3></div>
+      <div>
+        <p>Commands that read or change Foundry send requests, with your token, to the Foundry host of the profile you chose and to nothing else. <code>orthanc update</code> and the installer talk to GitHub, and <code>orthanc docs</code> fetches Palantir's public documentation. Orthanc does not need an AI model provider, and its output stays on your machine until you or your agent sends it elsewhere. If an agent reads that output, the agent's model provider sees it, so use a read-only profile and a narrow token for sensitive stacks. The full list of hosts, and how the token is stored, is on the <a href="/security/">security page</a>.</p>
+      </div></div>
+    <div class="row" id="platforms"><div class="row-head"><h3>Which platforms does it run on?</h3></div>
+      <div>
+        <p>macOS on Apple Silicon and Intel, and Linux x86_64 with glibc 2.35 or later. No other build is published, including native Windows. See the <a href="/#install">install section</a> for the installer and manual downloads.</p>
+      </div></div>
+    <div class="row" id="try"><div class="row-head"><h3>Can I try it without a Foundry stack?</h3></div>
+      <div>
+        <p>You can see it run without one. The four <a href="/#demo">recorded demos</a> on the home page show real commands beside the Foundry window, and the <a href="/docs/">command reference</a> lists all 572 commands with their flags. After you install it, <code>orthanc hello</code>, <code>orthanc capabilities</code>, <code>orthanc agent-manifest</code> and <code>--help</code> on any command make no Foundry call, and <code>orthanc docs search</code> reads Palantir's public documentation. Running commands against real data needs a Foundry stack and a token; start with a read-only profile (<code>orthanc configure profile set PROFILE --read-only</code>).</p>
+      </div></div>
+    <div class="row" id="agents"><div class="row-head"><h3>How do I use it with Claude Code, Cursor or a Grok Bot?</h3></div>
+      <div>
+        <p>Install Orthanc, then add a plugin: <a href="https://github.com/zaycruz/claude-foundry" rel="noopener">claude-foundry</a> for Claude Code, or <a href="https://github.com/zaycruz/orthanc-cursor" rel="noopener">orthanc-cursor</a> for Grok Bots and Cursor. Without a plugin, any agent that can run a shell command can call <code>orthanc --agent</code> and read the JSON envelope; point it at <a href="/llms.txt">/llms.txt</a>. Store the token yourself, in a terminal, rather than pasting it into a chat.</p>
+      </div></div>
+    <div class="row" id="affiliation"><div class="row-head"><h3>Is it made by Palantir?</h3></div>
+      <div>
+        <p>No. Orthanc is an independent project and is not affiliated with Palantir Technologies Inc. Palantir and Foundry are trademarks of Palantir.</p>
+      </div></div>
+  </div>
+</section>
+
+  </main>
+  <footer><div class="wrap">
+    <p>Orthanc is proprietary software distributed as compiled binaries under the <a href="https://github.com/zaycruz/orthanc/blob/main/LICENSE" rel="noopener">license</a> in each archive. Palantir and Foundry are trademarks of Palantir Technologies Inc. Not affiliated.</p>
+    <nav aria-label="Footer"><a href="/docs/">Docs</a><a href="/compare/">Compare</a><a href="/security/">Security</a><a href="https://github.com/zaycruz/orthanc" rel="noopener">GitHub</a><a href="https://github.com/zaycruz/orthanc/releases" rel="noopener">Releases</a><a href="https://github.com/zaycruz/orthanc/issues" rel="noopener">Issues</a></nav>
+  </div></footer>
+  <script src="/site.js" defer></script>
+</body>
+</html>

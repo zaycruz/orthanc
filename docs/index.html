@@ -5,9 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Orthanc · agent-native CLI for Palantir Foundry</title>
   <meta name="description" content="Orthanc is a fast, agent-native command-line interface for Palantir Foundry. Install the stable or nightly build in one command.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Orthanc">
   <meta property="og:title" content="Orthanc · agent-native CLI for Palantir Foundry">
   <meta property="og:description" content="Orthanc is a fast, agent-native command-line interface for Palantir Foundry. Install the stable or nightly build in one command.">
   <meta property="og:url" content="https://orthanc.sh/">
+  <meta property="og:image" content="https://orthanc.sh/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Orthanc: a Foundry CLI built for agents. 572 commands, plan-first writes, v0.7.19.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Orthanc · agent-native CLI for Palantir Foundry">
+  <meta name="twitter:description" content="Orthanc is a fast, agent-native command-line interface for Palantir Foundry. Install the stable or nightly build in one command.">
+  <meta name="twitter:image" content="https://orthanc.sh/assets/og.png">
+  <meta name="twitter:image:alt" content="Orthanc: a Foundry CLI built for agents. 572 commands, plan-first writes, v0.7.19.">
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/style.css">
@@ -18,7 +29,7 @@
   <a class="skip" href="#main">Skip to content</a>
   <header class="masthead"><div class="wrap">
     <a class="brand" href="/">orthanc.sh</a>
-    <nav class="nav" aria-label="Primary"><a href="/#demo">Demo</a><a href="/#install">Install</a><a href="/docs/">Docs</a><a href="/changelog/">Changelog</a><a href="/security/">Security</a><a href="https://github.com/zaycruz/orthanc">GitHub</a></nav>
+    <nav class="nav" aria-label="Primary"><a href="/#demo">Demo</a><a href="/#install">Install</a><a href="/docs/">Docs</a><a href="/compare/">Compare</a><a href="/changelog/">Changelog</a><a href="/security/">Security</a><a href="https://github.com/zaycruz/orthanc">GitHub</a></nav>
   </div></header>
   <main id="main" class="wrap">
 
@@ -66,7 +77,7 @@
       <figcaption>Foundry, recorded live during the run</figcaption>
     </figure>
   </div>
-  <p class="note" id="demo-caption">Plan-first writes: create a folder, read it back, delete it. Real commands and output, recorded live against a Foundry sandbox with Orthanc 0.3.0. The Foundry window beside it was recorded during the same run, on the same clock; long waits play at 20× on both sides. Everything created is deleted afterwards.</p>
+  <p class="note" id="demo-caption">Plan-first writes: create a folder, read it back, delete it. Real commands and output, recorded live against a Foundry sandbox on an earlier build (0.3.0). Newer releases add commands and may word output differently; <a href="/changelog/">the changelog</a> lists what changed. The Foundry window beside it was recorded during the same run, on the same clock; long waits play at 20× on both sides. Everything created is deleted afterwards.</p>
   <details class="manual transcript"><summary>Transcript</summary><div class="cmd" data-transcript="basics"><pre><code># agent: make a folder for Q3 docs. Plan first.
 $ orthanc folder create q3-docs -p $P
 {
@@ -358,6 +369,24 @@ install -m 755 orthanc ~/.local/bin/orthanc</code></pre><button class="copy" typ
   </details>
 </section>
 
+<section id="plugins">
+  <div class="part"><span>ORT-03A</span>Plugins</div>
+  <div class="head"><h2>Use Orthanc from your agent</h2><p>Both plugins are MIT-licensed and call the <code>orthanc</code> binary on your machine. They do not bundle Orthanc: install it first.</p></div>
+  <div class="agent-endpoints plugin-cards">
+    <a class="endpoint-card" href="https://github.com/zaycruz/claude-foundry" rel="noopener">
+      <span class="label accent">Claude Code · MIT</span>
+      <strong>claude-foundry</strong>
+      <span>Slash commands, a <code>/foundry</code> context view, an approval ladder and briefed subagents, all running through Orthanc.</span>
+    </a>
+    <a class="endpoint-card" href="https://github.com/zaycruz/orthanc-cursor" rel="noopener">
+      <span class="label accent">Grok Bot · Cursor · MIT</span>
+      <strong>orthanc-cursor</strong>
+      <span>A local MCP server that lets agents discover Orthanc's commands, run reads, and make plan-first writes. It never adds <code>--apply</code> itself.</span>
+    </a>
+  </div>
+  <p class="note">Install and credential steps are in each repository. Tokens are stored by Orthanc on your machine, not by the plugin. Compare Orthanc with other Foundry tooling on the <a href="/compare/">compare page</a>.</p>
+</section>
+
 <section id="agent-docs">
   <div class="part"><span>ORT-03B</span>Documentation &amp; agent discovery</div>
   <div class="head"><h2>Human &amp; agent docs</h2><p>Browse all 572 commands or point an agent directly at the plain-text and JSON endpoints.</p></div>
@@ -388,7 +417,7 @@ install -m 755 orthanc ~/.local/bin/orthanc</code></pre><button class="copy" typ
   </main>
   <footer><div class="wrap">
     <p>Orthanc is proprietary software distributed as compiled binaries under the <a href="https://github.com/zaycruz/orthanc/blob/main/LICENSE" rel="noopener">license</a> in each archive. Palantir and Foundry are trademarks of Palantir Technologies Inc. Not affiliated.</p>
-    <nav aria-label="Footer"><a href="/docs/">Docs</a><a href="/security/">Security</a><a href="https://github.com/zaycruz/orthanc" rel="noopener">GitHub</a><a href="https://github.com/zaycruz/orthanc/releases" rel="noopener">Releases</a><a href="https://github.com/zaycruz/orthanc/issues" rel="noopener">Issues</a></nav>
+    <nav aria-label="Footer"><a href="/docs/">Docs</a><a href="/compare/">Compare</a><a href="/security/">Security</a><a href="https://github.com/zaycruz/orthanc" rel="noopener">GitHub</a><a href="https://github.com/zaycruz/orthanc/releases" rel="noopener">Releases</a><a href="https://github.com/zaycruz/orthanc/issues" rel="noopener">Issues</a></nav>
   </div></footer>
   <script src="/site.js" defer></script>
 </body>

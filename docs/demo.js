@@ -7,7 +7,7 @@
   if (!tabs.length || !el || !window.AsciinemaPlayer) return;
   var title = document.getElementById('demo-title');
   var caption = document.getElementById('demo-caption');
-  var suffix = ' Real commands and output, recorded live against a Foundry sandbox with Orthanc 0.3.0. The Foundry window beside it was recorded during the same run, on the same clock; long waits play at 20× on both sides. Everything created is deleted afterwards.';
+  var suffix = ' Real commands and output, recorded live against a Foundry sandbox on an earlier build (0.3.0). Newer releases add commands and may word output differently; the changelog lists what changed. The Foundry window beside it was recorded during the same run, on the same clock; long waits play at 20× on both sides. Everything created is deleted afterwards.';
   var video = document.getElementById('demo-video');
   var player = null;
   var playing = false;
@@ -69,6 +69,8 @@
     });
     title.textContent = 'orthanc — ' + tab.dataset.demo;
     caption.textContent = tab.dataset.caption + suffix;
+    // Keep the changelog link that the static caption carries.
+    caption.innerHTML = caption.innerHTML.replace('the changelog lists', '<a href="/changelog/">the changelog</a> lists');
     document.querySelectorAll('[data-transcript]').forEach(function (block) {
       block.hidden = block.getAttribute('data-transcript') !== tab.dataset.demo;
     });
