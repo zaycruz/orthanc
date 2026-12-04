@@ -1,0 +1,82 @@
+# Orthanc
+
+> Agent-native Rust CLI for Palantir Foundry (v0.7.19). 572 commands (294 read-only, 248 plan-first mutations, 30 local). Every command supports `--agent` for a unified `foundry-agent-v1` JSON envelope, and writes print an HTTP/GraphQL plan until `--apply` is passed.
+
+## Quickstart & Contract
+
+- Install: `curl -fsSL https://github.com/zaycruz/orthanc/releases/latest/download/install.sh | sh`
+- Pinned (v0.7.19): `curl -fsSL https://github.com/zaycruz/orthanc/releases/latest/download/install.sh | ORTHANC_VERSION=v0.7.19 sh`
+- Agent mode: pass `--agent` on any command for a single `foundry-agent-v1` JSON object (`schema_version`, `data`, `meta`, `warnings`, `errors`, `pagination`, `artifacts`).
+- Write safety: mutations emit a plan by default and send nothing until `--apply` is passed. Permanent writes and `--agent` applies also require `--yes`; high-risk governance writes carry `operator_approval`.
+- Read-only profiles: `orthanc configure profile set PROFILE --read-only` blocks every write before credentials load.
+
+## Machine-Readable & Human Docs
+
+- [Full LLM Reference](https://orthanc.sh/llms-full.txt): Complete self-contained Markdown reference for all 572 commands, flags, envelope contract, and safety rules.
+- [Agent Command Manifest](https://orthanc.sh/agent-manifest.json): Raw `orthanc --agent agent-manifest` JSON schema (572 commands, args, auth, approval gates).
+- [Interactive Documentation](https://orthanc.sh/docs/): Searchable HTML reference grouped by Foundry resource.
+- [Security & Credentials](https://orthanc.sh/security/): Token storage (macOS Keychain, Linux Secret Service, 0600 file fallback), hosts contacted, and install verification.
+- [Changelog](https://orthanc.sh/changelog/): Release history and breaking changes.
+
+## Command Groups
+
+- [`version`](https://orthanc.sh/docs/#group-version): Print the Orthanc version and the source commit it was built from (1 command).
+- [`update`](https://orthanc.sh/docs/#group-update): Update this binary to the latest stable or nightly release; prints a plan unless --apply (1 command).
+- [`hello`](https://orthanc.sh/docs/#group-hello): Print ok without a Foundry call, to check that the binary runs (1 command).
+- [`cp`](https://orthanc.sh/docs/#group-cp): Copy datasets and folders with their schemas and files; prints a plan unless --apply (1 command).
+- [`agent-manifest`](https://orthanc.sh/docs/#group-agent-manifest): Print the machine-readable command manifest for agents (1 command).
+- [`capabilities`](https://orthanc.sh/docs/#group-capabilities): List every command with its mutation risk and status (1 command).
+- [`completion`](https://orthanc.sh/docs/#group-completion): Show or install shell completion scripts (2 commands).
+- [`shell`](https://orthanc.sh/docs/#group-shell): Start an interactive Orthanc shell (3 commands).
+- [`admin`](https://orthanc.sh/docs/#group-admin): Look up users and roles; manage groups, markings, and organizations (24 commands).
+- [`dev-console`](https://orthanc.sh/docs/#group-dev-console): Work with Developer Console applications and their SDKs (18 commands).
+- [`docs`](https://orthanc.sh/docs/#group-docs): Show Palantir documentation for one topic (13 commands).
+- [`osdk`](https://orthanc.sh/docs/#group-osdk): Show Ontology SDK context and code examples (2 commands).
+- [`evals`](https://orthanc.sh/docs/#group-evals): Read and run AIP evaluation suites (11 commands).
+- [`compute`](https://orthanc.sh/docs/#group-compute): Inspect, manage, and run compute modules (13 commands).
+- [`artifacts`](https://orthanc.sh/docs/#group-artifacts): Create Artifacts repositories and push container images into them (2 commands).
+- [`devops`](https://orthanc.sh/docs/#group-devops): Make, version and publish Marketplace products (Foundry DevOps) (10 commands).
+- [`marketplace`](https://orthanc.sh/docs/#group-marketplace): Read Marketplace stores, products, installations and jobs (19 commands).
+- [`container`](https://orthanc.sh/docs/#group-container): Run commands in code repository containers (6 commands).
+- [`transforms`](https://orthanc.sh/docs/#group-transforms): Preview Python transforms in the code container of a repository (1 command).
+- [`automate`](https://orthanc.sh/docs/#group-automate): Read, create, change, pause, resume, and delete Automate automations (14 commands).
+- [`pipeline`](https://orthanc.sh/docs/#group-pipeline): Read, create, edit, check, publish and deploy Pipeline Builder pipelines (11 commands).
+- [`solution-design`](https://orthanc.sh/docs/#group-solution-design): Read and update solution design diagrams (9 commands).
+- [`smoke`](https://orthanc.sh/docs/#group-smoke): Run built-in checks against Foundry, or schedule them daily on macOS (2 commands).
+- [`verify`](https://orthanc.sh/docs/#group-verify): Check the host and token of the active profile (1 command).
+- [`search`](https://orthanc.sh/docs/#group-search): Find Compass resources by text, optionally below a path (1 command).
+- [`auth`](https://orthanc.sh/docs/#group-auth): Store or delete the token of the active profile in the OS credential store (macOS Keychain, Linux Secret Service or 0600 file) (3 commands).
+- [`configure`](https://orthanc.sh/docs/#group-configure): Create, list, select, and delete credential profiles (7 commands).
+- [`alias`](https://orthanc.sh/docs/#group-alias): Save short names for Orthanc commands (9 commands).
+- [`project`](https://orthanc.sh/docs/#group-project): Create, read, and change Compass projects (13 commands).
+- [`namespace`](https://orthanc.sh/docs/#group-namespace): List Compass namespaces (1 command).
+- [`ontology`](https://orthanc.sh/docs/#group-ontology): Read ontologies, objects, and types; apply actions; change types (66 commands).
+- [`sql`](https://orthanc.sh/docs/#group-sql): Run SQL queries on Foundry datasets (6 commands).
+- [`dataset`](https://orthanc.sh/docs/#group-dataset): Read, create, and change datasets, files, schemas, and transactions (32 commands).
+- [`resource`](https://orthanc.sh/docs/#group-resource): Read, find, delete, and restore Compass resources (15 commands).
+- [`resource-role`](https://orthanc.sh/docs/#group-resource-role): Grant, revoke, and list roles on a resource (3 commands).
+- [`widgets`](https://orthanc.sh/docs/#group-widgets): Read widget sets and control widget developer mode (5 commands).
+- [`workshop`](https://orthanc.sh/docs/#group-workshop): Read, create, update, publish and delete Workshop modules (9 commands).
+- [`audit`](https://orthanc.sh/docs/#group-audit): List the audit log files of an organization and count the events of one (2 commands).
+- [`data-health`](https://orthanc.sh/docs/#group-data-health): Create, read, and replace data health checks and reports (18 commands).
+- [`dependency`](https://orthanc.sh/docs/#group-dependency): Graph the dependencies of ontology types and resources (6 commands).
+- [`notepad`](https://orthanc.sh/docs/#group-notepad): List, read, create and append to Notepad documents (investigation write-ups) (4 commands).
+- [`onboarding`](https://orthanc.sh/docs/#group-onboarding): Set up a profile: host, token in the OS credential store, and default profile (1 command).
+- [`global-branch`](https://orthanc.sh/docs/#group-global-branch): Read, create, and close global branches (23 commands).
+- [`global-proposal`](https://orthanc.sh/docs/#group-global-proposal): Read, create, and close global branch proposals (3 commands).
+- [`proposal`](https://orthanc.sh/docs/#group-proposal): Work with code pull requests and global branch proposals (10 commands).
+- [`repository`](https://orthanc.sh/docs/#group-repository): Read code repositories and CI checks; manage pull requests and tags; clone and push (37 commands).
+- [`branch-protection`](https://orthanc.sh/docs/#group-branch-protection): See and change branch protection: protected branches of code repositories, and resource and project protection on the main global branch (13 commands).
+- [`folder`](https://orthanc.sh/docs/#group-folder): Create, read, move, and list folders (5 commands).
+- [`functions`](https://orthanc.sh/docs/#group-functions): Find, read, and run functions (9 commands).
+- [`orchestration`](https://orthanc.sh/docs/#group-orchestration): Start and manage builds, jobs, and schedules (17 commands).
+- [`space`](https://orthanc.sh/docs/#group-space): Create, read, change, and delete spaces (5 commands).
+- [`streams`](https://orthanc.sh/docs/#group-streams): Create streams and publish records to them (6 commands).
+- [`media-sets`](https://orthanc.sh/docs/#group-media-sets): Read media items and upload temporary media (10 commands).
+- [`models`](https://orthanc.sh/docs/#group-models): Create and read Foundry models (8 commands).
+- [`aip-agents`](https://orthanc.sh/docs/#group-aip-agents): Read AIP Agents, their sessions, and their versions (15 commands).
+- [`language-models`](https://orthanc.sh/docs/#group-language-models): List, inspect, and enroll in the language models hosted in Foundry (4 commands).
+- [`table`](https://orthanc.sh/docs/#group-table): Read virtual tables: schema, source and remote table, and a row preview (3 commands).
+- [`notifications`](https://orthanc.sh/docs/#group-notifications): Read and acknowledge the signed-in user's notifications (the inbox) (2 commands).
+- [`lineage`](https://orthanc.sh/docs/#group-lineage): Map the links around a resource (2 commands).
+- [`connectivity`](https://orthanc.sh/docs/#group-connectivity): Read Data Connection connections and imports; manage sources and webhooks (32 commands).
