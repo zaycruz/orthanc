@@ -1,7 +1,7 @@
 # orthanc.sh
 
 Static site for https://orthanc.sh: a page for the Orthanc CLI with install and
-demo, a changelog, and a security and credentials page (`docs/security/`).
+demo, a plugins section, a changelog, a compare and FAQ page (`docs/compare/`), and a security and credentials page (`docs/security/`).
 
 Plain HTML, CSS, and one small script. No build step and no dependencies.
 
@@ -27,3 +27,21 @@ python3 -m http.server 8000
 - Security page: re-check `docs/security/index.html` against `orthanc onboarding --help`, `orthanc auth --help` and `install.sh` when credential storage, network calls or the installer change.
 - Every claim must match the code. Use real component names.
 - Installer changes: keep the commands in sync with `README.md` in the distribution repository.
+
+## Social preview
+
+Every page carries Open Graph and Twitter card tags that point at `docs/assets/og.png` (1200x630). It shows the command count, write count and version, so regenerate it on each release with `scripts/make_og_image.py` and keep the `og:image:alt` text in the pages and in `scripts/generate_docs.py` in step. New hand-written pages need the same tag block; copy it from `docs/security/index.html`.
+
+## Compare page
+
+`docs/compare/index.html` compares Orthanc with Palantir MCP, Ontology MCP, the Foundry Platform SDK, OSDK and pltr-cli. Its claims come from those projects' READMEs and Palantir's docs, checked on 2026-12-04. Re-check them before each major release.
+
+## Analytics (not enabled)
+
+The site has no analytics script. Options, from lightest to most detailed:
+
+- Cloudflare Web Analytics: free, cookieless, one `<script>` tag with a site token. DNS is already in Cloudflare, but the records are DNS-only (not proxied), so use the JS snippet rather than automatic setup.
+- GoatCounter: free for non-commercial use, cookieless, one `<script>` tag.
+- Plausible: paid or self-hosted, cookieless, one `<script>` tag, with goals for install-command copies.
+
+Whichever is chosen, add the script to every page's `<head>` (including the generated docs page in `scripts/generate_docs.py`) and update the security page, which says the site and installer send nothing else.

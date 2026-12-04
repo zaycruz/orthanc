@@ -279,3 +279,18 @@ footer nav { display: flex; gap: 18px; font-size: 13px; }
 @media (max-width: 640px) {
   .agent-endpoints, .docs-intro .agent-endpoints { grid-template-columns: 1fr; }
 }
+
+/* Plugin cards on the homepage: two cards, not four. */
+.agent-endpoints.plugin-cards { grid-template-columns: repeat(2, 1fr); }
+@media (max-width: 760px) { .agent-endpoints.plugin-cards { grid-template-columns: 1fr; } }
+
+/* Compare page */
+.compare-scroll { overflow-x: auto; }
+.compare-table table { min-width: 980px; }
+.compare-table td, .compare-table th[scope="row"] { vertical-align: top; font-size: 13px; line-height: 20px; }
+.compare-table th[scope="row"] { color: var(--ink); font-weight: 600; white-space: nowrap; }
+.compare-table td a, .compare-table th a { font: inherit; }
+ul.plain { margin: 0; padding-left: 18px; }
+ul.plain li { font-size: 14px; line-height: 22px; margin: 4px 0; }
+.row p + p { margin-top: 12px; }
+#faq { padding-top: 24px; }

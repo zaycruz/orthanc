@@ -15,8 +15,11 @@
 - [Full LLM Reference](https://orthanc.sh/llms-full.txt): Complete self-contained Markdown reference for all 572 commands, flags, envelope contract, and safety rules.
 - [Agent Command Manifest](https://orthanc.sh/agent-manifest.json): Raw `orthanc --agent agent-manifest` JSON schema (572 commands, args, auth, approval gates).
 - [Interactive Documentation](https://orthanc.sh/docs/): Searchable HTML reference grouped by Foundry resource.
+- [Compare & FAQ](https://orthanc.sh/compare/): Orthanc vs Palantir MCP, Ontology MCP, the Foundry Platform SDK and OSDK, and pltr-cli, plus answers on licensing, data flow, platforms and trying it without Foundry.
 - [Security & Credentials](https://orthanc.sh/security/): Token storage (macOS Keychain, Linux Secret Service, 0600 file fallback), hosts contacted, and install verification.
 - [Changelog](https://orthanc.sh/changelog/): Release history and breaking changes.
+- [claude-foundry](https://github.com/zaycruz/claude-foundry): MIT plugin that lets Claude Code work in Foundry through Orthanc (install Orthanc separately).
+- [orthanc-cursor](https://github.com/zaycruz/orthanc-cursor): MIT plugin that lets Grok Bots and Cursor agents work in Foundry through Orthanc (install Orthanc separately).
 
 ## Command Groups
 
