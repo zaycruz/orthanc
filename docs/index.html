@@ -54,16 +54,16 @@
 <section id="demo" class="demo">
   <link rel="stylesheet" href="/assets/asciinema-player.css">
   <div class="part"><span>ORT-01</span>Live runs · recorded against Foundry</div>
-  <div class="tabs demo-tabs" role="tablist" aria-label="Demo workflows"><button role="tab" aria-selected="true" aria-controls="demo-stage" id="demo-tab-basics" data-demo="basics" data-caption="Plan-first writes: create a folder, read it back, delete it.">Basics</button><button role="tab" aria-selected="false" aria-controls="demo-stage" id="demo-tab-pipeline" data-demo="pipeline" data-caption="Push a Python transform, wait for CI, build it on Foundry, and read the output.">Pipeline</button><button role="tab" aria-selected="false" aria-controls="demo-stage" id="demo-tab-ontology" data-demo="ontology" data-caption="Create object types on the pipeline output, add a property, link them, then remove it all.">Ontology</button><button role="tab" aria-selected="false" aria-controls="demo-stage" id="demo-tab-functions" data-demo="functions" data-caption="Preview a TypeScript function, tag it to publish, watch the check, and list versions.">Functions</button></div>
+  <div class="tabs demo-tabs" role="tablist" aria-label="Demo workflows"><button role="tab" aria-selected="true" aria-controls="demo-stage" id="demo-tab-basics" data-demo="basics" data-caption="Plan-first writes: create a folder, read it back, delete it.">Basics</button><button role="tab" aria-selected="false" aria-controls="demo-stage" id="demo-tab-pipeline" data-demo="pipeline" data-caption="Push a Python transform, wait for CI, build it on Foundry, and read the output.">Pipeline</button><button role="tab" aria-selected="false" aria-controls="demo-stage" id="demo-tab-ontology" data-demo="ontology" data-caption="Create object types on the pipeline output, add a property, link them, then remove it all.">Ontology</button><button role="tab" aria-selected="false" aria-controls="demo-stage" id="demo-tab-functions" data-demo="functions" data-caption="Preview a TypeScript function, tag it to publish, watch the check, and list versions.">Functions</button><button role="tab" aria-selected="false" aria-controls="demo-stage" id="demo-tab-devops-marketplace" data-demo="devops-marketplace" data-cols="120" data-ui-address="Terminal MP4 render" data-ui-caption="Masked terminal MP4 render, synchronized on the same clock" data-caption="Build a Marketplace store and product, publish v0.1.0, install into a customer project, ship v0.2.0, upgrade, and clean up across 23 steps." data-suffix=" Masked live run against a Foundry sandbox, 53 orthanc calls. Every write prints its plan before --apply, and everything created is deleted afterwards.">DevOps Script</button><button role="tab" aria-selected="false" aria-controls="demo-stage" id="demo-tab-claude-run" data-demo="claude-run" data-cols="120" data-ui-address="Terminal MP4 render" data-ui-caption="Masked Claude Code terminal MP4 render, synchronized on the same clock" data-caption="Same DevOps and Marketplace lifecycle driven autonomously by Claude Code with the claude-foundry plugin from one plain-English prompt." data-suffix=" Unscripted agent run (59 orthanc calls) against a Foundry sandbox. The agent discovered commands via --help, checked plans before --apply, and cleaned up afterwards.">Claude Agent</button></div>
   <div class="stage" id="demo-stage" role="tabpanel">
     <div class="window term-window">
       <div class="titlebar" aria-hidden="true"><span class="lights"><i></i><i></i><i></i></span><span class="title" id="demo-title">orthanc — basics</span></div>
       <div class="player" id="demo-player" aria-label="Terminal recording of an Orthanc session"></div>
     </div>
     <figure class="window ui-window" aria-live="polite">
-      <div class="titlebar light" aria-hidden="true"><span class="lights"><i></i><i></i><i></i></span><span class="address">Palantir Foundry</span></div>
-      <div class="shot"><video id="demo-video" muted playsinline preload="auto" src="/assets/demos/basics.mp4" aria-label="Screen recording of the Foundry web UI during the same run"></video></div>
-      <figcaption>Foundry, recorded live during the run</figcaption>
+      <div class="titlebar light" aria-hidden="true"><span class="lights"><i></i><i></i><i></i></span><span class="address" id="demo-ui-address">Palantir Foundry</span></div>
+      <div class="shot"><video id="demo-video" muted playsinline preload="auto" src="/assets/demos/basics.mp4" aria-label="Synchronized video companion for the active Orthanc recording"></video></div>
+      <figcaption id="demo-ui-caption">Foundry, recorded live during the run</figcaption>
     </figure>
   </div>
   <p class="note" id="demo-caption">Plan-first writes: create a folder, read it back, delete it. Real commands and output, recorded live against a Foundry sandbox with Orthanc 0.3.0. The Foundry window beside it was recorded during the same run, on the same clock; long waits play at 20× on both sides. Everything created is deleted afterwards.</p>
@@ -307,10 +307,566 @@ $ orthanc functions versions $FN | jq -c &quot;{display_name,
 {&quot;display_name&quot;:&quot;setBedStatus&quot;,&quot;count&quot;:2}
 {&quot;version&quot;:&quot;0.0.3&quot;,&quot;time&quot;:&quot;2026-09-25T12:23:00.637653891Z&quot;}
 {&quot;version&quot;:&quot;0.0.2&quot;,&quot;time&quot;:&quot;2026-09-25T02:46:25.365453142Z&quot;}
-# agent: done; setBedStatus 0.0.3 is published</code></pre></div></details>
+# agent: done; setBedStatus 0.0.3 is published</code></pre></div><div class="cmd" data-transcript="devops-marketplace" hidden><pre><code>orthanc demo run 112421575770 on profile zap: every write is a plan first, any stop cleans up
+    $ orthanc --profile zap --non-interactive --agent project create orthanc-demo-product-112421575770 --space-rid &lt;project-1&gt; --description Orthanc demo product side; the demo trashes it
+    $ orthanc --profile zap --non-interactive --agent project create orthanc-demo-product-112421575770 --space-rid &lt;project-1&gt; --description Orthanc demo product side; the demo trashes it --apply
+ 1/23  build    project       product project &lt;project-2&gt;
+    $ orthanc --profile zap --non-interactive --agent workshop module create --name ops-board-112421575770 --folder-rid &lt;project-2&gt; --definition &lt;work&gt;/ops-board-112421575770.json
+    $ orthanc --profile zap --non-interactive --agent workshop module create --name ops-board-112421575770 --folder-rid &lt;project-2&gt; --definition &lt;work&gt;/ops-board-112421575770.json --apply --yes
+ 2/23  build    module        v1 Workshop module &lt;module-1&gt; created in the product project
+    $ orthanc --profile zap --non-interactive --agent devops store create &lt;project-2&gt; orthanc-demo-store-112421575770
+    $ orthanc --profile zap --non-interactive --agent devops store create &lt;project-2&gt; orthanc-demo-store-112421575770 --apply --yes
+ 3/23  build    store         Marketplace store &lt;store-1&gt; created in the product project
+    $ orthanc --profile zap --non-interactive --agent devops product create &lt;store-1&gt; --title Orthanc demo product 112421575770 --description Built by scripts/demo/devops_marketplace.py; deprecated and trashed when the run ends. --resource &lt;module-1&gt;
+    $ orthanc --profile zap --non-interactive --agent devops product create &lt;store-1&gt; --title Orthanc demo product 112421575770 --description Built by scripts/demo/devops_marketplace.py; deprecated and trashed when the run ends. --resource &lt;module-1&gt; --apply --yes
+ 4/23  build    product       product &lt;id-1&gt; started draft &lt;id-2&gt;
+    $ orthanc --profile zap --non-interactive --agent devops draft set &lt;store-1&gt; &lt;id-2&gt; --title Orthanc demo product 112421575770 --description A Workshop ops board, packaged and installed by an agent with no UI open. --install-mode production --increment MINOR --changelog Version 1: the ops board. --docs # Orthanc demo product. Built, installed and upgraded from the command line, with no Foundry UI.
+    $ orthanc --profile zap --non-interactive --agent devops draft set &lt;store-1&gt; &lt;id-2&gt; --title Orthanc demo product 112421575770 --description A Workshop ops board, packaged and installed by an agent with no UI open. --install-mode production --increment MINOR --changelog Version 1: the ops board. --docs # Orthanc demo product. Built, installed and upgraded from the command line, with no Foundry UI. --apply --yes
+ 5/23  build    draft set     draft &lt;id-2&gt; has its title, install mode, changelog and docs
+    $ orthanc --profile zap --non-interactive --agent devops draft publish &lt;store-1&gt; &lt;id-2&gt; --wait
+    $ orthanc --profile zap --non-interactive --agent devops draft publish &lt;store-1&gt; &lt;id-2&gt; --wait --apply --yes
+    $ orthanc --profile zap --non-interactive --agent marketplace product versions &lt;store-1&gt; &lt;id-1&gt;
+ 6/23  build    publish       v1 published: version 0.1.0 (&lt;id-2&gt;)
+    $ orthanc --profile zap --non-interactive --agent marketplace product shapes &lt;store-1&gt; &lt;id-2&gt;
+ 7/23  build    shapes        v1 packages 1 output shape(s) and needs 1 input(s)
+    $ orthanc --profile zap --non-interactive --agent marketplace install-locations
+ 8/23  install  locations     this stack can install into 3 folder(s) and 3 ontology(ies)
+    $ orthanc --profile zap --non-interactive --agent project create orthanc-demo-customer-112421575770 --space-rid &lt;project-1&gt; --description Orthanc demo customer side; the demo trashes it
+    $ orthanc --profile zap --non-interactive --agent project create orthanc-demo-customer-112421575770 --space-rid &lt;project-1&gt; --description Orthanc demo customer side; the demo trashes it --apply
+ 9/23  install  project       customer project &lt;project-3&gt; is empty and ready
+    $ orthanc --profile zap --non-interactive --agent marketplace installation create &lt;store-1&gt; &lt;id-2&gt; --folder &lt;project-3&gt; --name demo112421575770
+    $ orthanc --profile zap --non-interactive --agent marketplace installation create &lt;store-1&gt; &lt;id-2&gt; --folder &lt;project-3&gt; --name demo112421575770 --apply --yes
+10/23  install  create        install &lt;installation-1&gt; submitted, job &lt;job-1&gt;
+    $ orthanc --profile zap --non-interactive --agent marketplace job get &lt;job-1&gt;
+    $ orthanc --profile zap --non-interactive --agent marketplace job get &lt;job-1&gt;
+           install: job polled 2 time(s); state success
+11/23  install  job           installation job &lt;job-1&gt; reached state success
+    $ orthanc --profile zap --non-interactive --agent marketplace installation get &lt;installation-1&gt; --entities
+    $ orthanc --profile zap --non-interactive --agent workshop module list --folder-rid &lt;project-3&gt;
+    $ orthanc --profile zap --non-interactive --agent workshop module get &lt;module-2&gt;
+12/23  install  read-back     the customer project holds 1 module (&lt;module-2&gt;) whose note reads: &#x27;Installed by the Orthanc demo. Version 1 of the product ship&#x27;
+    $ orthanc --profile zap --non-interactive --agent workshop module create --name ops-board-v2-112421575770 --folder-rid &lt;project-2&gt; --definition &lt;work&gt;/ops-board-v2-112421575770.json
+    $ orthanc --profile zap --non-interactive --agent workshop module create --name ops-board-v2-112421575770 --folder-rid &lt;project-2&gt; --definition &lt;work&gt;/ops-board-v2-112421575770.json --apply --yes
+13/23  change   module        v2 module &lt;module-3&gt; added to the product project
+    $ orthanc --profile zap --non-interactive --agent devops version create &lt;store-1&gt; &lt;id-2&gt;
+    $ orthanc --profile zap --non-interactive --agent devops version create &lt;store-1&gt; &lt;id-2&gt; --apply --yes
+14/23  change   version       draft &lt;id-3&gt; started from v1 &lt;id-2&gt;
+    $ orthanc --profile zap --non-interactive --agent devops draft set &lt;store-1&gt; &lt;id-3&gt; --add-resource &lt;module-3&gt; --changelog Version 2: added the on-call note, a second Workshop module. --increment MINOR
+    $ orthanc --profile zap --non-interactive --agent devops draft set &lt;store-1&gt; &lt;id-3&gt; --add-resource &lt;module-3&gt; --changelog Version 2: added the on-call note, a second Workshop module. --increment MINOR --apply --yes
+15/23  change   draft set     draft &lt;id-3&gt; now packages the new module
+    $ orthanc --profile zap --non-interactive --agent devops draft publish &lt;store-1&gt; &lt;id-3&gt; --wait
+    $ orthanc --profile zap --non-interactive --agent devops draft publish &lt;store-1&gt; &lt;id-3&gt; --wait --apply --yes
+    $ orthanc --profile zap --non-interactive --agent marketplace product versions &lt;store-1&gt; &lt;id-1&gt;
+16/23  change   publish       v2 published: version 0.2.0 (&lt;id-3&gt;)
+    $ orthanc --profile zap --non-interactive --agent marketplace product diff &lt;store-1&gt; &lt;id-2&gt;
+    $ orthanc --profile zap --non-interactive --agent marketplace product diff &lt;store-1&gt; &lt;id-3&gt;
+    $ orthanc --profile zap --non-interactive --agent marketplace product shapes &lt;store-1&gt; &lt;id-3&gt;
+17/23  change   diff          the shapes each version adds, read by product diff: v2 adds 1 output(s) (workshopApplication ops-board-v2-112421575770), 0 dropped
+    $ orthanc --profile zap --non-interactive --agent marketplace installation get &lt;installation-1&gt;
+    $ orthanc --profile zap --non-interactive --agent marketplace installation upgrade &lt;installation-1&gt; &lt;id-3&gt; --wait
+18/23  upgrade  plan          plan: 0.1.0 to 0.2.0, direction upgrade, nothing sent
+    $ orthanc --profile zap --non-interactive --agent marketplace installation upgrade &lt;installation-1&gt; &lt;id-3&gt; --wait --apply --yes
+19/23  upgrade  apply         installation &lt;installation-1&gt; moved 0.1.0 to 0.2.0, job &lt;job-2&gt;
+    $ orthanc --profile zap --non-interactive --agent marketplace installation get &lt;installation-1&gt;
+    $ orthanc --profile zap --non-interactive --agent workshop module list --folder-rid &lt;project-3&gt;
+    $ orthanc --profile zap --non-interactive --agent workshop module get &lt;module-4&gt;
+20/23  upgrade  read-back     the customer project now holds 2 modules; the new note reads: &#x27;Added in version 2: the on-call note.&#x27;
+    $ orthanc --profile zap --non-interactive --agent marketplace installation uninstall &lt;installation-1&gt; --mode delete
+    $ orthanc --profile zap --non-interactive --agent marketplace installation uninstall &lt;installation-1&gt; --mode delete --expect 046db0dd1e6abe21 --apply --yes
+21/23  cleanup  uninstall     installation &lt;installation-1&gt; uninstalled, outputs deleted
+    $ orthanc --profile zap --non-interactive --agent devops product deprecate &lt;store-1&gt; &lt;id-1&gt;
+    $ orthanc --profile zap --non-interactive --agent devops product deprecate &lt;store-1&gt; &lt;id-1&gt; --apply --yes
+    $ orthanc --profile zap --non-interactive --agent marketplace product versions &lt;store-1&gt; &lt;id-1&gt;
+22/23  cleanup  deprecate     product &lt;id-1&gt; deprecated
+    $ orthanc --profile zap --non-interactive --agent resource delete &lt;project-2&gt;
+    $ orthanc --profile zap --non-interactive --agent resource delete &lt;project-2&gt; --apply
+    $ orthanc --profile zap --non-interactive --agent resource get &lt;project-2&gt;
+    $ orthanc --profile zap --non-interactive --agent resource delete &lt;project-3&gt;
+    $ orthanc --profile zap --non-interactive --agent resource delete &lt;project-3&gt; --apply
+    $ orthanc --profile zap --non-interactive --agent resource get &lt;project-3&gt;
+23/23  cleanup  trash         both demo projects read trash_status DIRECTLY_TRASHED; the product&#x27;s newest version reads DEPRECATED; the store &lt;store-1&gt; still reads by RID, because no command deletes a store
+RESULT ok run 112421575770; 53 orthanc calls</code></pre></div><div class="cmd" data-transcript="claude-run" hidden><pre><code>prompt: see docs/demo/devops-marketplace.md
+
+&gt; On the Foundry stack this session is pointed at, run the whole DevOps and Marketplace lifecycle from the orthanc command line only: never the Foundry UI, and never a command that changes which stack we are on. Give the run a short tag of your own (letters and digits, put it in every name you create) so a second run cannot clash with this one.
+&gt; 
+&gt; 1. Make a project for a product. Put one Workshop module in it whose note says what the product is. Make a Marketplace store in that project, and publish the module as version 1 of a product named for your tag.
+&gt; 2. Install version 1 into a second new project that stands in for a customer, and read back what the installation actually put there.
+
+  ! I&#x27;ll start by discovering what Orthanc offers for projects, Workshop, and Marketplace.
+  $ orthanc --help  (lookup: marketplace)
+     [ok ] Orthanc search &#x27;marketplace&#x27;: 19 hits.
+  $ orthanc --help  (lookup: project)
+     [ok ] Orthanc search &#x27;project&#x27;: 19 hits.
+  $ orthanc --help  (lookup: workshop)
+     [ok ] Orthanc search &#x27;workshop&#x27;: 9 hits.
+  ! No `store create`, `product publish`, or `deprecate` showed up in that list. Let me search more widely before I deci
+  $ orthanc --help  (lookup: store)
+     [ok ] Orthanc search &#x27;store&#x27;: 5 hits.
+  $ orthanc --help  (lookup: deprecate)
+     [ok ] Orthanc search &#x27;deprecate&#x27;: 2 hits.
+  $ orthanc --help  (lookup: trash)
+     [ok ] No Orthanc commands matched &#x27;trash&#x27;.
+  $ orthanc --help  (lookup: publish)
+     [ok ] Orthanc search &#x27;publish&#x27;: 5 hits.
+  $ orthanc --help  (lookup: devops)
+     [ok ] Orthanc search &#x27;devops&#x27;: 10 hits.
+  $ orthanc --help  (lookup: release)
+     [ok ] Orthanc search &#x27;release&#x27;: 2 hits.
+  $ orthanc --help  (lookup: {&#x27;group&#x27;: &#x27;resource&#x27;})
+     [ok ] Orthanc group &#x27;resource&#x27;: 15 commands.
+  $ orthanc --help  (lookup: {&#x27;group&#x27;: &#x27;devops&#x27;})
+     [ok ] Orthanc group &#x27;devops&#x27;: 10 commands.
+  ! Now the detailed flags for each command I&#x27;ll use.
+  $ orthanc --help  (lookup: project create)
+     [ok ] project create — mutation, auth: bearer-token
+  $ orthanc --help  (lookup: workshop module create)
+     [ok ] workshop module create — mutation, auth: bearer-token
+  $ orthanc --help  (lookup: devops store create)
+     [ok ] devops store create — mutation, auth: bearer-token
+  $ orthanc --help  (lookup: devops product create)
+     [ok ] devops product create — mutation, auth: bearer-token
+  $ orthanc --help  (lookup: devops draft set)
+     [ok ] devops draft set — mutation, auth: bearer-token
+  $ orthanc --help  (lookup: devops draft publish)
+     [ok ] devops draft publish — mutation, auth: bearer-token
+  $ orthanc --help  (lookup: marketplace installation create)
+     [ok ] marketplace installation create — mutation, auth: bearer-token
+  $ orthanc --help  (lookup: marketplace installation upgrade)
+     [ok ] marketplace installation upgrade — mutation, auth: bearer-token
+  $ orthanc --help  (lookup: marketplace installation uninstall)
+     [ok ] marketplace installation uninstall — mutation, auth: bearer-token
+  $ orthanc --help  (lookup: marketplace job get)
+     [ok ] marketplace job get — read-only, auth: bearer-token
+  $ orthanc --help  (lookup: devops version create)
+     [ok ] devops version create — mutation, auth: bearer-token
+  $ orthanc --help  (lookup: marketplace product diff)
+     [ok ] marketplace product diff — read-only, auth: bearer-token
+  $ orthanc --help  (lookup: workshop module update)
+     [ok ] workshop module update — mutation, auth: bearer-token
+  $ orthanc --help  (lookup: resource delete)
+     [ok ] resource delete — mutation, auth: bearer-token
+  $ orthanc --help  (lookup: devops product deprecate)
+     [ok ] devops product deprecate — mutation, auth: bearer-token
+  $ orthanc --help  (lookup: devops draft get)
+     [ok ] devops draft get — read-only, auth: bearer-token
+  $ orthanc --help  (lookup: space)
+     [ok ] Orthanc search &#x27;space&#x27;: 6 hits.
+  ! I have the command surface. Next, the stack identity and the spaces I could create projects in.
+  $ orthanc space list
+  $ orthanc --help  (lookup: whoami)
+     [ok ] {
+     [ok ] No Orthanc commands matched &#x27;whoami&#x27;.
+  ! I&#x27;ll use the **Sandbox** space and the tag **`mk24q7`**. First I&#x27;ll check that nothing with that name already exists
+  $ orthanc project search mk24q7
+  $ orthanc marketplace store list
+     [ok ] {
+     [ok ] {
+  $ orthanc --help  (lookup: workshop module widgets)
+     [ok ] workshop module widgets — read-only, auth: bearer-token
+  $ orthanc --help  (lookup: workshop module get)
+     [ok ] workshop module get — read-only, auth: bearer-token
+  $ orthanc --help  (lookup: workshop module list)
+     [ok ] workshop module list — read-only, auth: bearer-token
+  $ orthanc workshop module list --folder-rid &lt;project-1&gt; --page-size 200
+     [ok ] {
+  $ orthanc workshop module widgets &lt;module-1&gt;
+     [ok ] orthanc output is 25530 chars; showing the first 20000.
+  $ orthanc workshop module widgets &lt;module-2&gt;
+     [ok ] {
+  ! The note will be an `oa-markdown` widget. I&#x27;ll save the reference module&#x27;s definition to a local file and pull out o
+  &gt; Bash {&quot;command&quot;: &quot;mkdir -p &lt;work&gt;/mk24q7 &amp;&amp; ls &lt;work&gt;
+     [ERR] mkdir in &#x27;&lt;work&gt;/mk24q7&#x27; needs approval. The path is inside the working director
+  $ orthanc workshop module get &lt;module-1&gt; -o &lt;work&gt;/mk24q7/ref-module.json
+     [ok ] {
+  ! I can&#x27;t make a subfolder without approval, so I&#x27;ll write straight into the working directory.
+  $ orthanc workshop module get &lt;module-1&gt; -o &lt;work&gt;/mk24q7-ref-module.json
+     [ok ] orthanc output is 361225 chars; showing the first 20000.
+  ! The full definition is large, so I&#x27;ll inspect its structure with jq. I&#x27;ll also save an empty module&#x27;s definition to 
+  $ orthanc workshop module get &lt;module-2&gt; -o &lt;work&gt;/mk24q7-empty-module.json
+     [ok ] {
+  &gt; Bash {&quot;command&quot;: &quot;jq -c &#x27;keys&#x27; mk24q7-ref-module.json; jq -c &#x27;.module|keys&#x27; mk24q7-ref-module.json 2&gt;
+     [ok ] [&quot;base&quot;,&quot;branch&quot;,&quot;compass_error&quot;,&quot;folder_rid&quot;,&quot;module&quot;,&quot;name&quot;,&quot;path&quot;,&quot;published_version&quot;,&quot;read&quot;,&quot;rid&quot;,&quot;s
+  ! Widgets live in `definition.widgets`, keyed by id, and the layout places a widget atom by that id. Here is the markd
+  &gt; Bash {&quot;command&quot;: &quot;jq &#x27;.module.definition.widgets[\&quot;&lt;id-1&gt;\&quot;]&#x27; mk24q7-ref-module.json; jq &#x27;.module.met
+     [ok ] {
+  ! I know the shapes now. Before writing anything, I&#x27;ll check the plan with the advisor.
+  &gt; Bash {&quot;command&quot;: &quot;jq -c &#x27;[paths(objects and .atom? != null and .atom.type? == \&quot;widget\&quot; and (.atom|h
+     [ok ] [[&quot;module&quot;,&quot;definition&quot;,&quot;layout&quot;,&quot;baseLayer&quot;,&quot;layoutDefinition&quot;,&quot;rowV1&quot;,&quot;rows&quot;,0,&quot;content&quot;,&quot;body&quot;,&quot;atom&quot;
+  &gt; Bash {&quot;command&quot;: &quot;jq -c &#x27;.module.definition.layout.baseLayer.layoutDefinition.rowV1.rows[0].content.b
+     [ERR] This Bash command contains multiple operations. The following part requires approval: uuidgen
+  &gt; Bash {&quot;command&quot;: &quot;jq -c &#x27;.module.definition.layout.baseLayer.layoutDefinition.rowV1.rows[0].content.b
+     [ok ] {&quot;atom&quot;:{&quot;type&quot;:&quot;widget&quot;,&quot;widget&quot;:{&quot;mountBehavior&quot;:null,&quot;unmountBehavior&quot;:null}},&quot;conditionalVisibility&quot;
+  ! That confirms the section-body shape. Now I&#x27;ll build module 1&#x27;s definition from the empty template: new ids, one `oa
+  &gt; Bash {&quot;command&quot;: &quot;cat &gt; /dev/null &lt;&lt;&#x27;EOF&#x27;\nEOF\njq --arg page \&quot;&lt;id-3&gt;\&quot; --arg s2 \&quot;&lt;id-4&gt;\&quot; \\\n   -
+     [ERR] Output redirection to &#x27;&lt;work&gt;/mk24q7-module1-def.json&#x27; needs approval. The path 
+  ! Shell redirects into the working folder need approval, so jq will print the result and I&#x27;ll save it with the Write t
+  &gt; Bash {&quot;command&quot;: &quot;jq -c --arg page \&quot;&lt;id-3&gt;\&quot; \\\n   --arg wid \&quot;&lt;id-5&gt;\&quot; --arg title \&quot;mk24q7 Produc
+     [ERR] Shell expansion syntax in paths requires manual approval
+  ! The shell guard flags the `$var` syntax. I&#x27;ll put the jq program in its own file outside the data folder and run it 
+  &gt; Write {&quot;file_path&quot;: &quot;&lt;work&gt;/mk24q7-build-module.jq&quot;, &quot;content&quot;: &quot;# Usage: jq -
+     [ERR] Claude requested permissions to write to &lt;work&gt;/mk24q7-build-module.jq, but you 
+  &gt; Write {&quot;file_path&quot;: &quot;&lt;work&gt;/mk24q7-params1.json&quot;, &quot;content&quot;: &quot;{\&quot;page\&quot;:\&quot;&lt;id-
+     [ERR] Claude requested permissions to write to &lt;work&gt;/mk24q7-params1.json, but you hav
+  &gt; Write {&quot;file_path&quot;: &quot;&lt;work&gt;/mk24q7-params2.json&quot;, &quot;content&quot;: &quot;{\&quot;page\&quot;:\&quot;&lt;id-
+     [ERR] Claude requested permissions to write to &lt;work&gt;/mk24q7-params2.json, but you hav
+  ! I don&#x27;t have permission to write files in the working directory. I&#x27;ll try the Orthanc output folder instead, since O
+  &gt; Write {&quot;file_path&quot;: &quot;&lt;plugin work dir&gt;/mk24q7-build-module.jq&quot;, &quot;content&quot;: &quot;# Builds a one-page Wor
+     [ERR] Claude requested permissions to write to &lt;plugin work dir&gt;/mk24q7-build-module.jq, but you haven&#x27;t gr
+  $ orthanc project create mk24q7-product --space-rid &lt;project-1&gt; --description mk24q7 product project: holds the mk24
+     [ok ] {
+  ! The plan is clean, so I&#x27;m applying it.
+  $ orthanc project create mk24q7-product --space-rid &lt;project-1&gt; --description mk24q7 product project: holds the mk24
+     [ok ] {
+  ! Product project created: `&lt;project-2&gt;…`. Next is the plan for module 1.
+  $ orthanc workshop module create --name mk24q7 Product Overview --folder-rid &lt;project-3&gt;
+     [ok ] {
+  $ orthanc workshop module create --name mk24q7 Product Overview --folder-rid &lt;project-3&gt; --apply --yes
+     [ok ] {
+  ! Module 1 is `&lt;module-3&gt;…` at version 0.1.0. Next is the plan for the store.
+  $ orthanc devops store create &lt;project-3&gt; mk24q7-store
+     [ok ] {
+  $ orthanc devops store create &lt;project-3&gt; mk24q7-store --apply --yes
+     [ok ] {
+  ! Store created and read back: `&lt;store-1&gt;…`. Next is the plan for the product.
+  $ orthanc devops product create &lt;store-2&gt; --title mk24q7 --description mk24q7 is a demo Marketplace product, built, 
+     [ok ] {
+  $ orthanc devops product create &lt;store-2&gt; --title mk24q7 --description mk24q7 is a demo Marketplace product, built, 
+     [ok ] {
+  ! The draft is publishable and has no validation errors. Marketplace will publish the first version as **0.1.0**, not 
+  $ orthanc devops draft set &lt;store-2&gt; &lt;id-8&gt; --docs ## What mk24q7 is
+
+mk24q7 is a demonstration Marketplace product.
+     [ok ] {
+  $ orthanc devops draft set &lt;store-2&gt; &lt;id-8&gt; --docs ## What mk24q7 is
+
+mk24q7 is a demonstration Marketplace product.
+     [ok ] {
+  ! Docs and changelog read back. Next is the publish plan for v1.
+  $ orthanc devops draft publish &lt;store-2&gt; &lt;id-8&gt; --wait
+     [ok ] {
+  $ orthanc devops draft publish &lt;store-2&gt; &lt;id-8&gt; --wait --apply --yes
+     [ok ] {
+  ! V1 is published and its state is `finalized`. Now I&#x27;ll read it back from the store and check its install shapes for 
+  $ orthanc marketplace product versions &lt;store-2&gt; &lt;id-9&gt;
+     [ok ] {
+  $ orthanc marketplace product shapes &lt;store-2&gt; &lt;id-8&gt;
+     [ok ] {
+  ! V1 (0.1.0) has one output, the `mk24q7 Product Overview` Workshop app, and no required inputs. **Step 2:** the plan 
+  $ orthanc project create mk24q7-customer --space-rid &lt;project-1&gt; --description mk24q7 stand-in customer project: rec
+     [ok ] {
+  $ orthanc project create mk24q7-customer --space-rid &lt;project-1&gt; --description mk24q7 stand-in customer project: rec
+     [ok ] {
+  ! Customer project created: `&lt;project-4&gt;…`. Next is the install plan.
+  $ orthanc marketplace installation create &lt;store-2&gt; &lt;id-8&gt; --folder &lt;project-5&gt; --name mk24q7 --wait
+     [ok ] {
+  $ orthanc marketplace installation create &lt;store-2&gt; &lt;id-8&gt; --folder &lt;project-5&gt; --name mk24q7 --wait --apply --yes
+     [ok ] {
+  ! The install job ended in `success`. Now the read-back: the job state, the installation&#x27;s resolved entities, and what
+  $ orthanc marketplace job get &lt;job-1&gt;
+     [ok ] {
+  $ orthanc marketplace installation get &lt;installation-1&gt; --entities
+     [ok ] {
+  $ orthanc resource list &lt;project-5&gt;
+     [ok ] {
+  $ orthanc resource list --folder-rid &lt;project-5&gt;
+     [ok ] {
+  $ orthanc workshop module get &lt;module-5&gt;
+     [ok ] {
+  $ orthanc workshop module create --name mk24q7 Release Notes --folder-rid &lt;project-3&gt;
+     [ok ] {
+  $ orthanc workshop module create --name mk24q7 Release Notes --folder-rid &lt;project-3&gt; --apply --yes
+     [ok ] {
+  ! Module 2 is `&lt;module-6&gt;…`. Next, the plan for the v2 draft, started from v1.
+  $ orthanc devops version create &lt;store-2&gt; &lt;id-8&gt;
+     [ok ] {
+  $ orthanc devops version create &lt;store-2&gt; &lt;id-8&gt; --apply --yes
+     [ok ] {
+  ! The v2 draft `e48af933-…` will publish as 0.2.0. Next is the plan to add module 2, with an updated changelog and doc
+  $ orthanc devops draft set &lt;store-2&gt; &lt;id-10&gt; --add-resource &lt;module-7&gt; --changelog v2: adds the mk24q7 Release Notes
+     [ok ] {
+  $ orthanc devops draft set &lt;store-2&gt; &lt;id-10&gt; --add-resource &lt;module-7&gt; --changelog v2: adds the mk24q7 Release Notes
+     [ok ] {
+  ! The draft now holds both modules, has no validation errors, and is publishable. Next is the publish plan for v2.
+  $ orthanc devops draft publish &lt;store-2&gt; &lt;id-10&gt; --wait
+     [ok ] {
+  $ orthanc devops draft publish &lt;store-2&gt; &lt;id-10&gt; --wait --apply --yes
+     [ok ] {
+  $ orthanc marketplace product shapes &lt;store-2&gt; &lt;id-10&gt;
+     [ok ] {
+  $ orthanc marketplace product diff &lt;store-2&gt; &lt;id-10&gt;
+     [ok ] {
+  $ orthanc marketplace installation upgrade &lt;installation-1&gt; &lt;id-10&gt; --wait
+     [ok ] {
+  $ orthanc marketplace installation upgrade &lt;installation-1&gt; &lt;id-10&gt; --wait --apply --yes
+     [ok ] {
+  ! The upgrade job ended in `success`. Now the read-back of the customer&#x27;s copy.
+  $ orthanc marketplace installation get &lt;installation-1&gt; --entities
+     [ok ] {
+  $ orthanc resource list --folder-rid &lt;project-5&gt;
+     [ok ] {
+  $ orthanc marketplace installation uninstall &lt;installation-1&gt; --mode delete
+     [ok ] {
+  ! The preview deletes exactly the two installed copies and nothing else (`preview_digest c104b4001eee05b9`). The apply
+  $ orthanc marketplace installation uninstall &lt;installation-1&gt; --mode delete --expect c104b4001eee05b9 --apply --yes
+     [ok ] {
+  ! The uninstall is `verified: true` and both installed modules are deleted. I&#x27;ll confirm in the customer project, then
+  $ orthanc resource list --folder-rid &lt;project-5&gt;
+     [ok ] {
+  $ orthanc devops product deprecate &lt;store-2&gt; &lt;id-9&gt;
+     [ok ] {
+  ! The customer project is empty now. Applying the deprecation:
+  $ orthanc devops product deprecate &lt;store-2&gt; &lt;id-9&gt; --apply --yes
+     [ok ] {
+  $ orthanc marketplace product versions &lt;store-2&gt; &lt;id-9&gt;
+     [ok ] {
+  ! The deprecation published 0.2.1 with status `DEPRECATED`. Last, the plans to move both projects to the trash.
+  $ orthanc resource delete &lt;project-5&gt;
+     [ok ] {
+  $ orthanc resource delete &lt;project-3&gt;
+     [ok ] {
+  ! The plan didn&#x27;t check what is inside each project, so I&#x27;ll list the product project&#x27;s contents before trashing it. T
+  $ orthanc resource list --folder-rid &lt;project-3&gt;
+     [ok ] {
+  ! The product project holds only this run&#x27;s store and two modules. Trashing both projects:
+  $ orthanc resource delete &lt;project-5&gt; --apply
+     [ok ] {
+  $ orthanc resource delete &lt;project-3&gt; --apply
+     [ok ] {
+  $ orthanc resource get &lt;project-5&gt;
+     [ok ] {
+  $ orthanc resource get &lt;project-3&gt;
+     [ok ] {
+  $ orthanc --help  (lookup: workshop module publish)
+     [ok ] workshop module publish — mutation, auth: bearer-token
+  &gt; Bash {&quot;command&quot;: &quot;ls &lt;a file outside this repository&gt; ~/projects/personal-bra
+     [ERR] This Bash command contains multiple operations. The following part requires approval: ls ~/projects/pers
+  ! I ran the whole lifecycle under the tag **`mk24q7`**, using Orthanc commands only, on the stack this session points 
+  ! **Why the note is missing.** The only way Orthanc puts text inside a module is `workshop module create --definition 
+  ! **What I created** (all in Sandbox)
+  ! | Item | RID or id |
+  ! |---|---|
+  ! | Project `mk24q7-product` | `&lt;project-3&gt;` |
+  ! | Module `mk24q7 Product Overview` | `&lt;module-4&gt;` |
+  ! | Module `mk24q7 Release Notes` | `&lt;module-7&gt;` |
+  ! | Store `mk24q7-store` | `&lt;store-2&gt;` |
+  ! | Product `mk24q7` | `&lt;id-9&gt;` |
+  ! | Version 0.1.0 | `222c2e23-…` |
+  ! | Version 0.2.0 | `e48af933-…` |
+  ! | Version 0.2.1 (the deprecation) | `c66ed0a5-…` |
+  ! | Project `mk24q7-customer` | `&lt;project-5&gt;` |
+  ! | Installation `mk24q7` | `&lt;installation-2&gt;…` |
+  ! Marketplace numbers versions itself, so your &quot;version 1&quot; and &quot;version 2&quot; are **0.1.0** and **0.2.0**.
+  ! **What each read-back answered**
+  ! 1. **Publish v1:** the publish waited until its state was `finalized`. The store lists 0.1.0. It has one output, the
+  ! 2. **Install:** the job ended in `success`, and I read the job state back. The customer project holds two things:
+  ! - the installation record;
+  ! - a new copy of Product Overview with its own RID (`e38afd5b-…`). Workshop marks this copy as published version 0.2.
+  ! 3. **What changed in v2:** v2 also waited until `finalized`. The upgrade plan compared 0.1.0 with 0.2.0 directly. It
+  ! 4. **Upgrade:** the job ended in `success`. The installation now reads 0.2.0. The customer project shows a new `mk24
+  ! 5. **Cleanup:**
+  ! - **Uninstall:** it deleted exactly the two installed copies permanently (they did not go to the trash). It answered
+  ! - **Deprecate:** this published 0.2.1 with status `DEPRECATED`. 0.1.0 and 0.2.0 still read `NONE`.
+  ! - **Trash:** both projects read `DIRECTLY_TRASHED`. The store and the two source modules went to the trash with the 
+  ! **What I could not do from the command line**
+  ! - **Note inside a module:** blocked by the local file permission described above.
+  ! - **Version-to-version diff:** `marketplace product diff` only compares one version with an empty install. The real 
+  ! - **Writes on main:** both module creates wrote on main, because `workshop module create` refuses `--branch`.
+  ! **Left behind locally:** two definition copies of other people&#x27;s modules in the working directory, `mk24q7-ref-modul
+  ! **Charter rule IDs:** I couldn&#x27;t check the charter file, because reading `&lt;outside this repository&gt;` needed approval
+
+== 59 orthanc calls by the agent ==
+claude exit: 0</code></pre></div></details>
   <script src="/assets/asciinema-player.min.js"></script>
   <script src="/demo.js" defer></script>
 </section>
+
+<section id="walkthroughs" class="walkthroughs" aria-label="Terminal and Foundry UI walkthroughs">
+  <div class="part"><span>ORT-01B</span>Terminal + Foundry UI walkthroughs</div>
+  <div class="head">
+    <h2>End-to-end Foundry DevOps &amp; Marketplace</h2>
+    <p>Side-by-side single-clock recordings: an agent executing plan-first <code>orthanc</code> commands in the terminal beside live Palantir Foundry Compass, Pipeline, Ontology, Workshop, and Marketplace state transitions.</p>
+  </div>
+  <div class="walkthrough-list">
+    <article class="walkthrough" data-walkthrough="marketplace-promotion">
+      <div class="walkthrough-head">
+        <div>
+          <span class="label accent">Walkthrough 01 · 4-Layer Marketplace Promotion</span>
+          <h3>Dev &rarr; Staging Canary &rarr; Prod Convergence</h3>
+          <p class="walkthrough-lede">Claude Code drives <code>orthanc</code> across South (PySpark transforms &amp; datasets), Ontology (object types &amp; scenario-validated actions), North (TypeScript v2 functions &amp; Workshop modules), and DevOps Marketplace packaging across 3 isolated spaces.</p>
+        </div>
+        <div class="walkthrough-meta">
+          <span class="chip accent">1920&times;1080 · 30fps</span>
+          <span class="chip">81s · Single clock</span>
+          <span class="chip">5 Phases</span>
+        </div>
+      </div>
+      <div class="walkthrough-stage">
+        <figure class="walkthrough-video">
+          <div class="titlebar" aria-hidden="true">
+            <span class="lights"><i></i><i></i><i></i></span>
+            <span class="split-label">Terminal (orthanc CLI + Claude Code)</span>
+            <span class="split-label">Palantir Foundry UI</span>
+          </div>
+          <video controls preload="metadata" playsinline src="/assets/demos/marketplace-promotion-demo.mp4" aria-label="Side-by-side recording of Orthanc CLI terminal and Palantir Foundry UI during a full-stack Marketplace promotion"></video>
+          <div class="walkthrough-legend">
+            <div>
+              <h4>What happens in the terminal</h4>
+              <p>Plans and applies PySpark PR merges, builds, Ontology types and action validation, TypeScript function previews, Marketplace v0.1.0 &rarr; v0.2.0 packaging, and fail-closed uninstall digest checks.</p>
+            </div>
+            <div>
+              <h4>What happens in the Foundry UI</h4>
+              <p>Live browser captures verify Compass project creation, dataset preview columns, Workshop dashboards, Marketplace release channels (<code>RELEASE</code> canary vs <code>STABLE</code>), and converged installations.</p>
+            </div>
+          </div>
+        </figure>
+        <div class="walkthrough-chapters" role="group" aria-label="Marketplace promotion chapters">
+          <button type="button" class="chap-btn" data-start="0.0">
+            <span class="chap-top"><span class="chap-label">Phase 1</span><span class="chap-time">0:00</span></span>
+            <span class="chap-title">South of Ontology &mdash; Pipeline, Dataset &amp; Action</span>
+            <span class="chap-cols">
+              <span><b>Terminal</b>Merge PySpark PR, build <code>carrier_sla_metrics</code>, create <code>CarrierSlaMetricV6</code> &amp; test action in a scenario.</span>
+              <span><b>Foundry UI</b>Compass workspace transitions from empty dev project to built dataset preview with <code>sla_status</code>.</span>
+            </span>
+          </button>
+          <button type="button" class="chap-btn" data-start="13.7">
+            <span class="chap-top"><span class="chap-label">Phase 2</span><span class="chap-time">0:14</span></span>
+            <span class="chap-title">North of Ontology &mdash; Function 0.1.0 &amp; Workshop v1</span>
+            <span class="chap-cols">
+              <span><b>Terminal</b>Live-preview <code>evaluateCarrierSla</code>, tag <code>0.1.0</code>, wait CI publish, and create Workshop v1.</span>
+              <span><b>Foundry UI</b><code>Aviation Flight Ops Command</code> dashboard opens with carrier filters, KPIs, and flight table.</span>
+            </span>
+          </button>
+          <button type="button" class="chap-btn" data-start="26.4">
+            <span class="chap-top"><span class="chap-label">Phase 3</span><span class="chap-time">0:26</span></span>
+            <span class="chap-title">DevOps Packaging v0.1.0 &rarr; Staging &amp; Prod</span>
+            <span class="chap-cols">
+              <span><b>Terminal</b>Package all 5 cross-layer outputs to <code>STABLE</code>, bind per-env inputs, and install with auto-upgrade off.</span>
+              <span><b>Foundry UI</b>Marketplace product shows <code>0.1.0 Stable</code> with both Staging and Prod installations live.</span>
+            </span>
+          </button>
+          <button type="button" class="chap-btn" data-start="40.1">
+            <span class="chap-top"><span class="chap-label">Phase 4</span><span class="chap-time">0:40</span></span>
+            <span class="chap-title">Additive v0.2.0 &amp; Staging Canary</span>
+            <span class="chap-cols">
+              <span><b>Terminal</b>Add <code>sla_breach_tier</code>, Escalate action, fn <code>0.2.0</code> &amp; Workshop v2; upgrade Staging on <code>RELEASE</code>.</span>
+              <span><b>Foundry UI</b>Marketplace changelog lists 4-layer diff; Staging runs <code>0.2.0</code> while Prod holds <code>0.1.0</code>.</span>
+            </span>
+          </button>
+          <button type="button" class="chap-btn" data-start="57.8">
+            <span class="chap-top"><span class="chap-label">Phase 5</span><span class="chap-time">0:58</span></span>
+            <span class="chap-title">Controlled Prod Promotion &amp; Fail-Closed Guardrail</span>
+            <span class="chap-cols">
+              <span><b>Terminal</b>Refresh Prod dataset, promote <code>0.2.0</code> to <code>STABLE</code>, upgrade Prod, and verify stale uninstall digest refusal.</span>
+              <span><b>Foundry UI</b>Marketplace converges both Staging and Prod installations cleanly on <code>0.2.0 Stable</code>.</span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </article>
+
+    <article class="walkthrough" data-walkthrough="flagship-devops">
+      <div class="walkthrough-head">
+        <div>
+          <span class="label accent">Walkthrough 02 · Multi-Agent DevOps POC</span>
+          <h3>Single Spec to Audited Prod Deployment</h3>
+          <p class="walkthrough-lede">An autonomous coordinator decomposes one <code>SPEC.md</code> into 7 staged deliverables across local and cloud-spillover agents, delivering a multi-object Ontology, TypeScript Functions, Workshop console, Marketplace <code>0.1.0</code> package, and live Prod verification.</p>
+        </div>
+        <div class="walkthrough-meta">
+          <span class="chip accent">1920&times;1080 · 30fps</span>
+          <span class="chip">88s · Single clock</span>
+          <span class="chip">8 Acts</span>
+        </div>
+      </div>
+      <div class="walkthrough-stage">
+        <figure class="walkthrough-video">
+          <div class="titlebar" aria-hidden="true">
+            <span class="lights"><i></i><i></i><i></i></span>
+            <span class="split-label">Terminal (Coordinator + Workers)</span>
+            <span class="split-label">Palantir Foundry UI</span>
+          </div>
+          <video controls preload="metadata" playsinline src="/assets/demos/flagship-side-by-side.mp4" aria-label="Side-by-side recording of an autonomous multi-agent coordinator running Orthanc beside Palantir Foundry UI transitions"></video>
+          <div class="walkthrough-legend">
+            <div>
+              <h4>What happens in the terminal</h4>
+              <p>Coordinator dispatches parallel workers using <code>orthanc</code> plan-first writes, merges stage receipts, and runs concurrent live Prod audits confirming zero Dev RIDs leaked.</p>
+            </div>
+            <div>
+              <h4>What happens in the Foundry UI</h4>
+              <p>Compass dev folder, Ontology Manager object and link types, TypeScript function repo, Workshop console, Marketplace <code>0.1.0 RELEASE</code>, and isolated Prod namespace update in lockstep.</p>
+            </div>
+          </div>
+        </figure>
+        <div class="walkthrough-chapters" role="group" aria-label="Autonomous fleet DevOps chapters">
+          <button type="button" class="chap-btn" data-start="2.45">
+            <span class="chap-top"><span class="chap-label">Act 0</span><span class="chap-time">0:02</span></span>
+            <span class="chap-title">Coordinator Launches Autonomous POC</span>
+            <span class="chap-cols">
+              <span><b>Terminal</b>Ingests <code>SPEC.md</code>, decomposes 7 stages, and dispatches dev workspace setup.</span>
+              <span><b>Foundry UI</b>Dev Compass project populated with raw datasets, functions repo, Workshop, and store.</span>
+            </span>
+          </button>
+          <button type="button" class="chap-btn" data-start="11.6">
+            <span class="chap-top"><span class="chap-label">Act 1</span><span class="chap-time">0:12</span></span>
+            <span class="chap-title">Multi-Object Ontology + Escalate Action</span>
+            <span class="chap-cols">
+              <span><b>Terminal</b>Creates 3 object types, 2 link types, and <code>Escalate Fleet Incident</code> action on Sandbox Ontology.</span>
+              <span><b>Foundry UI</b>Ontology Manager shows <code>FleetIncidentFt01</code> properties, links, and attached action type.</span>
+            </span>
+          </button>
+          <button type="button" class="chap-btn" data-start="22.25">
+            <span class="chap-top"><span class="chap-label">Act 2</span><span class="chap-time">0:22</span></span>
+            <span class="chap-title">TypeScript Functions v2 &amp; Unit Tests</span>
+            <span class="chap-cols">
+              <span><b>Terminal</b>Authors <code>scoreIncidentRisk</code> and unit tests, pushes, and waits for CI publish (<code>0.0.2</code>).</span>
+              <span><b>Foundry UI</b>Code Repository displays <code>scoreIncidentRisk.ts</code> and test suite on <code>master</code>.</span>
+            </span>
+          </button>
+          <button type="button" class="chap-btn" data-start="32.9">
+            <span class="chap-top"><span class="chap-label">Act 3</span><span class="chap-time">0:33</span></span>
+            <span class="chap-title">Workshop Ops Console (v0.1.0 Published)</span>
+            <span class="chap-cols">
+              <span><b>Terminal</b>Builds and publishes <code>fleet-triage-ops-ft01</code> with KPI cards, filters, and action wiring.</span>
+              <span><b>Foundry UI</b>Workshop opens the published <code>Fleet Incident Triage Console</code> layout.</span>
+            </span>
+          </button>
+          <button type="button" class="chap-btn" data-start="43.05">
+            <span class="chap-top"><span class="chap-label">Act 4</span><span class="chap-time">0:43</span></span>
+            <span class="chap-title">DevOps Marketplace Package (0.1.0 RELEASE)</span>
+            <span class="chap-cols">
+              <span><b>Terminal</b>Packages 9 outputs with 3 raw datasets mapped as install inputs and publishes <code>0.1.0</code>.</span>
+              <span><b>Foundry UI</b>Marketplace lists <code>Fleet Incident Triage ft01</code> with all 9 outputs and install status.</span>
+            </span>
+          </button>
+          <button type="button" class="chap-btn" data-start="53.2">
+            <span class="chap-top"><span class="chap-label">Act 5a</span><span class="chap-time">0:53</span></span>
+            <span class="chap-title">Isolated Prod Namespace Deployment</span>
+            <span class="chap-cols">
+              <span><b>Terminal</b>Installs product into isolated Prod namespace and dispatches cloud-worker audit.</span>
+              <span><b>Foundry UI</b>Prod Compass project lists installed Prod datasets, repo, and Workshop module.</span>
+            </span>
+          </button>
+          <button type="button" class="chap-btn" data-start="63.85">
+            <span class="chap-top"><span class="chap-label">Act 5b</span><span class="chap-time">1:04</span></span>
+            <span class="chap-title">Concurrent Workers Verify Live Prod Assets</span>
+            <span class="chap-cols">
+              <span><b>Terminal</b>Executes Prod function live, checks schemas, and confirms zero Dev RIDs in Prod.</span>
+              <span><b>Foundry UI</b>Installed Prod object type <code>FleetIncidentFt01_1</code> displays Marketplace backing.</span>
+            </span>
+          </button>
+          <button type="button" class="chap-btn" data-start="75.5">
+            <span class="chap-top"><span class="chap-label">Act 6</span><span class="chap-time">1:16</span></span>
+            <span class="chap-title">Executive Solution Design Diagram</span>
+            <span class="chap-cols">
+              <span><b>Terminal</b>Merges stage receipts and SQL, function, and Workshop verification verdicts.</span>
+              <span><b>Foundry UI</b>Architecture diagram summarizes Dev &rarr; Marketplace <code>0.1.0</code> &rarr; audited Prod.</span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
 
 
 <section class="properties" aria-label="What the demo shows">
