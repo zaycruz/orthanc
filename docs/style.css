@@ -155,7 +155,7 @@ section { padding: 56px 0 16px; }
   .specs { max-width: 560px; }
   .demo .stage { flex-direction: column; align-items: stretch; }
   .demo .term-window { width: auto; }
-  .ui-window { flex: none; width: auto; max-width: none; }
+  .ui-window, .demo .term-window.wide-cast + .ui-window { flex: none; width: auto; max-width: none; min-width: 0; }
 }
 @media (max-width: 760px) {
   .demo .stage { padding: 14px 0 0; gap: 14px; }
@@ -386,3 +386,17 @@ footer nav { display: flex; gap: 18px; font-size: 13px; }
   .vs-metrics { grid-template-columns: 1fr; }
   .vs-bar-row { grid-template-columns: 88px minmax(0, 1fr) 74px; }
 }
+
+/* Step tracker shown beside casts that have no Foundry video */
+.ui-window .shot:has(.ui-steps:not([hidden])) { line-height: normal; background: #fff; }
+.ui-window video[hidden] { display: none; }
+.demo .term-window.wide-cast + .ui-window { flex: 0 0 34%; min-width: 300px; }
+.ui-steps { position: relative; list-style: none; margin: 0; padding: 12px 14px; max-height: 470px; overflow-y: auto; scroll-behavior: smooth; font-size: 12.5px; line-height: 17px; color: var(--ink-body); }
+.ui-steps .phase { margin: 0 0 10px; }
+.ui-steps .phase-name { display: block; font: 500 10.5px/14px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ink); margin: 6px 0; }
+.ui-steps ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.ui-steps li[data-t] { display: grid; grid-template-columns: 26px 1fr; gap: 6px; padding: 6px 8px; border-radius: 6px; border: 1px solid var(--rule); opacity: .45; transition: opacity .25s, background .25s, border-color .25s; }
+.ui-steps li[data-t] b { font: 500 11px/17px var(--mono); color: var(--ink); }
+.ui-steps li[data-t] em { font-style: normal; font-weight: 600; color: var(--ink); }
+.ui-steps li.done { opacity: 1; }
+.ui-steps li.current { background: #f1f6ff; border-color: #9db8f0; }

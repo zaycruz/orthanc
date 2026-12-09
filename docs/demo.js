@@ -9,6 +9,12 @@
   var caption = document.getElementById('demo-caption');
   var suffix = ' Real commands and output, recorded live against a Foundry sandbox with Orthanc 0.3.0. The Foundry window beside it was recorded during the same run, on the same clock; long waits play at 20× on both sides. Everything created is deleted afterwards.';
   var video = document.getElementById('demo-video');
+  var termWindow = el.closest('.term-window');
+  var uiAddress = document.getElementById('demo-ui-address');
+  var uiCaption = document.getElementById('demo-ui-caption');
+  var stepsPanel = document.getElementById('demo-steps');
+  var stepItems = stepsPanel ? [].slice.call(stepsPanel.querySelectorAll('li[data-t]')) : [];
+  var useSteps = false;
   var player = null;
   var playing = false;
   var started = false;
@@ -16,7 +22,25 @@
 
   // Video time equals player time: each cast has no idle limit, and waits
   // were sped up by the same amount in the cast and the video.
+  // Step-tracker tabs have no video: light each step once the player reaches
+  // the time its result line printed.
+  function syncSteps(t) {
+    var last = null;
+    stepItems.forEach(function (li) {
+      var done = (t || 0) >= Number(li.dataset.t);
+      li.classList.toggle('done', done);
+      li.classList.remove('current');
+      if (done) last = li;
+    });
+    if (last) {
+      last.classList.add('current');
+      var top = last.offsetTop - stepsPanel.clientHeight / 2;
+      if (Math.abs(stepsPanel.scrollTop - top) > 40) stepsPanel.scrollTop = top;
+    }
+  }
+
   function syncVideo(t) {
+    if (useSteps) { syncSteps(t); return; }
     if (!video || isNaN(video.duration)) return;
     var target = Math.min(t || 0, video.duration - 0.05);
     var drift = target - video.currentTime;
@@ -33,11 +57,12 @@
     if (t && typeof t.then === 'function') t.then(syncVideo); else syncVideo(t);
   }, 200);
 
-  function options() {
+  function options(tab) {
     var narrow = window.innerWidth < 760;
+    var wideCast = Number(tab.dataset.cols || 64) > 80;
     return {
-      fit: narrow ? 'width' : false,
-      terminalFontSize: '14px',
+      fit: (narrow || wideCast) ? 'width' : false,
+      terminalFontSize: wideCast ? '12px' : '14px',
       terminalFontFamily: '"IBM Plex Mono", ui-monospace, Menlo, monospace',
       theme: 'orthanc',
       poster: 'npt:0:1'
@@ -48,7 +73,7 @@
     if (player) player.dispose();
     el.innerHTML = '';
     playing = false;
-    player = AsciinemaPlayer.create('/assets/demos/' + tab.dataset.demo + '.cast', el, options());
+    player = AsciinemaPlayer.create('/assets/demos/' + tab.dataset.demo + '.cast', el, options(tab));
     player.addEventListener('play', function () { playing = true; });
     player.addEventListener('playing', function () { playing = true; });
     player.addEventListener('pause', function () { playing = false; });
@@ -68,11 +93,18 @@
       t.tabIndex = t === tab ? 0 : -1;
     });
     title.textContent = 'orthanc — ' + tab.dataset.demo;
-    caption.textContent = tab.dataset.caption + suffix;
+    caption.textContent = tab.dataset.caption + (tab.dataset.suffix || suffix);
+    if (termWindow) termWindow.classList.toggle('wide-cast', Number(tab.dataset.cols || 64) > 80);
+    if (uiAddress) uiAddress.textContent = tab.dataset.uiAddress || 'Palantir Foundry';
+    if (uiCaption) uiCaption.textContent = tab.dataset.uiCaption || 'Foundry, recorded live during the run';
+    useSteps = tab.dataset.ui === 'steps' && !!stepsPanel;
+    if (stepsPanel) { stepsPanel.hidden = !useSteps; syncSteps(0); }
+    if (video) video.hidden = useSteps;
     document.querySelectorAll('[data-transcript]').forEach(function (block) {
       block.hidden = block.getAttribute('data-transcript') !== tab.dataset.demo;
     });
-    if (video) {
+    if (video && useSteps) video.pause();
+    if (video && !useSteps) {
       video.pause();
       video.src = '/assets/demos/' + tab.dataset.demo + '.mp4';
       video.currentTime = 0;
