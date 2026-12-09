@@ -54,7 +54,7 @@
 <section id="demo" class="demo">
   <link rel="stylesheet" href="/assets/asciinema-player.css">
   <div class="part"><span>ORT-01</span>Live runs · recorded against Foundry</div>
-  <div class="tabs demo-tabs" role="tablist" aria-label="Demo workflows"><button role="tab" aria-selected="true" aria-controls="demo-stage" id="demo-tab-basics" data-demo="basics" data-caption="Plan-first writes: create a folder, read it back, delete it.">Basics</button><button role="tab" aria-selected="false" aria-controls="demo-stage" id="demo-tab-pipeline" data-demo="pipeline" data-caption="Push a Python transform, wait for CI, build it on Foundry, and read the output.">Pipeline</button><button role="tab" aria-selected="false" aria-controls="demo-stage" id="demo-tab-ontology" data-demo="ontology" data-caption="Create object types on the pipeline output, add a property, link them, then remove it all.">Ontology</button><button role="tab" aria-selected="false" aria-controls="demo-stage" id="demo-tab-functions" data-demo="functions" data-caption="Preview a TypeScript function, tag it to publish, watch the check, and list versions.">Functions</button></div>
+  <div class="tabs demo-tabs" role="tablist" aria-label="Demo workflows"><button role="tab" aria-selected="true" aria-controls="demo-stage" id="demo-tab-basics" data-demo="basics" data-caption="Plan-first writes: create a folder, read it back, delete it.">Basics</button><button role="tab" aria-selected="false" aria-controls="demo-stage" id="demo-tab-pipeline" data-demo="pipeline" data-caption="Push a Python transform, wait for CI, build it on Foundry, and read the output.">Pipeline</button><button role="tab" aria-selected="false" aria-controls="demo-stage" id="demo-tab-ontology" data-demo="ontology" data-caption="Create object types on the pipeline output, add a property, link them, then remove it all.">Ontology</button><button role="tab" aria-selected="false" aria-controls="demo-stage" id="demo-tab-functions" data-demo="functions" data-caption="Preview a TypeScript function, tag it to publish, watch the check, and list versions.">Functions</button><button role="tab" aria-selected="false" aria-controls="demo-stage" id="demo-tab-devops-marketplace" data-demo="devops-marketplace" data-cols="120" data-ui="steps" data-ui-address="Marketplace · step tracker" data-ui-caption="Each step lights up as the run reaches it, on the same clock" data-caption="Build a Marketplace store and product, publish 0.1.0, install it into a customer project, ship 0.2.0, upgrade the install, then clean up: 23 steps." data-suffix=" A scripted live run against a Foundry sandbox: 53 orthanc calls, and every write prints its plan before --apply. At the end both demo projects are trashed and the product is deprecated; the store stays, because no command deletes a store. Resource IDs in this run are masked, and waits over 2 seconds are cut to 2.">DevOps &amp; Marketplace</button></div>
   <div class="stage" id="demo-stage" role="tabpanel">
     <div class="window term-window">
       <div class="titlebar" aria-hidden="true"><span class="lights"><i></i><i></i><i></i></span><span class="title" id="demo-title">orthanc — basics</span></div>
@@ -62,12 +62,90 @@
     </div>
     <figure class="window ui-window" aria-live="polite">
       <div class="titlebar light" aria-hidden="true"><span class="lights"><i></i><i></i><i></i></span><span class="address" id="demo-ui-address">Palantir Foundry</span></div>
-      <div class="shot"><video id="demo-video" muted playsinline preload="auto" src="/assets/demos/basics.mp4" aria-label="Synchronized video companion for the active Orthanc recording"></video></div>
+      <div class="shot"><video id="demo-video" muted playsinline preload="auto" src="/assets/demos/basics.mp4" aria-label="Synchronized video companion for the active Orthanc recording"></video><ol class="ui-steps" id="demo-steps" hidden aria-label="DevOps and Marketplace steps, highlighted as the run plays"><li class="phase"><span class="phase-name">Build & publish 0.1.0</span><ol><li data-t="1.73"><b>01</b><span><em>project</em> product project &lt;project-2&gt;</span></li><li data-t="2.47"><b>02</b><span><em>module</em> v1 Workshop module &lt;module-1&gt; created in the product project</span></li><li data-t="4.39"><b>03</b><span><em>store</em> Marketplace store &lt;store-1&gt; created in the product project</span></li><li data-t="6.40"><b>04</b><span><em>product</em> product &lt;id-1&gt; started draft &lt;id-2&gt;</span></li><li data-t="8.14"><b>05</b><span><em>draft set</em> draft &lt;id-2&gt; has its title, install mode, changelog and docs</span></li><li data-t="12.26"><b>06</b><span><em>publish</em> v1 published: version 0.1.0 (&lt;id-2&gt;)</span></li><li data-t="12.48"><b>07</b><span><em>shapes</em> v1 packages 1 output shape(s) and needs 1 input(s)</span></li></ol></li><li class="phase"><span class="phase-name">Install into a customer project</span><ol><li data-t="12.89"><b>08</b><span><em>locations</em> this stack can install into 3 folder(s) and 3 ontology(ies)</span></li><li data-t="14.39"><b>09</b><span><em>project</em> customer project &lt;project-3&gt; is empty and ready</span></li><li data-t="16.68"><b>10</b><span><em>create</em> install &lt;installation-1&gt; submitted, job &lt;job-1&gt;</span></li><li data-t="18.82"><b>11</b><span><em>job</em> installation job &lt;job-1&gt; reached state success</span></li><li data-t="19.78"><b>12</b><span><em>read-back</em> the customer project holds 1 module (&lt;module-2&gt;) whose note reads: 'Installed by the Orthanc demo. Version 1 of the product ship'</span></li></ol></li><li class="phase"><span class="phase-name">Ship 0.2.0</span><ol><li data-t="20.54"><b>13</b><span><em>module</em> v2 module &lt;module-3&gt; added to the product project</span></li><li data-t="22.72"><b>14</b><span><em>version</em> draft &lt;id-3&gt; started from v1 &lt;id-2&gt;</span></li><li data-t="25.09"><b>15</b><span><em>draft set</em> draft &lt;id-3&gt; now packages the new module</span></li><li data-t="27.83"><b>16</b><span><em>publish</em> v2 published: version 0.2.0 (&lt;id-3&gt;)</span></li><li data-t="28.31"><b>17</b><span><em>diff</em> the shapes each version adds, read by product diff: v2 adds 1 output(s) (workshopApplication ops-board-v2-112421575770), 0 dropped</span></li></ol></li><li class="phase"><span class="phase-name">Upgrade the install</span><ol><li data-t="30.27"><b>18</b><span><em>plan</em> plan: 0.1.0 to 0.2.0, direction upgrade, nothing sent</span></li><li data-t="32.27"><b>19</b><span><em>apply</em> installation &lt;installation-1&gt; moved 0.1.0 to 0.2.0, job &lt;job-2&gt;</span></li><li data-t="33.16"><b>20</b><span><em>read-back</em> the customer project now holds 2 modules; the new note reads: 'Added in version 2: the on-call note.'</span></li></ol></li><li class="phase"><span class="phase-name">Clean up</span><ol><li data-t="35.57"><b>21</b><span><em>uninstall</em> installation &lt;installation-1&gt; uninstalled, outputs deleted</span></li><li data-t="37.87"><b>22</b><span><em>deprecate</em> product &lt;id-1&gt; deprecated</span></li><li data-t="39.47"><b>23</b><span><em>trash</em> both demo projects read trash_status DIRECTLY_TRASHED; the product's newest version reads DEPRECATED; the store &lt;store-1&gt; still reads by RID, because no command deletes a store</span></li></ol></li></ol></div>
       <figcaption id="demo-ui-caption">Foundry, recorded live during the run</figcaption>
     </figure>
   </div>
   <p class="note" id="demo-caption">Plan-first writes: create a folder, read it back, delete it. Real commands and output, recorded live against a Foundry sandbox with Orthanc 0.3.0. The Foundry window beside it was recorded during the same run, on the same clock; long waits play at 20× on both sides. Everything created is deleted afterwards.</p>
-  <details class="manual transcript"><summary>Transcript</summary><div class="cmd" data-transcript="basics"><pre><code># agent: make a folder for Q3 docs. Plan first.
+  <details class="manual transcript"><summary>Transcript</summary><div class="cmd" data-transcript="devops-marketplace" hidden><pre><code>orthanc demo run 112421575770 on profile sandbox: every write is a plan first, any stop cleans up
+    $ orthanc --profile sandbox --non-interactive --agent project create orthanc-demo-product-112421575770 --space-rid &lt;project-1&gt; --description Orthanc demo product side; the demo trashes it
+    $ orthanc --profile sandbox --non-interactive --agent project create orthanc-demo-product-112421575770 --space-rid &lt;project-1&gt; --description Orthanc demo product side; the demo trashes it --apply
+ 1/23  build    project       product project &lt;project-2&gt;
+    $ orthanc --profile sandbox --non-interactive --agent workshop module create --name ops-board-112421575770 --folder-rid &lt;project-2&gt; --definition &lt;work&gt;/ops-board-112421575770.json
+    $ orthanc --profile sandbox --non-interactive --agent workshop module create --name ops-board-112421575770 --folder-rid &lt;project-2&gt; --definition &lt;work&gt;/ops-board-112421575770.json --apply --yes
+ 2/23  build    module        v1 Workshop module &lt;module-1&gt; created in the product project
+    $ orthanc --profile sandbox --non-interactive --agent devops store create &lt;project-2&gt; orthanc-demo-store-112421575770
+    $ orthanc --profile sandbox --non-interactive --agent devops store create &lt;project-2&gt; orthanc-demo-store-112421575770 --apply --yes
+ 3/23  build    store         Marketplace store &lt;store-1&gt; created in the product project
+    $ orthanc --profile sandbox --non-interactive --agent devops product create &lt;store-1&gt; --title Orthanc demo product 112421575770 --description Built by scripts/demo/devops_marketplace.py; deprecated and trashed when the run ends. --resource &lt;module-1&gt;
+    $ orthanc --profile sandbox --non-interactive --agent devops product create &lt;store-1&gt; --title Orthanc demo product 112421575770 --description Built by scripts/demo/devops_marketplace.py; deprecated and trashed when the run ends. --resource &lt;module-1&gt; --apply --yes
+ 4/23  build    product       product &lt;id-1&gt; started draft &lt;id-2&gt;
+    $ orthanc --profile sandbox --non-interactive --agent devops draft set &lt;store-1&gt; &lt;id-2&gt; --title Orthanc demo product 112421575770 --description A Workshop ops board, packaged and installed by an agent with no UI open. --install-mode production --increment MINOR --changelog Version 1: the ops board. --docs # Orthanc demo product. Built, installed and upgraded from the command line, with no Foundry UI.
+    $ orthanc --profile sandbox --non-interactive --agent devops draft set &lt;store-1&gt; &lt;id-2&gt; --title Orthanc demo product 112421575770 --description A Workshop ops board, packaged and installed by an agent with no UI open. --install-mode production --increment MINOR --changelog Version 1: the ops board. --docs # Orthanc demo product. Built, installed and upgraded from the command line, with no Foundry UI. --apply --yes
+ 5/23  build    draft set     draft &lt;id-2&gt; has its title, install mode, changelog and docs
+    $ orthanc --profile sandbox --non-interactive --agent devops draft publish &lt;store-1&gt; &lt;id-2&gt; --wait
+    $ orthanc --profile sandbox --non-interactive --agent devops draft publish &lt;store-1&gt; &lt;id-2&gt; --wait --apply --yes
+    $ orthanc --profile sandbox --non-interactive --agent marketplace product versions &lt;store-1&gt; &lt;id-1&gt;
+ 6/23  build    publish       v1 published: version 0.1.0 (&lt;id-2&gt;)
+    $ orthanc --profile sandbox --non-interactive --agent marketplace product shapes &lt;store-1&gt; &lt;id-2&gt;
+ 7/23  build    shapes        v1 packages 1 output shape(s) and needs 1 input(s)
+    $ orthanc --profile sandbox --non-interactive --agent marketplace install-locations
+ 8/23  install  locations     this stack can install into 3 folder(s) and 3 ontology(ies)
+    $ orthanc --profile sandbox --non-interactive --agent project create orthanc-demo-customer-112421575770 --space-rid &lt;project-1&gt; --description Orthanc demo customer side; the demo trashes it
+    $ orthanc --profile sandbox --non-interactive --agent project create orthanc-demo-customer-112421575770 --space-rid &lt;project-1&gt; --description Orthanc demo customer side; the demo trashes it --apply
+ 9/23  install  project       customer project &lt;project-3&gt; is empty and ready
+    $ orthanc --profile sandbox --non-interactive --agent marketplace installation create &lt;store-1&gt; &lt;id-2&gt; --folder &lt;project-3&gt; --name demo112421575770
+    $ orthanc --profile sandbox --non-interactive --agent marketplace installation create &lt;store-1&gt; &lt;id-2&gt; --folder &lt;project-3&gt; --name demo112421575770 --apply --yes
+10/23  install  create        install &lt;installation-1&gt; submitted, job &lt;job-1&gt;
+    $ orthanc --profile sandbox --non-interactive --agent marketplace job get &lt;job-1&gt;
+    $ orthanc --profile sandbox --non-interactive --agent marketplace job get &lt;job-1&gt;
+           install: job polled 2 time(s); state success
+11/23  install  job           installation job &lt;job-1&gt; reached state success
+    $ orthanc --profile sandbox --non-interactive --agent marketplace installation get &lt;installation-1&gt; --entities
+    $ orthanc --profile sandbox --non-interactive --agent workshop module list --folder-rid &lt;project-3&gt;
+    $ orthanc --profile sandbox --non-interactive --agent workshop module get &lt;module-2&gt;
+12/23  install  read-back     the customer project holds 1 module (&lt;module-2&gt;) whose note reads: 'Installed by the Orthanc demo. Version 1 of the product ship'
+    $ orthanc --profile sandbox --non-interactive --agent workshop module create --name ops-board-v2-112421575770 --folder-rid &lt;project-2&gt; --definition &lt;work&gt;/ops-board-v2-112421575770.json
+    $ orthanc --profile sandbox --non-interactive --agent workshop module create --name ops-board-v2-112421575770 --folder-rid &lt;project-2&gt; --definition &lt;work&gt;/ops-board-v2-112421575770.json --apply --yes
+13/23  change   module        v2 module &lt;module-3&gt; added to the product project
+    $ orthanc --profile sandbox --non-interactive --agent devops version create &lt;store-1&gt; &lt;id-2&gt;
+    $ orthanc --profile sandbox --non-interactive --agent devops version create &lt;store-1&gt; &lt;id-2&gt; --apply --yes
+14/23  change   version       draft &lt;id-3&gt; started from v1 &lt;id-2&gt;
+    $ orthanc --profile sandbox --non-interactive --agent devops draft set &lt;store-1&gt; &lt;id-3&gt; --add-resource &lt;module-3&gt; --changelog Version 2: added the on-call note, a second Workshop module. --increment MINOR
+    $ orthanc --profile sandbox --non-interactive --agent devops draft set &lt;store-1&gt; &lt;id-3&gt; --add-resource &lt;module-3&gt; --changelog Version 2: added the on-call note, a second Workshop module. --increment MINOR --apply --yes
+15/23  change   draft set     draft &lt;id-3&gt; now packages the new module
+    $ orthanc --profile sandbox --non-interactive --agent devops draft publish &lt;store-1&gt; &lt;id-3&gt; --wait
+    $ orthanc --profile sandbox --non-interactive --agent devops draft publish &lt;store-1&gt; &lt;id-3&gt; --wait --apply --yes
+    $ orthanc --profile sandbox --non-interactive --agent marketplace product versions &lt;store-1&gt; &lt;id-1&gt;
+16/23  change   publish       v2 published: version 0.2.0 (&lt;id-3&gt;)
+    $ orthanc --profile sandbox --non-interactive --agent marketplace product diff &lt;store-1&gt; &lt;id-2&gt;
+    $ orthanc --profile sandbox --non-interactive --agent marketplace product diff &lt;store-1&gt; &lt;id-3&gt;
+    $ orthanc --profile sandbox --non-interactive --agent marketplace product shapes &lt;store-1&gt; &lt;id-3&gt;
+17/23  change   diff          the shapes each version adds, read by product diff: v2 adds 1 output(s) (workshopApplication ops-board-v2-112421575770), 0 dropped
+    $ orthanc --profile sandbox --non-interactive --agent marketplace installation get &lt;installation-1&gt;
+    $ orthanc --profile sandbox --non-interactive --agent marketplace installation upgrade &lt;installation-1&gt; &lt;id-3&gt; --wait
+18/23  upgrade  plan          plan: 0.1.0 to 0.2.0, direction upgrade, nothing sent
+    $ orthanc --profile sandbox --non-interactive --agent marketplace installation upgrade &lt;installation-1&gt; &lt;id-3&gt; --wait --apply --yes
+19/23  upgrade  apply         installation &lt;installation-1&gt; moved 0.1.0 to 0.2.0, job &lt;job-2&gt;
+    $ orthanc --profile sandbox --non-interactive --agent marketplace installation get &lt;installation-1&gt;
+    $ orthanc --profile sandbox --non-interactive --agent workshop module list --folder-rid &lt;project-3&gt;
+    $ orthanc --profile sandbox --non-interactive --agent workshop module get &lt;module-4&gt;
+20/23  upgrade  read-back     the customer project now holds 2 modules; the new note reads: 'Added in version 2: the on-call note.'
+    $ orthanc --profile sandbox --non-interactive --agent marketplace installation uninstall &lt;installation-1&gt; --mode delete
+    $ orthanc --profile sandbox --non-interactive --agent marketplace installation uninstall &lt;installation-1&gt; --mode delete --expect &lt;digest&gt; --apply --yes
+21/23  cleanup  uninstall     installation &lt;installation-1&gt; uninstalled, outputs deleted
+    $ orthanc --profile sandbox --non-interactive --agent devops product deprecate &lt;store-1&gt; &lt;id-1&gt;
+    $ orthanc --profile sandbox --non-interactive --agent devops product deprecate &lt;store-1&gt; &lt;id-1&gt; --apply --yes
+    $ orthanc --profile sandbox --non-interactive --agent marketplace product versions &lt;store-1&gt; &lt;id-1&gt;
+22/23  cleanup  deprecate     product &lt;id-1&gt; deprecated
+    $ orthanc --profile sandbox --non-interactive --agent resource delete &lt;project-2&gt;
+    $ orthanc --profile sandbox --non-interactive --agent resource delete &lt;project-2&gt; --apply
+    $ orthanc --profile sandbox --non-interactive --agent resource get &lt;project-2&gt;
+    $ orthanc --profile sandbox --non-interactive --agent resource delete &lt;project-3&gt;
+    $ orthanc --profile sandbox --non-interactive --agent resource delete &lt;project-3&gt; --apply
+    $ orthanc --profile sandbox --non-interactive --agent resource get &lt;project-3&gt;
+23/23  cleanup  trash         both demo projects read trash_status DIRECTLY_TRASHED; the product's newest version reads DEPRECATED; the store &lt;store-1&gt; still reads by RID, because no command deletes a store
+RESULT ok run 112421575770; 53 orthanc calls</code></pre></div><div class="cmd" data-transcript="basics"><pre><code># agent: make a folder for Q3 docs. Plan first.
 $ orthanc folder create q3-docs -p $P
 {
   &quot;mode&quot;: &quot;plan&quot;,
@@ -85,7 +163,7 @@ $ F=$(orthanc folder create q3-docs -p $P --apply | jq -r .rid)
 $ orthanc folder get $F | jq &quot;{display_name, path}&quot;
 {
   &quot;display_name&quot;: &quot;q3-docs&quot;,
-  &quot;path&quot;: &quot;/Sandbox-c0c396/orthanc-e2e/q3-docs&quot;
+  &quot;path&quot;: &quot;/Sandbox/orthanc-e2e/q3-docs&quot;
 }
 # agent: done with it. Plan the delete.
 $ orthanc resource delete $F
@@ -108,7 +186,7 @@ $ cat */src/*/datasets/flights_enriched.py
 import polars as pl
 from transforms.api import Input, Output, transform
 
-ROOT = &quot;/Sandbox-c0c396/orthanc-e2e/flights-demo&quot;
+ROOT = &quot;/Sandbox/orthanc-e2e/flights-demo&quot;
 
 
 @transform.using(

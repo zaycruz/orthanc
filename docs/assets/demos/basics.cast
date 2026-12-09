@@ -240,7 +240,7 @@
 [0.047, "o", "}"]
 [0.044, "o", "\""]
 [0.405, "o", "\r\n"]
-[0.164, "o", "\u001b[1;39m{\r\n  \u001b[0m\u001b[1;34m\"display_name\"\u001b[0m\u001b[1;39m: \u001b[0m\u001b[0;32m\"q3-docs\"\u001b[0m\u001b[1;39m,\r\n  \u001b[0m\u001b[1;34m\"path\"\u001b[0m\u001b[1;39m: \u001b[0m\u001b[0;32m\"/Sandbox-c0c396/orthanc-e2e/q3-docs\"\u001b[0m\u001b[1;39m\r\n\u001b[1;39m}\u001b[0m\r\n"]
+[0.164, "o", "\u001b[1;39m{\r\n  \u001b[0m\u001b[1;34m\"display_name\"\u001b[0m\u001b[1;39m: \u001b[0m\u001b[0;32m\"q3-docs\"\u001b[0m\u001b[1;39m,\r\n  \u001b[0m\u001b[1;34m\"path\"\u001b[0m\u001b[1;39m: \u001b[0m\u001b[0;32m\"/Sandbox/orthanc-e2e/q3-docs\"\u001b[0m\u001b[1;39m\r\n\u001b[1;39m}\u001b[0m\r\n"]
 [0.334, "o", "\u001b[?25l"]
 [5.289, "o", "\u001b[2m"]
 [0.0, "o", "#"]

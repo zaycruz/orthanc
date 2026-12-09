@@ -111,7 +111,7 @@
 [0.038, "o", "p"]
 [0.037, "o", "y"]
 [0.401, "o", "\r\n"]
-[0.008, "o", "import polars as pl\r\nfrom transforms.api import Input, Output, transform\r\n\r\nROOT = \"/Sandbox-c0c396/orthanc-e2e/flights-demo\"\r\n\r\n\r\n@transform.using(\r\n    out=Output(f\"{ROOT}/flights_enriched\"),\r\n    flights=Input(f\"{ROOT}/flights\"),\r\n)\r\ndef compute(flights, out):\r\n    km = (pl.col(\"distance_mi\") * 1.609).round().cast(pl.Int64)\r\n    out.write_table(flights.polars(lazy=True).select(\r\n        \"flight_id\", \"carrier\", \"origin\", \"dest\", \"distance_mi\",\r\n        km.alias(\"distance_km\"), \"dep_delay_min\",\r\n    ))\r\n"]
+[0.008, "o", "import polars as pl\r\nfrom transforms.api import Input, Output, transform\r\n\r\nROOT = \"/Sandbox/orthanc-e2e/flights-demo\"\r\n\r\n\r\n@transform.using(\r\n    out=Output(f\"{ROOT}/flights_enriched\"),\r\n    flights=Input(f\"{ROOT}/flights\"),\r\n)\r\ndef compute(flights, out):\r\n    km = (pl.col(\"distance_mi\") * 1.609).round().cast(pl.Int64)\r\n    out.write_table(flights.polars(lazy=True).select(\r\n        \"flight_id\", \"carrier\", \"origin\", \"dest\", \"distance_mi\",\r\n        km.alias(\"distance_km\"), \"dep_delay_min\",\r\n    ))\r\n"]
 [2.008, "o", "\u001b[2m"]
 [0.0, "o", "#"]
 [0.024, "o", " "]
