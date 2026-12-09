@@ -32,6 +32,7 @@ NAV_HTML = (
     '<nav class="nav" aria-label="Primary">'
     '<a href="/#demo">Demo</a>'
     '<a href="/#install">Install</a>'
+    '<a href="/vs/">Compare</a>'
     '<a href="/docs/" aria-current="page">Docs</a>'
     '<a href="/changelog/">Changelog</a>'
     '<a href="/security/">Security</a>'
@@ -45,6 +46,7 @@ FOOTER_HTML = (
     '<a href="https://github.com/zaycruz/orthanc/blob/main/LICENSE" rel="noopener">license</a> '
     "in each archive. Palantir and Foundry are trademarks of Palantir Technologies Inc. Not affiliated.</p>"
     '<nav aria-label="Footer">'
+    '<a href="/vs/">Compare</a>'
     '<a href="/docs/">Docs</a>'
     '<a href="/security/">Security</a>'
     '<a href="https://github.com/zaycruz/orthanc" rel="noopener">GitHub</a>'
@@ -202,6 +204,7 @@ def build_llms_txt(version_tag: str, site_url: str, groups: list[dict], manifest
         f"- [Full LLM Reference]({site_url}/llms-full.txt): Complete self-contained Markdown reference for all {len(cmds)} commands, flags, envelope contract, and safety rules.",
         f"- [Agent Command Manifest]({site_url}/agent-manifest.json): Raw `orthanc --agent agent-manifest` JSON schema ({len(cmds)} commands, args, auth, approval gates).",
         f"- [Interactive Documentation]({site_url}/docs/): Searchable HTML reference grouped by Foundry resource.",
+        f"- [Orthanc vs Palantir MCP & pltr-cli]({site_url}/vs/): Empirical latency, token, safety, and feature comparison.",
         f"- [Security & Credentials]({site_url}/security/): Token storage (macOS Keychain, Linux Secret Service, 0600 file fallback), hosts contacted, and install verification.",
         f"- [Changelog]({site_url}/changelog/): Release history and breaking changes.",
         "",
@@ -748,6 +751,7 @@ def build_sitemap_xml(site_url: str) -> str:
     """Build valid XML sitemap for all human and agent-facing routes."""
     paths = [
         "/",
+        "/vs/",
         "/docs/",
         "/changelog/",
         "/security/",

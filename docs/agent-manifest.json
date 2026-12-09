@@ -2359,7 +2359,7 @@
             "takes_value": true
           }
         ],
-        "credential_store": "secret-service-or-file",
+        "credential_store": "macos-keychain",
         "description": "Read a token from stdin and store it in the OS credential store (macOS Keychain, Linux Secret Service or 0600 file)",
         "help": "orthanc auth store --help",
         "input": "token-on-stdin",
@@ -2368,7 +2368,7 @@
       },
       {
         "args": [],
-        "credential_store": "secret-service-or-file",
+        "credential_store": "macos-keychain",
         "description": "Delete the stored token of the active profile",
         "help": "orthanc auth delete --help",
         "kind": "local",
@@ -2449,7 +2449,7 @@
             "takes_value": true
           }
         ],
-        "credential_store": "secret-service-or-file",
+        "credential_store": "macos-keychain",
         "description": "Mint a short-lived bearer token from an OAuth client profile, and hand it to a command, a file, or the terminal",
         "help": "orthanc auth mint --help",
         "kind": "local",
@@ -2528,7 +2528,7 @@
             "takes_value": false
           }
         ],
-        "credential_store": "secret-service-or-file",
+        "credential_store": "macos-keychain",
         "description": "Create or replace a profile from flags (token or OAuth client)",
         "help": "orthanc configure configure --help",
         "kind": "local",
@@ -2582,7 +2582,7 @@
             "takes_value": false
           }
         ],
-        "credential_store": "secret-service-or-file",
+        "credential_store": "macos-keychain",
         "description": "Create a token profile; prompts for missing host and token",
         "help": "orthanc configure profile create --help",
         "input": "host-and-token",
@@ -2689,7 +2689,7 @@
             "takes_value": false
           }
         ],
-        "credential_store": "secret-service-or-file",
+        "credential_store": "macos-keychain",
         "description": "Delete a profile and its stored credentials",
         "help": "orthanc configure delete --help",
         "kind": "local",
@@ -5227,6 +5227,15 @@
             "repeatable": false,
             "required": false,
             "takes_value": true
+          },
+          {
+            "flag": "--full",
+            "help": "Also include outgoing link types and related action types in one call",
+            "kind": "option",
+            "name": "full",
+            "repeatable": false,
+            "required": false,
+            "takes_value": false
           }
         ],
         "auth": "bearer-token",
@@ -9146,6 +9155,30 @@
             "takes_value": true
           },
           {
+            "flag": "--registry",
+            "help": "Search the enrollment-wide Function Registry (all published functions, not only Ontology query types)",
+            "kind": "option",
+            "name": "registry",
+            "repeatable": false,
+            "required": false,
+            "takes_value": false
+          },
+          {
+            "flag": "--language",
+            "help": "Filter registry functions by runtime language (requires --registry)",
+            "kind": "option",
+            "name": "language",
+            "repeatable": false,
+            "required": false,
+            "takes_value": true,
+            "values": [
+              "python",
+              "typescript",
+              "compute-module",
+              "llm"
+            ]
+          },
+          {
             "flag": "--page-token",
             "help": "Page token of an earlier run: read the functions after it",
             "kind": "option",
@@ -9705,6 +9738,160 @@
         "help": "orthanc streams stream reset --help",
         "kind": "mutation",
         "path": "streams stream reset"
+      },
+      {
+        "args": [
+          {
+            "help": "Streaming dataset RID (ri.foundry.main.dataset.\u2026)",
+            "kind": "positional",
+            "name": "dataset_rid",
+            "repeatable": false,
+            "required": true,
+            "takes_value": true
+          },
+          {
+            "flag": "--branch",
+            "help": "Branch of the stream",
+            "kind": "option",
+            "name": "branch",
+            "repeatable": false,
+            "required": true,
+            "short": "-b",
+            "takes_value": true
+          },
+          {
+            "flag": "--file",
+            "help": "Local file whose raw bytes are published as a binary stream record",
+            "kind": "option",
+            "name": "file",
+            "repeatable": false,
+            "required": true,
+            "short": "-f",
+            "takes_value": true
+          },
+          {
+            "flag": "--view",
+            "help": "Stream view RID to write to (default: the latest stream view)",
+            "kind": "option",
+            "name": "view_rid",
+            "repeatable": false,
+            "required": false,
+            "takes_value": true
+          },
+          {
+            "flag": "--apply",
+            "help": "Send the change to Foundry. Without this flag the command prints the request as a plan and changes nothing",
+            "kind": "option",
+            "name": "apply",
+            "repeatable": false,
+            "required": false,
+            "takes_value": false
+          }
+        ],
+        "auth": "bearer-token",
+        "description": "Publish raw bytes to a binary stream; prints a plan unless --apply",
+        "help": "orthanc streams stream publish-binary --help",
+        "kind": "mutation",
+        "path": "streams stream publish-binary"
+      },
+      {
+        "args": [
+          {
+            "help": "Streaming dataset RID (ri.foundry.main.dataset.\u2026)",
+            "kind": "positional",
+            "name": "dataset_rid",
+            "repeatable": false,
+            "required": true,
+            "takes_value": true
+          },
+          {
+            "flag": "--branch",
+            "help": "Branch of the stream",
+            "kind": "option",
+            "name": "branch",
+            "repeatable": false,
+            "required": true,
+            "short": "-b",
+            "takes_value": true
+          },
+          {
+            "flag": "--view",
+            "help": "Stream view RID to inspect (default: the latest stream view)",
+            "kind": "option",
+            "name": "view_rid",
+            "repeatable": false,
+            "required": false,
+            "takes_value": true
+          }
+        ],
+        "auth": "bearer-token",
+        "description": "Show the latest end offset per partition of a high-scale stream",
+        "help": "orthanc streams stream end-offsets --help",
+        "kind": "read-only",
+        "path": "streams stream end-offsets"
+      },
+      {
+        "args": [
+          {
+            "help": "Streaming dataset RID (ri.foundry.main.dataset.\u2026)",
+            "kind": "positional",
+            "name": "dataset_rid",
+            "repeatable": false,
+            "required": true,
+            "takes_value": true
+          },
+          {
+            "flag": "--branch",
+            "help": "Branch of the stream",
+            "kind": "option",
+            "name": "branch",
+            "repeatable": false,
+            "required": true,
+            "short": "-b",
+            "takes_value": true
+          },
+          {
+            "flag": "--partition",
+            "help": "Partition identifier to read from",
+            "kind": "option",
+            "name": "partition",
+            "repeatable": false,
+            "required": true,
+            "takes_value": true
+          },
+          {
+            "flag": "--limit",
+            "help": "Maximum number of records to return",
+            "kind": "option",
+            "name": "limit",
+            "repeatable": false,
+            "required": true,
+            "takes_value": true
+          },
+          {
+            "flag": "--start-offset",
+            "help": "Offset to start reading from (default: earliest offset)",
+            "kind": "option",
+            "name": "start_offset",
+            "repeatable": false,
+            "required": false,
+            "takes_value": true
+          },
+          {
+            "flag": "--view",
+            "help": "Stream view RID to read from (default: the latest stream view)",
+            "kind": "option",
+            "name": "view_rid",
+            "repeatable": false,
+            "required": false,
+            "takes_value": true
+          }
+        ],
+        "auth": "bearer-token",
+        "description": "Read records from a partition of a high-scale stream",
+        "help": "orthanc streams stream records --help",
+        "kind": "read-only",
+        "path": "streams stream records"
       },
       {
         "args": [
@@ -14189,6 +14376,225 @@
       {
         "args": [
           {
+            "help": "Checkpoint record RID (ri.checkpoints.main.checkpoint.\u2026)",
+            "kind": "positional",
+            "name": "record_rid",
+            "repeatable": false,
+            "required": true,
+            "takes_value": true
+          },
+          {
+            "flag": "--output",
+            "help": "Also write the raw JSON response to this file",
+            "kind": "option",
+            "name": "output",
+            "repeatable": false,
+            "required": false,
+            "short": "-o",
+            "takes_value": true
+          }
+        ],
+        "auth": "bearer-token",
+        "description": "Show one checkpoint record by RID",
+        "help": "orthanc checkpoints get --help",
+        "kind": "read-only",
+        "path": "checkpoints get"
+      },
+      {
+        "args": [
+          {
+            "help": "Checkpoint record RIDs (1 to 100)",
+            "kind": "positional",
+            "name": "record_rids",
+            "repeatable": true,
+            "required": true,
+            "takes_value": true
+          },
+          {
+            "flag": "--output",
+            "help": "Also write the raw JSON response to this file",
+            "kind": "option",
+            "name": "output",
+            "repeatable": false,
+            "required": false,
+            "short": "-o",
+            "takes_value": true
+          }
+        ],
+        "auth": "bearer-token",
+        "description": "Fetch up to 100 checkpoint records in one batch",
+        "help": "orthanc checkpoints get-batch --help",
+        "kind": "read-only",
+        "path": "checkpoints get-batch"
+      },
+      {
+        "args": [
+          {
+            "flag": "--where",
+            "help": "Search filter object (or {\"filter\": ...}) as JSON, or @path to a JSON file",
+            "kind": "option",
+            "name": "where_clause",
+            "repeatable": false,
+            "required": true,
+            "takes_value": true
+          },
+          {
+            "flag": "--sort",
+            "help": "Sort direction for createdAt (ASC or DESC)",
+            "kind": "option",
+            "name": "sort",
+            "repeatable": false,
+            "required": false,
+            "takes_value": true
+          },
+          {
+            "flag": "--page-size",
+            "help": "Records per page",
+            "kind": "option",
+            "name": "page_size",
+            "repeatable": false,
+            "required": false,
+            "takes_value": true
+          },
+          {
+            "flag": "--page-token",
+            "help": "Page token from a previous search response",
+            "kind": "option",
+            "name": "page_token",
+            "repeatable": false,
+            "required": false,
+            "takes_value": true
+          },
+          {
+            "flag": "--all",
+            "help": "Follow page tokens and merge pages, up to --max-pages",
+            "kind": "option",
+            "name": "fetch_all",
+            "repeatable": false,
+            "required": false,
+            "takes_value": false
+          },
+          {
+            "default": "20",
+            "flag": "--max-pages",
+            "help": "Maximum pages to fetch with --all (default: 20, limit: 1000)",
+            "kind": "option",
+            "name": "max_pages",
+            "repeatable": false,
+            "required": false,
+            "takes_value": true
+          },
+          {
+            "flag": "--output",
+            "help": "Also write the raw or merged JSON response to this file",
+            "kind": "option",
+            "name": "output",
+            "repeatable": false,
+            "required": false,
+            "short": "-o",
+            "takes_value": true
+          }
+        ],
+        "auth": "bearer-token",
+        "description": "Search checkpoint records using a Public API v2 filter expression",
+        "help": "orthanc checkpoints search --help",
+        "kind": "read-only",
+        "path": "checkpoints search"
+      },
+      {
+        "args": [
+          {
+            "help": "Foundry resource RID (function, automation monitor, etc.)",
+            "kind": "positional",
+            "name": "resource_rid",
+            "repeatable": false,
+            "required": true,
+            "takes_value": true
+          },
+          {
+            "flag": "--start-time",
+            "help": "Return executions that started at or after this ISO 8601 timestamp",
+            "kind": "option",
+            "name": "start_time",
+            "repeatable": false,
+            "required": false,
+            "takes_value": true
+          },
+          {
+            "flag": "--end-time",
+            "help": "Return executions that started before this ISO 8601 timestamp",
+            "kind": "option",
+            "name": "end_time",
+            "repeatable": false,
+            "required": false,
+            "takes_value": true
+          },
+          {
+            "flag": "--where",
+            "help": "Execution search filter object as JSON, or @path to a JSON file",
+            "kind": "option",
+            "name": "where_clause",
+            "repeatable": false,
+            "required": false,
+            "takes_value": true
+          },
+          {
+            "flag": "--page-size",
+            "help": "Executions per page (2 to 100; listExecutions page tokens are inclusive)",
+            "kind": "option",
+            "name": "page_size",
+            "repeatable": false,
+            "required": false,
+            "takes_value": true
+          },
+          {
+            "flag": "--page-token",
+            "help": "Page token from a previous executions response",
+            "kind": "option",
+            "name": "page_token",
+            "repeatable": false,
+            "required": false,
+            "takes_value": true
+          },
+          {
+            "flag": "--all",
+            "help": "Follow page tokens and merge pages, up to --max-pages",
+            "kind": "option",
+            "name": "fetch_all",
+            "repeatable": false,
+            "required": false,
+            "takes_value": false
+          },
+          {
+            "default": "20",
+            "flag": "--max-pages",
+            "help": "Maximum pages to fetch with --all (default: 20, limit: 1000)",
+            "kind": "option",
+            "name": "max_pages",
+            "repeatable": false,
+            "required": false,
+            "takes_value": true
+          },
+          {
+            "flag": "--output",
+            "help": "Also write the raw or merged JSON response to this file",
+            "kind": "option",
+            "name": "output",
+            "repeatable": false,
+            "required": false,
+            "short": "-o",
+            "takes_value": true
+          }
+        ],
+        "auth": "bearer-token",
+        "description": "List monitored execution records for a Foundry resource",
+        "help": "orthanc observability executions --help",
+        "kind": "read-only",
+        "path": "observability executions"
+      },
+      {
+        "args": [
+          {
             "help": "Model RID (ri.models.main.model.\u2026)",
             "kind": "positional",
             "name": "model_rid",
@@ -15098,7 +15504,7 @@
             "takes_value": false
           }
         ],
-        "credential_store": "secret-service-or-file",
+        "credential_store": "macos-keychain",
         "description": "Set up a profile: host, token in the OS credential store, and default profile",
         "help": "orthanc onboarding --help",
         "input": "host-and-token",
@@ -16324,6 +16730,50 @@
           },
           {
             "flag": "--parent-rid",
+            "help": "Folder or project RID where the repository will be created",
+            "kind": "option",
+            "name": "parent_rid",
+            "repeatable": false,
+            "required": true,
+            "takes_value": true
+          },
+          {
+            "flag": "--template",
+            "help": "Parent template ID (run `orthanc repository templates list` to discover IDs)",
+            "kind": "option",
+            "name": "template",
+            "repeatable": false,
+            "required": true,
+            "takes_value": true
+          },
+          {
+            "flag": "--apply",
+            "help": "Send the change to Foundry. Without this flag the command prints the request as a plan and changes nothing",
+            "kind": "option",
+            "name": "apply",
+            "repeatable": false,
+            "required": false,
+            "takes_value": false
+          }
+        ],
+        "auth": "bearer-token",
+        "description": "Create a new code repository from any Foundry template; prints a plan unless --apply",
+        "help": "orthanc repository create --help",
+        "kind": "mutation",
+        "path": "repository create"
+      },
+      {
+        "args": [
+          {
+            "help": "Name of the new repository",
+            "kind": "positional",
+            "name": "name",
+            "repeatable": false,
+            "required": true,
+            "takes_value": true
+          },
+          {
+            "flag": "--parent-rid",
             "help": "Folder or project RID; the repository goes in this folder (a project RID: the project root)",
             "kind": "option",
             "name": "parent_rid",
@@ -16381,6 +16831,96 @@
         "help": "orthanc repository create-typescript-functions --help",
         "kind": "mutation",
         "path": "repository create-typescript-functions"
+      },
+      {
+        "args": [
+          {
+            "flag": "--namespace-rid",
+            "help": "Optional namespace RID to scope template availability",
+            "kind": "option",
+            "name": "namespace_rid",
+            "repeatable": false,
+            "required": false,
+            "takes_value": true
+          },
+          {
+            "flag": "--all",
+            "help": "Include internal templates not shown in the frontend picker",
+            "kind": "option",
+            "name": "all",
+            "repeatable": false,
+            "required": false,
+            "takes_value": false
+          }
+        ],
+        "auth": "bearer-token",
+        "description": "List available Foundry code repository templates",
+        "help": "orthanc repository templates list --help",
+        "kind": "read-only",
+        "path": "repository templates list"
+      },
+      {
+        "args": [
+          {
+            "help": "Code repository RID (ri.stemma.main.repository.\u2026)",
+            "kind": "positional",
+            "name": "repository_rid",
+            "repeatable": false,
+            "required": true,
+            "takes_value": true
+          },
+          {
+            "default": "master",
+            "flag": "--branch",
+            "help": "Target branch to inspect (default: master)",
+            "kind": "option",
+            "name": "branch",
+            "repeatable": false,
+            "required": false,
+            "takes_value": true
+          }
+        ],
+        "auth": "bearer-token",
+        "description": "Inspect whether a code repository needs a template upgrade and list open upgrade PRs",
+        "help": "orthanc repository upgrade-status --help",
+        "kind": "read-only",
+        "path": "repository upgrade-status"
+      },
+      {
+        "args": [
+          {
+            "help": "Code repository RID (ri.stemma.main.repository.\u2026)",
+            "kind": "positional",
+            "name": "repository_rid",
+            "repeatable": false,
+            "required": true,
+            "takes_value": true
+          },
+          {
+            "default": "master",
+            "flag": "--branch",
+            "help": "Target branch used to check upgrade status before sending (default: master)",
+            "kind": "option",
+            "name": "branch",
+            "repeatable": false,
+            "required": false,
+            "takes_value": true
+          },
+          {
+            "flag": "--apply",
+            "help": "Send the change to Foundry. Without this flag the command prints the request as a plan and changes nothing",
+            "kind": "option",
+            "name": "apply",
+            "repeatable": false,
+            "required": false,
+            "takes_value": false
+          }
+        ],
+        "auth": "bearer-token",
+        "description": "Open or update a template upgrade pull request for a code repository; prints a plan unless --apply",
+        "help": "orthanc repository upgrade --help",
+        "kind": "mutation",
+        "path": "repository upgrade"
       },
       {
         "args": [
@@ -16654,6 +17194,49 @@
         "help": "orthanc repository pull-request comment --help",
         "kind": "mutation",
         "path": "repository pull-request comment"
+      },
+      {
+        "args": [
+          {
+            "help": "Pull-request comment RID to edit",
+            "kind": "positional",
+            "name": "comment_rid",
+            "repeatable": false,
+            "required": true,
+            "takes_value": true
+          },
+          {
+            "help": "Replacement comment text",
+            "kind": "positional",
+            "name": "content",
+            "repeatable": false,
+            "required": true,
+            "takes_value": true
+          },
+          {
+            "flag": "--file-comment",
+            "help": "Edit a file-anchored inline comment instead of a global PR comment",
+            "kind": "option",
+            "name": "file_comment",
+            "repeatable": false,
+            "required": false,
+            "takes_value": false
+          },
+          {
+            "flag": "--apply",
+            "help": "Send the change to Foundry. Without this flag the command prints the request as a plan and changes nothing",
+            "kind": "option",
+            "name": "apply",
+            "repeatable": false,
+            "required": false,
+            "takes_value": false
+          }
+        ],
+        "auth": "bearer-token",
+        "description": "Edit an existing global or file pull-request comment; prints a plan unless --apply",
+        "help": "orthanc repository pull-request comment-update --help",
+        "kind": "mutation",
+        "path": "repository pull-request comment-update"
       },
       {
         "args": [
@@ -26902,6 +27485,95 @@
       {
         "args": [
           {
+            "help": "Compute module RID (ri.foundry.main.deployed-app.\u2026)",
+            "kind": "positional",
+            "name": "deployed_app_rid",
+            "repeatable": false,
+            "required": true,
+            "takes_value": true
+          },
+          {
+            "default": "master",
+            "flag": "--branch",
+            "help": "Branch of the compute module",
+            "kind": "option",
+            "name": "branch",
+            "repeatable": false,
+            "required": false,
+            "takes_value": true
+          },
+          {
+            "flag": "--function-name",
+            "help": "Optional single advertised function name to refresh (default: all imported functions)",
+            "kind": "option",
+            "name": "function_name",
+            "repeatable": false,
+            "required": false,
+            "takes_value": true
+          },
+          {
+            "flag": "--apply",
+            "help": "Send the refresh; without this flag the command prints a plan",
+            "kind": "option",
+            "name": "apply",
+            "repeatable": false,
+            "required": false,
+            "takes_value": false
+          },
+          {
+            "flag": "--yes",
+            "help": "Confirm --apply when running under --agent",
+            "kind": "option",
+            "name": "yes",
+            "repeatable": false,
+            "required": false,
+            "takes_value": false
+          }
+        ],
+        "auth": "bearer-token",
+        "description": "Refresh one or all imported compute module functions with bumped versions to propagate updated schemas",
+        "help": "orthanc compute functions refresh --help",
+        "kind": "mutation",
+        "path": "compute functions refresh"
+      },
+      {
+        "args": [
+          {
+            "help": "Function Registry RID to delete (ri.function-registry.main.function.\u2026)",
+            "kind": "positional",
+            "name": "function_rid",
+            "repeatable": false,
+            "required": true,
+            "takes_value": true
+          },
+          {
+            "flag": "--apply",
+            "help": "Delete the function; requires --yes (without --apply prints a plan)",
+            "kind": "option",
+            "name": "apply",
+            "repeatable": false,
+            "required": false,
+            "takes_value": false
+          },
+          {
+            "flag": "--yes",
+            "help": "Confirm destructive function deletion; required with --apply",
+            "kind": "option",
+            "name": "yes",
+            "repeatable": false,
+            "required": false,
+            "takes_value": false
+          }
+        ],
+        "auth": "bearer-token",
+        "description": "Delete a registered Function Registry function (plan unless --apply --yes)",
+        "help": "orthanc compute functions delete --help",
+        "kind": "mutation",
+        "path": "compute functions delete"
+      },
+      {
+        "args": [
+          {
             "help": "Developer Console application RID",
             "kind": "positional",
             "name": "application_rid",
@@ -27179,6 +27851,261 @@
         "help": "orthanc dev-console projects remove --help",
         "kind": "mutation",
         "path": "dev-console projects remove"
+      },
+      {
+        "args": [
+          {
+            "help": "Display name of the new application",
+            "kind": "positional",
+            "name": "name",
+            "repeatable": false,
+            "required": true,
+            "takes_value": true
+          },
+          {
+            "flag": "--parent-rid",
+            "help": "Parent Compass folder or project RID (ri.compass.main.folder.\u2026)",
+            "kind": "option",
+            "name": "parent_rid",
+            "repeatable": false,
+            "required": true,
+            "takes_value": true
+          },
+          {
+            "flag": "--organization-rid",
+            "help": "Owning organization RID (ri.multipass..organization.\u2026)",
+            "kind": "option",
+            "name": "organization_rid",
+            "repeatable": false,
+            "required": true,
+            "takes_value": true
+          },
+          {
+            "flag": "--description",
+            "help": "Optional description",
+            "kind": "option",
+            "name": "description",
+            "repeatable": false,
+            "required": false,
+            "takes_value": true
+          },
+          {
+            "flag": "--redirect-url",
+            "help": "OAuth redirect URL (repeatable)",
+            "kind": "option",
+            "name": "redirect_urls",
+            "repeatable": true,
+            "required": false,
+            "takes_value": true
+          },
+          {
+            "flag": "--allowed-org",
+            "help": "Allowed organization RID (repeatable; defaults to --organization-rid)",
+            "kind": "option",
+            "name": "allowed_orgs",
+            "repeatable": true,
+            "required": false,
+            "takes_value": true
+          },
+          {
+            "flag": "--apply",
+            "help": "Send the change to Foundry. Without this flag the command prints the request as a plan and changes nothing",
+            "kind": "option",
+            "name": "apply",
+            "repeatable": false,
+            "required": false,
+            "takes_value": false
+          }
+        ],
+        "auth": "bearer-token",
+        "description": "Create a Developer Console application with a public OAuth client; prints a plan unless --apply",
+        "help": "orthanc dev-console app create --help",
+        "kind": "mutation",
+        "path": "dev-console app create"
+      },
+      {
+        "args": [
+          {
+            "help": "Developer Console application RID",
+            "kind": "positional",
+            "name": "application_rid",
+            "repeatable": false,
+            "required": true,
+            "takes_value": true
+          },
+          {
+            "flag": "--name",
+            "help": "New display name",
+            "kind": "option",
+            "name": "name",
+            "repeatable": false,
+            "required": false,
+            "takes_value": true
+          },
+          {
+            "flag": "--description",
+            "help": "New description",
+            "kind": "option",
+            "name": "description",
+            "repeatable": false,
+            "required": false,
+            "takes_value": true
+          },
+          {
+            "flag": "--redirect-url",
+            "help": "Replace the public OAuth client's redirect URLs (repeatable)",
+            "kind": "option",
+            "name": "redirect_urls",
+            "repeatable": true,
+            "required": false,
+            "takes_value": true
+          },
+          {
+            "flag": "--apply",
+            "help": "Send the change to Foundry. Without this flag the command prints the request as a plan and changes nothing",
+            "kind": "option",
+            "name": "apply",
+            "repeatable": false,
+            "required": false,
+            "takes_value": false
+          }
+        ],
+        "auth": "bearer-token",
+        "description": "Update a Developer Console application's name, description, or OAuth redirect URLs; prints a plan unless --apply",
+        "help": "orthanc dev-console app update --help",
+        "kind": "mutation",
+        "path": "dev-console app update"
+      },
+      {
+        "args": [
+          {
+            "help": "Developer Console application RID",
+            "kind": "positional",
+            "name": "application_rid",
+            "repeatable": false,
+            "required": true,
+            "takes_value": true
+          }
+        ],
+        "auth": "bearer-token",
+        "description": "Inspect website domains, pending requests, and available front-door domains for a Developer Console application",
+        "help": "orthanc dev-console domains list --help",
+        "kind": "read-only",
+        "path": "dev-console domains list"
+      },
+      {
+        "args": [
+          {
+            "help": "Developer Console application RID",
+            "kind": "positional",
+            "name": "application_rid",
+            "repeatable": false,
+            "required": true,
+            "takes_value": true
+          },
+          {
+            "flag": "--domain",
+            "help": "Full domain or subdomain to register (for example app.example.palantirfoundry.com)",
+            "kind": "option",
+            "name": "domain",
+            "repeatable": false,
+            "required": true,
+            "takes_value": true
+          },
+          {
+            "flag": "--front-door-domain",
+            "help": "Front-door parent domain (default: the organization's first front-door domain)",
+            "kind": "option",
+            "name": "front_door_domain",
+            "repeatable": false,
+            "required": false,
+            "takes_value": true
+          },
+          {
+            "default": "Request website domain",
+            "flag": "--title",
+            "help": "Approval request title",
+            "kind": "option",
+            "name": "title",
+            "repeatable": false,
+            "required": false,
+            "takes_value": true
+          },
+          {
+            "default": "Requested via orthanc dev-console domains request",
+            "flag": "--description",
+            "help": "Approval request description",
+            "kind": "option",
+            "name": "description",
+            "repeatable": false,
+            "required": false,
+            "takes_value": true
+          },
+          {
+            "flag": "--authless",
+            "help": "Request an unauthenticated (authless) domain",
+            "kind": "option",
+            "name": "authless",
+            "repeatable": false,
+            "required": false,
+            "takes_value": false
+          },
+          {
+            "flag": "--apply",
+            "help": "Send the change to Foundry. Without this flag the command prints the request as a plan and changes nothing",
+            "kind": "option",
+            "name": "apply",
+            "repeatable": false,
+            "required": false,
+            "takes_value": false
+          }
+        ],
+        "auth": "bearer-token",
+        "description": "Request a hosted website domain for a Developer Console application; prints a plan unless --apply",
+        "help": "orthanc dev-console domains request --help",
+        "kind": "mutation",
+        "path": "dev-console domains request"
+      },
+      {
+        "args": [
+          {
+            "default": "overview",
+            "help": "Architecture topic to inspect (default: overview)",
+            "kind": "positional",
+            "name": "topic",
+            "repeatable": false,
+            "required": false,
+            "takes_value": true,
+            "values": [
+              "overview",
+              "application",
+              "pipeline",
+              "ontology",
+              "functions",
+              "compute",
+              "ai"
+            ]
+          },
+          {
+            "default": "markdown",
+            "flag": "--format",
+            "help": "Output format for the guidance text",
+            "kind": "option",
+            "name": "format",
+            "repeatable": false,
+            "required": false,
+            "takes_value": true,
+            "values": [
+              "markdown",
+              "json"
+            ]
+          }
+        ],
+        "auth": "none",
+        "description": "Offline curated Foundry solution architecture guidance mapped to orthanc commands",
+        "help": "orthanc docs guidance --help",
+        "kind": "local",
+        "path": "docs guidance"
       }
     ],
     "contract": {
@@ -27227,8 +28154,7 @@
       "FOUNDRY_PROFILE_<NAME>_TOKEN",
       "FOUNDRY_CLIENT_ID",
       "FOUNDRY_CLIENT_SECRET",
-      "XDG_CONFIG_HOME",
-      "ORTHANC_CREDENTIAL_STORE"
+      "XDG_CONFIG_HOME"
     ],
     "groups": [
       {
@@ -27582,7 +28508,7 @@
       {
         "description": "Create streams and publish records to them",
         "example": "orthanc streams stream get <stream_dataset> --branch master",
-        "how_it_works": "Creates streaming datasets and streams, reads a stream on a branch, publishes records to it, and resets it. Writes print a plan unless --apply.",
+        "how_it_works": "Creates streaming datasets and streams, reads a stream on a branch, inspects partition end offsets (`end-offsets`), reads partition records (`records`), publishes JSON or binary records (`publish`, `publish-batch`, `publish-binary`), and resets a stream. Writes print a plan unless --apply.",
         "path": "streams"
       },
       {
@@ -27610,6 +28536,18 @@
         "path": "language-models"
       },
       {
+        "description": "Read and search Foundry checkpoint records",
+        "example": "orthanc checkpoints search --where '{\"field\":\"checkpointType\",\"type\":\"eq\",\"value\":\"CONTOUR_EXPORT\"}'",
+        "how_it_works": "Reads and searches Foundry checkpoint records (`get`, `get-batch` up to 100 RIDs, and `search` with a Public API v2 `--where` filter). All endpoints are preview-only and send `preview=true`.",
+        "path": "checkpoints"
+      },
+      {
+        "description": "List monitored execution records for Foundry resources",
+        "example": "orthanc observability executions <resource_rid> --page-size 20",
+        "how_it_works": "Lists monitored execution records for a Foundry resource (`executions <resource_rid>`), with optional `--start-time`, `--end-time`, `--where` filter, and `--all` pagination.",
+        "path": "observability"
+      },
+      {
         "description": "Map the links around a resource",
         "example": "orthanc lineage graph <lineage_built_dataset> --edges build,sync --direction upstream",
         "how_it_works": "Maps the links around one resource. By default: folder and project-reference links. With `--edges build,sync`: dataset lineage, meaning the datasets, virtual tables and Data Connection sources that feed a dataset (upstream) or that it feeds (downstream), typed `build` (a transform or pipeline reads it), `sync` (a source writes it) or `unclassified`. Build and sync edges come from the current job specs; `dataset jobs list <rid> --details` shows what past jobs read. `lineage impact <rid>` walks the same build and sync edges downstream and adds, per dataset, its last build status and time, its state (`current`, `stale`, `failed`, `running`, `not-run`, `never-built`, `unknown`), the inputs newer than what its last job read, and its failing Data Health checks; run it before you change or rebuild a dataset and put the downstream list in the plan. For ontology dependencies use `orthanc dependency`.",
@@ -27623,15 +28561,9 @@
       }
     ],
     "keychain": {
-      "file_store": "$XDG_CONFIG_HOME/foundry/orthanc-credentials.json (mode 0600)",
-      "platform": "linux",
+      "platform": "macos",
       "read_fallback_service": "foundry-cli",
-      "service": "com.raava.orthanc",
-      "store_selection_env": "ORTHANC_CREDENTIAL_STORE",
-      "stores": [
-        "secret-service",
-        "file"
-      ]
+      "service": "com.raava.orthanc"
     },
     "name": "orthanc",
     "schema_version": "foundry-agent-v1"

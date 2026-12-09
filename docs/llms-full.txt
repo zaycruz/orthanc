@@ -1,6 +1,6 @@
-# Orthanc v0.7.19 — Complete Reference
+# Orthanc v0.7.21 — Complete Reference
 
-Orthanc (`orthanc 0.7.19`) is a compiled Rust CLI for Palantir Foundry with 572 commands (294 read-only, 248 mutations, 30 local) across 60 top-level command groups.
+Orthanc (`orthanc 0.7.21`) is a compiled Rust CLI for Palantir Foundry with 591 commands (303 read-only, 257 mutations, 31 local) across 62 top-level command groups.
 
 - Website: https://orthanc.sh/
 - Docs: https://orthanc.sh/docs/
@@ -15,11 +15,11 @@ export PATH="$HOME/.local/bin:$PATH"
 orthanc --version
 ```
 
-Pinned install (`v0.7.19`):
+Pinned install (`v0.7.21`):
 
 ```bash
 curl -fsSL https://github.com/zaycruz/orthanc/releases/latest/download/install.sh | \
-  ORTHANC_VERSION=v0.7.19 sh
+  ORTHANC_VERSION=v0.7.21 sh
 ```
 
 First-run setup:
@@ -90,7 +90,6 @@ Pass `--agent` on any command (including argument/parse errors) to emit one JSON
 - `FOUNDRY_CLIENT_ID`
 - `FOUNDRY_CLIENT_SECRET`
 - `XDG_CONFIG_HOME`
-- `ORTHANC_CREDENTIAL_STORE`
 
 ## Plan-First Safety & Operator Approval
 
@@ -443,7 +442,7 @@ orthanc admin user search <plat_user_search>
 - Arguments & flags:
   - `<user>` (required): User ID, user RID, or exact username or email
 
-### `dev-console` (18 commands)
+### `dev-console` (22 commands)
 
 Work with Developer Console applications and their SDKs
 
@@ -621,7 +620,51 @@ orthanc dev-console connect <devc_app>
   - `--project <PROJECTS>` (required): Compass project RID (ri.compass.main.folder.… or ri.compass.main.project.…); repeatable
   - `--apply`: Send the change to Foundry. Without this flag the command prints the request as a plan and changes nothing
 
-### `docs` (13 commands)
+#### `orthanc dev-console app create`
+
+- kind: `mutation` · auth: `bearer-token` · gates: `--apply`
+- Create a Developer Console application with a public OAuth client; prints a plan unless --apply
+- Arguments & flags:
+  - `<name>` (required): Display name of the new application
+  - `--parent-rid <PARENT_RID>` (required): Parent Compass folder or project RID (ri.compass.main.folder.…)
+  - `--organization-rid <ORGANIZATION_RID>` (required): Owning organization RID (ri.multipass..organization.…)
+  - `--description <DESCRIPTION>`: Optional description
+  - `--redirect-url <REDIRECT_URLS>`: OAuth redirect URL (repeatable)
+  - `--allowed-org <ALLOWED_ORGS>`: Allowed organization RID (repeatable; defaults to --organization-rid)
+  - `--apply`: Send the change to Foundry. Without this flag the command prints the request as a plan and changes nothing
+
+#### `orthanc dev-console app update`
+
+- kind: `mutation` · auth: `bearer-token` · gates: `--apply`
+- Update a Developer Console application's name, description, or OAuth redirect URLs; prints a plan unless --apply
+- Arguments & flags:
+  - `<application_rid>` (required): Developer Console application RID
+  - `--name <NAME>`: New display name
+  - `--description <DESCRIPTION>`: New description
+  - `--redirect-url <REDIRECT_URLS>`: Replace the public OAuth client's redirect URLs (repeatable)
+  - `--apply`: Send the change to Foundry. Without this flag the command prints the request as a plan and changes nothing
+
+#### `orthanc dev-console domains list`
+
+- kind: `read-only` · auth: `bearer-token`
+- Inspect website domains, pending requests, and available front-door domains for a Developer Console application
+- Arguments & flags:
+  - `<application_rid>` (required): Developer Console application RID
+
+#### `orthanc dev-console domains request`
+
+- kind: `mutation` · auth: `bearer-token` · gates: `--apply`
+- Request a hosted website domain for a Developer Console application; prints a plan unless --apply
+- Arguments & flags:
+  - `<application_rid>` (required): Developer Console application RID
+  - `--domain <DOMAIN>` (required): Full domain or subdomain to register (for example app.example.palantirfoundry.com)
+  - `--front-door-domain <FRONT_DOOR_DOMAIN>`: Front-door parent domain (default: the organization's first front-door domain)
+  - `--title <TITLE>` (default: `Request website domain`): Approval request title
+  - `--description <DESCRIPTION>` (default: `Requested via orthanc dev-console domains request`): Approval request description
+  - `--authless`: Request an unauthenticated (authless) domain
+  - `--apply`: Send the change to Foundry. Without this flag the command prints the request as a plan and changes nothing
+
+### `docs` (14 commands)
 
 Show Palantir documentation for one topic
 
@@ -731,6 +774,14 @@ orthanc docs search sql
 - Show the Palantir docs for TypeScript v2 functions
 - Arguments & flags:
   - `--format <FORMAT>` (default: `markdown`; values: `markdown`, `json`): Output format for the fetched documentation
+
+#### `orthanc docs guidance`
+
+- kind: `local` · auth: `none`
+- Offline curated Foundry solution architecture guidance mapped to orthanc commands
+- Arguments & flags:
+  - `[topic]` (default: `overview`; values: `overview`, `application`, `pipeline`, `ontology`, `functions`, `compute`, `ai`): Architecture topic to inspect (default: overview)
+  - `--format <FORMAT>` (default: `markdown`; values: `markdown`, `json`): Output format for the guidance text
 
 ### `osdk` (2 commands)
 
@@ -867,7 +918,7 @@ orthanc evals run list <evals_suite>
   - `--apply`: Save the definition; without this flag the command prints a plan
   - `--yes`: Confirm --apply when you run with --agent
 
-### `compute` (13 commands)
+### `compute` (15 commands)
 
 Inspect, manage, and run compute modules
 
@@ -1017,6 +1068,26 @@ orthanc compute info <compute_module>
   - `--description <DESCRIPTION>`: Optional function description
   - `--apply`: Send the change; without this flag the command prints a plan
   - `--yes`: Confirm --apply when running under --agent
+
+#### `orthanc compute functions refresh`
+
+- kind: `mutation` · auth: `bearer-token` · gates: `--apply, --yes`
+- Refresh one or all imported compute module functions with bumped versions to propagate updated schemas
+- Arguments & flags:
+  - `<deployed_app_rid>` (required): Compute module RID (ri.foundry.main.deployed-app.…)
+  - `--branch <BRANCH>` (default: `master`): Branch of the compute module
+  - `--function-name <FUNCTION_NAME>`: Optional single advertised function name to refresh (default: all imported functions)
+  - `--apply`: Send the refresh; without this flag the command prints a plan
+  - `--yes`: Confirm --apply when running under --agent
+
+#### `orthanc compute functions delete`
+
+- kind: `mutation` · auth: `bearer-token` · gates: `--apply, --yes`
+- Delete a registered Function Registry function (plan unless --apply --yes)
+- Arguments & flags:
+  - `<function_rid>` (required): Function Registry RID to delete (ri.function-registry.main.function.…)
+  - `--apply`: Delete the function; requires --yes (without --apply prints a plan)
+  - `--yes`: Confirm destructive function deletion; required with --apply
 
 ### `artifacts` (2 commands)
 
@@ -2362,6 +2433,7 @@ orthanc ontology object-count <ontology> <object_type>
   - `<ontology>` (required): Ontology RID or API name
   - `<object_type>` (required): Object type API name
   - `--branch <BRANCH>`: Ontology branch to read
+  - `--full`: Also include outgoing link types and related action types in one call
 
 #### `orthanc ontology action-type-list`
 
@@ -4589,7 +4661,7 @@ orthanc proposal list code-pr <code_repo>
   - `--apply`: Send the change to Foundry. Without this flag the command prints the request as a plan and changes nothing
   - `--yes`: Confirm the close; --apply refuses without this flag
 
-### `repository` (37 commands)
+### `repository` (42 commands)
 
 Read code repositories and CI checks; manage pull requests and tags; clone and push
 
@@ -4620,6 +4692,16 @@ orthanc repository checks list <code_repo> master
   - `--force`: Delete the target folder first if it is not empty
   - `--dry-run`: Print the clone plan and do not run git
 
+#### `orthanc repository create`
+
+- kind: `mutation` · auth: `bearer-token` · gates: `--apply`
+- Create a new code repository from any Foundry template; prints a plan unless --apply
+- Arguments & flags:
+  - `<name>` (required): Name of the new repository
+  - `--parent-rid <PARENT_RID>` (required): Folder or project RID where the repository will be created
+  - `--template <TEMPLATE>` (required): Parent template ID (run `orthanc repository templates list` to discover IDs)
+  - `--apply`: Send the change to Foundry. Without this flag the command prints the request as a plan and changes nothing
+
 #### `orthanc repository create-python-transforms`
 
 - kind: `mutation` · auth: `bearer-token` · gates: `--apply`
@@ -4636,6 +4718,31 @@ orthanc repository checks list <code_repo> master
 - Arguments & flags:
   - `<name>` (required): Name of the new repository
   - `--parent-rid <PARENT_RID>` (required): Folder or project RID; the repository goes in this folder
+  - `--apply`: Send the change to Foundry. Without this flag the command prints the request as a plan and changes nothing
+
+#### `orthanc repository templates list`
+
+- kind: `read-only` · auth: `bearer-token`
+- List available Foundry code repository templates
+- Arguments & flags:
+  - `--namespace-rid <NAMESPACE_RID>`: Optional namespace RID to scope template availability
+  - `--all`: Include internal templates not shown in the frontend picker
+
+#### `orthanc repository upgrade-status`
+
+- kind: `read-only` · auth: `bearer-token`
+- Inspect whether a code repository needs a template upgrade and list open upgrade PRs
+- Arguments & flags:
+  - `<repository_rid>` (required): Code repository RID (ri.stemma.main.repository.…)
+  - `--branch <BRANCH>` (default: `master`): Target branch to inspect (default: master)
+
+#### `orthanc repository upgrade`
+
+- kind: `mutation` · auth: `bearer-token` · gates: `--apply`
+- Open or update a template upgrade pull request for a code repository; prints a plan unless --apply
+- Arguments & flags:
+  - `<repository_rid>` (required): Code repository RID (ri.stemma.main.repository.…)
+  - `--branch <BRANCH>` (default: `master`): Target branch used to check upgrade status before sending (default: master)
   - `--apply`: Send the change to Foundry. Without this flag the command prints the request as a plan and changes nothing
 
 #### `orthanc repository pull-request list`
@@ -4697,6 +4804,16 @@ orthanc repository checks list <code_repo> master
   - `<pull_request_rid>` (required): Pull request RID
   - `<content>` (required): Comment text
   - `--apply`: Post the comment; without this flag the command prints a plan
+
+#### `orthanc repository pull-request comment-update`
+
+- kind: `mutation` · auth: `bearer-token` · gates: `--apply`
+- Edit an existing global or file pull-request comment; prints a plan unless --apply
+- Arguments & flags:
+  - `<comment_rid>` (required): Pull-request comment RID to edit
+  - `<content>` (required): Replacement comment text
+  - `--file-comment`: Edit a file-anchored inline comment instead of a global PR comment
+  - `--apply`: Send the change to Foundry. Without this flag the command prints the request as a plan and changes nothing
 
 #### `orthanc repository pull-request close`
 
@@ -5266,6 +5383,8 @@ orthanc functions versions <functions_repo_function>
   - `--output <OUTPUT>`: Also write the matching functions as JSON to this file
   - `--branch <BRANCH>`: Global branch RID (ri.branch..branch.…): list the functions the branch sees, through the registry search instead of the ontology read
   - `--ontology <ONTOLOGY>`: Ontology RID or API name to list (default: ORTHANC_ONTOLOGY, or the only visible ontology)
+  - `--registry`: Search the enrollment-wide Function Registry (all published functions, not only Ontology query types)
+  - `--language <LANGUAGE>` (values: `python`, `typescript`, `compute-module`, `llm`): Filter registry functions by runtime language (requires --registry)
   - `--page-token <PAGE_TOKEN>`: Page token of an earlier run: read the functions after it
 
 #### `orthanc functions value-type get`
@@ -5531,11 +5650,11 @@ orthanc space list
   - `<space_rid>` (required): Space RID (ri.compass.main.folder.…)
   - `--apply`: Send the change to Foundry. Without this flag the command prints the request as a plan and changes nothing
 
-### `streams` (6 commands)
+### `streams` (9 commands)
 
 Create streams and publish records to them
 
-**How it works:** Creates streaming datasets and streams, reads a stream on a branch, publishes records to it, and resets it. Writes print a plan unless --apply.
+**How it works:** Creates streaming datasets and streams, reads a stream on a branch, inspects partition end offsets (`end-offsets`), reads partition records (`records`), publishes JSON or binary records (`publish`, `publish-batch`, `publish-binary`), and resets a stream. Writes print a plan unless --apply.
 
 ```bash
 orthanc streams stream get <stream_dataset> --branch master
@@ -5612,6 +5731,38 @@ orthanc streams stream get <stream_dataset> --branch master
   - `--branch <BRANCH>` (required): Branch of the stream to reset
   - `--preview`: Call the Foundry preview version of this endpoint
   - `--apply`: Send the change to Foundry. Without this flag the command prints the request as a plan and changes nothing
+
+#### `orthanc streams stream publish-binary`
+
+- kind: `mutation` · auth: `bearer-token` · gates: `--apply`
+- Publish raw bytes to a binary stream; prints a plan unless --apply
+- Arguments & flags:
+  - `<dataset_rid>` (required): Streaming dataset RID (ri.foundry.main.dataset.…)
+  - `--branch <BRANCH>` (required): Branch of the stream
+  - `--file <FILE>` (required): Local file whose raw bytes are published as a binary stream record
+  - `--view <VIEW_RID>`: Stream view RID to write to (default: the latest stream view)
+  - `--apply`: Send the change to Foundry. Without this flag the command prints the request as a plan and changes nothing
+
+#### `orthanc streams stream end-offsets`
+
+- kind: `read-only` · auth: `bearer-token`
+- Show the latest end offset per partition of a high-scale stream
+- Arguments & flags:
+  - `<dataset_rid>` (required): Streaming dataset RID (ri.foundry.main.dataset.…)
+  - `--branch <BRANCH>` (required): Branch of the stream
+  - `--view <VIEW_RID>`: Stream view RID to inspect (default: the latest stream view)
+
+#### `orthanc streams stream records`
+
+- kind: `read-only` · auth: `bearer-token`
+- Read records from a partition of a high-scale stream
+- Arguments & flags:
+  - `<dataset_rid>` (required): Streaming dataset RID (ri.foundry.main.dataset.…)
+  - `--branch <BRANCH>` (required): Branch of the stream
+  - `--partition <PARTITION>` (required): Partition identifier to read from
+  - `--limit <LIMIT>` (required): Maximum number of records to return
+  - `--start-offset <START_OFFSET>`: Offset to start reading from (default: earliest offset)
+  - `--view <VIEW_RID>`: Stream view RID to read from (default: the latest stream view)
 
 ### `media-sets` (10 commands)
 
@@ -6482,3 +6633,67 @@ orthanc connectivity connection get <conn_source>
   - `--inputs-file <INPUTS_FILE>`: Read the inputs JSON array from this file
   - `--apply`: Publish the version; without this flag the command prints a plan
   - `--output <OUTPUT>`: Also write the JSON result to this file
+
+### `checkpoints` (3 commands)
+
+Read and search Foundry checkpoint records
+
+**How it works:** Reads and searches Foundry checkpoint records (`get`, `get-batch` up to 100 RIDs, and `search` with a Public API v2 `--where` filter). All endpoints are preview-only and send `preview=true`.
+
+```bash
+orthanc checkpoints search --where '{"field":"checkpointType","type":"eq","value":"CONTOUR_EXPORT"}'
+```
+
+#### `orthanc checkpoints get`
+
+- kind: `read-only` · auth: `bearer-token`
+- Show one checkpoint record by RID
+- Arguments & flags:
+  - `<record_rid>` (required): Checkpoint record RID (ri.checkpoints.main.checkpoint.…)
+  - `--output <OUTPUT>`: Also write the raw JSON response to this file
+
+#### `orthanc checkpoints get-batch`
+
+- kind: `read-only` · auth: `bearer-token`
+- Fetch up to 100 checkpoint records in one batch
+- Arguments & flags:
+  - `<record_rids>...` (required): Checkpoint record RIDs (1 to 100)
+  - `--output <OUTPUT>`: Also write the raw JSON response to this file
+
+#### `orthanc checkpoints search`
+
+- kind: `read-only` · auth: `bearer-token`
+- Search checkpoint records using a Public API v2 filter expression
+- Arguments & flags:
+  - `--where <WHERE_CLAUSE>` (required): Search filter object (or {"filter": ...}) as JSON, or @path to a JSON file
+  - `--sort <SORT>`: Sort direction for createdAt (ASC or DESC)
+  - `--page-size <PAGE_SIZE>`: Records per page
+  - `--page-token <PAGE_TOKEN>`: Page token from a previous search response
+  - `--all`: Follow page tokens and merge pages, up to --max-pages
+  - `--max-pages <MAX_PAGES>` (default: `20`): Maximum pages to fetch with --all (default: 20, limit: 1000)
+  - `--output <OUTPUT>`: Also write the raw or merged JSON response to this file
+
+### `observability` (1 command)
+
+List monitored execution records for Foundry resources
+
+**How it works:** Lists monitored execution records for a Foundry resource (`executions <resource_rid>`), with optional `--start-time`, `--end-time`, `--where` filter, and `--all` pagination.
+
+```bash
+orthanc observability executions <resource_rid> --page-size 20
+```
+
+#### `orthanc observability executions`
+
+- kind: `read-only` · auth: `bearer-token`
+- List monitored execution records for a Foundry resource
+- Arguments & flags:
+  - `<resource_rid>` (required): Foundry resource RID (function, automation monitor, etc.)
+  - `--start-time <START_TIME>`: Return executions that started at or after this ISO 8601 timestamp
+  - `--end-time <END_TIME>`: Return executions that started before this ISO 8601 timestamp
+  - `--where <WHERE_CLAUSE>`: Execution search filter object as JSON, or @path to a JSON file
+  - `--page-size <PAGE_SIZE>`: Executions per page (2 to 100; listExecutions page tokens are inclusive)
+  - `--page-token <PAGE_TOKEN>`: Page token from a previous executions response
+  - `--all`: Follow page tokens and merge pages, up to --max-pages
+  - `--max-pages <MAX_PAGES>` (default: `20`): Maximum pages to fetch with --all (default: 20, limit: 1000)
+  - `--output <OUTPUT>`: Also write the raw or merged JSON response to this file

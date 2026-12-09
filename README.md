@@ -4,7 +4,7 @@
 
 Orthanc is one Rust binary for Palantir Foundry. Every command can return one structured JSON envelope (`--agent`), and every command that changes Foundry prints the exact request as a plan and sends nothing until you add `--apply`. That gives an agent, or the person supervising it, a safe loop: read, plan, review, apply, read back.
 
-[orthanc.sh](https://orthanc.sh) · [Security & credentials](https://orthanc.sh/security/) · [Changelog](https://orthanc.sh/changelog/) · [claude-foundry](https://github.com/zaycruz/claude-foundry), the Claude Code plugin built on Orthanc
+[orthanc.sh](https://orthanc.sh) · [Compare vs MCP & pltr-cli](https://orthanc.sh/vs/) · [Docs](https://orthanc.sh/docs/) · [Security & credentials](https://orthanc.sh/security/) · [Changelog](https://orthanc.sh/changelog/) · [claude-foundry](https://github.com/zaycruz/claude-foundry), the Claude Code plugin built on Orthanc
 
 Orthanc is proprietary software distributed as compiled binaries. This repository does not contain or license the Rust source code.
 

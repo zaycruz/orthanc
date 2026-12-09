@@ -18,7 +18,7 @@
   <a class="skip" href="#main">Skip to content</a>
   <header class="masthead"><div class="wrap">
     <a class="brand" href="/">orthanc.sh</a>
-    <nav class="nav" aria-label="Primary"><a href="/#demo">Demo</a><a href="/#install">Install</a><a href="/docs/">Docs</a><a href="/changelog/">Changelog</a><a href="/security/">Security</a><a href="https://github.com/zaycruz/orthanc">GitHub</a></nav>
+    <nav class="nav" aria-label="Primary"><a href="/#demo">Demo</a><a href="/#install">Install</a><a href="/vs/">Compare</a><a href="/docs/">Docs</a><a href="/changelog/">Changelog</a><a href="/security/">Security</a><a href="https://github.com/zaycruz/orthanc">GitHub</a></nav>
   </div></header>
   <main id="main" class="wrap">
 
@@ -38,15 +38,15 @@
     </div>
   </div>
   <aside class="specs" aria-label="Orthanc at a glance">
-    <div class="specs-head"><span>Orthanc</span><a href="/changelog/" data-stable-version>v0.7.19</a></div>
+    <div class="specs-head"><span>Orthanc</span><a href="/changelog/" data-stable-version>v0.7.21</a></div>
     <dl>
-      <div><dt>Commands</dt><dd>572</dd></div>
-      <div><dt>Writes</dt><dd>248, all plan-first</dd></div>
-      <div><dt>Live tests</dt><dd>2,893 cases</dd></div>
+      <div><dt>Commands</dt><dd>591</dd></div>
+      <div><dt>Writes</dt><dd>257, all plan-first</dd></div>
+      <div><dt>Live tests</dt><dd>2,932 cases</dd></div>
       <div><dt>Nightly</dt><dd id="nightly-date">tracks main</dd></div>
       <div><dt>Platforms</dt><dd>macOS arm64 · x86_64, Linux x86_64</dd></div>
       <div><dt>Written in</dt><dd>Rust, no runtime deps</dd></div>
-      <div><dt>License</dt><dd>Proprietary, binary use granted</dd></div>
+      <div><dt>Compare</dt><dd><a href="/vs/">vs Palantir MCP &amp; pltr-cli →</a></dd></div>
     </dl>
   </aside>
 </div>
@@ -873,7 +873,7 @@ claude exit: 0</code></pre></div></details>
   <div class="part"><span>ORT-02</span>Guarantees</div>
   <div class="points">
     <div><h3>Plan first</h3><p>Every command that changes Foundry prints the exact request as a plan and changes nothing until you add <code>--apply</code>.</p><a class="see" href="#demo" data-show-demo="basics">See it in Basics</a></div>
-    <div><h3>One envelope</h3><p>Add <code>--agent</code> and any command, including a parse error, returns one <code>foundry-agent-v1</code> object: data, errors, warnings, pagination, always in the same place.</p></div>
+    <div><h3>One envelope</h3><p>Add <code>--agent</code> and any command, including a parse error, returns one <code>foundry-agent-v1</code> object: data, errors, warnings, pagination, always in the same place.</p><a class="see" href="/vs/">Orthanc vs MCP &amp; pltr-cli</a></div>
     <div><h3>Typed errors</h3><p>Every error has a type and a nonzero exit code. API errors carry Foundry's error name and say whether a retry can help.</p></div>
     <div><h3>Credentials out of band</h3><p>Tokens are stored once per profile, in the macOS Keychain or the Linux Secret Service (a 0600 file on a headless host), and read from stdin or the environment. They never enter argv, logs, or output.</p><a class="see" href="/security/">Security &amp; credentials</a></div>
   </div>
@@ -893,7 +893,7 @@ orthanc --version</code></pre><button class="copy" type="button" data-copy>Copy<
 &quot;$HOME/.local/orthanc-nightly/bin/orthanc&quot; --version</code></pre><button class="copy" type="button" data-copy>Copy</button></div></div>
     <div class="row"><div class="row-head"><h3>Pinned</h3><p>Any stable tag via <code>ORTHANC_VERSION</code>.</p></div>
       <div class="cmd"><pre><code>curl -fsSL https://github.com/zaycruz/orthanc/releases/latest/download/install.sh | \
-  ORTHANC_VERSION=v0.7.19 sh</code></pre><button class="copy" type="button" data-copy>Copy</button></div></div>
+  ORTHANC_VERSION=v0.7.21 sh</code></pre><button class="copy" type="button" data-copy>Copy</button></div></div>
     <div class="row"><div class="row-head"><h3>First run</h3><p>In an interactive terminal the installer starts onboarding: it creates a profile and stores the token once, in the Keychain on macOS and in the Secret Service on Linux, or in a 0600 file on a headless Linux host. Set <code>ORTHANC_SKIP_ONBOARDING=1</code> to defer.</p></div>
       <div class="cmd"><pre><code>orthanc onboarding
 orthanc configure set-active PROFILE</code></pre><button class="copy" type="button" data-copy>Copy</button></div></div>
@@ -916,7 +916,7 @@ install -m 755 orthanc ~/.local/bin/orthanc</code></pre><button class="copy" typ
 
 <section id="agent-docs">
   <div class="part"><span>ORT-03B</span>Documentation &amp; agent discovery</div>
-  <div class="head"><h2>Human &amp; agent docs</h2><p>Browse all 572 commands or point an agent directly at the plain-text and JSON endpoints.</p></div>
+  <div class="head"><h2>Human &amp; agent docs</h2><p>Browse all 591 commands or point an agent directly at the plain-text and JSON endpoints.</p></div>
   <div class="agent-endpoints">
     <a class="endpoint-card" href="/docs/">
       <span class="label accent">HTML</span>
@@ -944,7 +944,7 @@ install -m 755 orthanc ~/.local/bin/orthanc</code></pre><button class="copy" typ
   </main>
   <footer><div class="wrap">
     <p>Orthanc is proprietary software distributed as compiled binaries under the <a href="https://github.com/zaycruz/orthanc/blob/main/LICENSE" rel="noopener">license</a> in each archive. Palantir and Foundry are trademarks of Palantir Technologies Inc. Not affiliated.</p>
-    <nav aria-label="Footer"><a href="/docs/">Docs</a><a href="/security/">Security</a><a href="https://github.com/zaycruz/orthanc" rel="noopener">GitHub</a><a href="https://github.com/zaycruz/orthanc/releases" rel="noopener">Releases</a><a href="https://github.com/zaycruz/orthanc/issues" rel="noopener">Issues</a></nav>
+    <nav aria-label="Footer"><a href="/vs/">Compare</a><a href="/docs/">Docs</a><a href="/security/">Security</a><a href="https://github.com/zaycruz/orthanc" rel="noopener">GitHub</a><a href="https://github.com/zaycruz/orthanc/releases" rel="noopener">Releases</a><a href="https://github.com/zaycruz/orthanc/issues" rel="noopener">Issues</a></nav>
   </div></footer>
   <script src="/site.js" defer></script>
 </body>
