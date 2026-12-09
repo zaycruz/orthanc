@@ -1,4 +1,4 @@
-{"version":3,"term":{"cols":64,"rows":24},"timestamp":1790338533,"command":"/Users/master/.superconductor/workspaces/2fed4c4f-3b3b-4275-8b2b-3fda105b1ff7/sc-condensed-fermion-2d83/orthanc-source/scripts/e2e/keychain-env.sh zap /bin/bash /tmp/demo5/pipeline.sh","env":{"SHELL":"/bin/zsh"}}
+{"version":3,"term":{"cols":64,"rows":24},"timestamp":1790338533,"env":{"SHELL":"/bin/zsh"}}
 [0.2, "o", "\u001b[3J\u001b[H\u001b[2J"]
 [0.0, "o", "\u001b[?25l"]
 [0.006, "o", "\u001b[?25l"]
@@ -589,7 +589,7 @@
 [0.044, "o", "]"]
 [0.041, "o", "\""]
 [0.399, "o", "\r\n"]
-[0.014, "o", "\u001b[0;32m\"plan\"\u001b[0m\r\n\u001b[0;32m\"ri.foundry.main.dataset.6042f8e6-7713-4d40-96ed-124069f4365a\"\u001b[0m\r\n"]
+[0.014, "o", "\u001b[0;32m\"plan\"\u001b[0m\r\n\u001b[0;32m\"ri.foundry.main.dataset.00000000-0000-0000-0000-000000000003\"\u001b[0m\r\n"]
 [2.007, "o", "\u001b[2m"]
 [0.0, "o", "#"]
 [0.026, "o", " "]
@@ -731,7 +731,7 @@
 [0.036, "o", "$"]
 [0.038, "o", "B"]
 [0.399, "o", "\r\n"]
-[0.734, "o", "ri.foundry.main.build.41b4e619-a3cb-4fee-862d-c59a7fda68a1\r\n"]
+[0.734, "o", "ri.foundry.main.build.00000000-0000-0000-0000-000000000004\r\n"]
 [0.33, "o", "\u001b[?25l"]
 [2.256, "o", "\u001b[1;32m$\u001b[0m "]
 [0.0, "o", "w"]

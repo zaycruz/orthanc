@@ -1,4 +1,4 @@
-{"version":3,"term":{"cols":64,"rows":24},"timestamp":1790343431,"command":"/Users/master/.superconductor/workspaces/2fed4c4f-3b3b-4275-8b2b-3fda105b1ff7/sc-condensed-fermion-2d83/orthanc-source/scripts/e2e/keychain-env.sh zap /bin/bash /tmp/demo5/basics.sh","env":{"SHELL":"/bin/zsh"}}
+{"version":3,"term":{"cols":64,"rows":24},"timestamp":1790343431,"env":{"SHELL":"/bin/zsh"}}
 [0.19, "o", "\u001b[3J\u001b[H\u001b[2J"]
 [0.0, "o", "\u001b[?25l"]
 [0.007, "o", "\u001b[?25l"]
@@ -88,7 +88,7 @@
 [0.046, "o", "$"]
 [0.045, "o", "P"]
 [0.408, "o", "\r\n"]
-[0.015, "o", "{\r\n  \"mode\": \"plan\",\r\n  \"request\": {\r\n    \"body\": {\r\n      \"displayName\": \"q3-docs\",\r\n      \"parentFolderRid\": \"ri.compass.main.folder.f23e9fb1-b130-401d-9612-c6b8a1edb159\"\r\n    },\r\n    \"path\": \"/v2/filesystem/folders\",\r\n    \"verb\": \"POST\"\r\n  }\r\n}\r\n"]
+[0.015, "o", "{\r\n  \"mode\": \"plan\",\r\n  \"request\": {\r\n    \"body\": {\r\n      \"displayName\": \"q3-docs\",\r\n      \"parentFolderRid\": \"ri.compass.main.folder.00000000-0000-0000-0000-000000000001\"\r\n    },\r\n    \"path\": \"/v2/filesystem/folders\",\r\n    \"verb\": \"POST\"\r\n  }\r\n}\r\n"]
 [2.21, "o", "\u001b[2m"]
 [0.0, "o", "#"]
 [0.021, "o", " "]
@@ -311,7 +311,7 @@
 [0.042, "o", "$"]
 [0.042, "o", "F"]
 [0.399, "o", "\r\n"]
-[0.014, "o", "{\r\n  \"mode\": \"plan\",\r\n  \"request\": {\r\n    \"body\": null,\r\n    \"path\": \"/v2/filesystem/resources/ri.compass.main.folder.bfcd49bd-7d5c-4113-8300-78a84234f830\",\r\n    \"verb\": \"DELETE\"\r\n  }\r\n}\r\n"]
+[0.014, "o", "{\r\n  \"mode\": \"plan\",\r\n  \"request\": {\r\n    \"body\": null,\r\n    \"path\": \"/v2/filesystem/resources/ri.compass.main.folder.00000000-0000-0000-0000-000000000002\",\r\n    \"verb\": \"DELETE\"\r\n  }\r\n}\r\n"]
 [2.21, "o", "\u001b[2m"]
 [0.0, "o", "#"]
 [0.024, "o", " "]

@@ -18,7 +18,7 @@
   <a class="skip" href="#main">Skip to content</a>
   <header class="masthead"><div class="wrap">
     <a class="brand" href="/">orthanc.sh</a>
-    <nav class="nav" aria-label="Primary"><a href="/#demo">Demo</a><a href="/#install">Install</a><a href="/docs/">Docs</a><a href="/changelog/">Changelog</a><a href="/security/">Security</a><a href="https://github.com/zaycruz/orthanc">GitHub</a></nav>
+    <nav class="nav" aria-label="Primary"><a href="/#demo">Demo</a><a href="/#install">Install</a><a href="/vs/">Compare</a><a href="/docs/">Docs</a><a href="/changelog/">Changelog</a><a href="/security/">Security</a><a href="https://github.com/zaycruz/orthanc">GitHub</a></nav>
   </div></header>
   <main id="main" class="wrap">
 
@@ -38,15 +38,15 @@
     </div>
   </div>
   <aside class="specs" aria-label="Orthanc at a glance">
-    <div class="specs-head"><span>Orthanc</span><a href="/changelog/" data-stable-version>v0.7.19</a></div>
+    <div class="specs-head"><span>Orthanc</span><a href="/changelog/" data-stable-version>v0.7.21</a></div>
     <dl>
-      <div><dt>Commands</dt><dd>572</dd></div>
-      <div><dt>Writes</dt><dd>248, all plan-first</dd></div>
-      <div><dt>Live tests</dt><dd>2,893 cases</dd></div>
+      <div><dt>Commands</dt><dd>591</dd></div>
+      <div><dt>Writes</dt><dd>257, all plan-first</dd></div>
+      <div><dt>Live tests</dt><dd>2,932 cases</dd></div>
       <div><dt>Nightly</dt><dd id="nightly-date">tracks main</dd></div>
       <div><dt>Platforms</dt><dd>macOS arm64 · x86_64, Linux x86_64</dd></div>
       <div><dt>Written in</dt><dd>Rust, no runtime deps</dd></div>
-      <div><dt>License</dt><dd>Proprietary, binary use granted</dd></div>
+      <div><dt>Compare</dt><dd><a href="/vs/">vs Palantir MCP &amp; pltr-cli →</a></dd></div>
     </dl>
   </aside>
 </div>
@@ -61,9 +61,9 @@
       <div class="player" id="demo-player" aria-label="Terminal recording of an Orthanc session"></div>
     </div>
     <figure class="window ui-window" aria-live="polite">
-      <div class="titlebar light" aria-hidden="true"><span class="lights"><i></i><i></i><i></i></span><span class="address">Palantir Foundry</span></div>
-      <div class="shot"><video id="demo-video" muted playsinline preload="auto" src="/assets/demos/basics.mp4" aria-label="Screen recording of the Foundry web UI during the same run"></video></div>
-      <figcaption>Foundry, recorded live during the run</figcaption>
+      <div class="titlebar light" aria-hidden="true"><span class="lights"><i></i><i></i><i></i></span><span class="address" id="demo-ui-address">Palantir Foundry</span></div>
+      <div class="shot"><video id="demo-video" muted playsinline preload="auto" src="/assets/demos/basics.mp4" aria-label="Synchronized video companion for the active Orthanc recording"></video></div>
+      <figcaption id="demo-ui-caption">Foundry, recorded live during the run</figcaption>
     </figure>
   </div>
   <p class="note" id="demo-caption">Plan-first writes: create a folder, read it back, delete it. Real commands and output, recorded live against a Foundry sandbox with Orthanc 0.3.0. The Foundry window beside it was recorded during the same run, on the same clock; long waits play at 20× on both sides. Everything created is deleted afterwards.</p>
@@ -74,7 +74,7 @@ $ orthanc folder create q3-docs -p $P
   &quot;request&quot;: {
     &quot;body&quot;: {
       &quot;displayName&quot;: &quot;q3-docs&quot;,
-      &quot;parentFolderRid&quot;: &quot;ri.compass.main.folder.f23e9fb1-b130-401d-9612-c6b8a1edb159&quot;
+      &quot;parentFolderRid&quot;: &quot;ri.compass.main.folder.00000000-0000-0000-0000-000000000001&quot;
     },
     &quot;path&quot;: &quot;/v2/filesystem/folders&quot;,
     &quot;verb&quot;: &quot;POST&quot;
@@ -93,7 +93,7 @@ $ orthanc resource delete $F
   &quot;mode&quot;: &quot;plan&quot;,
   &quot;request&quot;: {
     &quot;body&quot;: null,
-    &quot;path&quot;: &quot;/v2/filesystem/resources/ri.compass.main.folder.bfcd49bd-7d5c-4113-8300-78a84234f830&quot;,
+    &quot;path&quot;: &quot;/v2/filesystem/resources/ri.compass.main.folder.00000000-0000-0000-0000-000000000002&quot;,
     &quot;verb&quot;: &quot;DELETE&quot;
   }
 }
@@ -140,11 +140,11 @@ ci/foundry-publish OK refs/heads/master
 $ orthanc orchestration builds create &quot;$T&quot; \
 &gt;   | jq &quot;.mode, .request.body.target.targetRids[]&quot;
 &quot;plan&quot;
-&quot;ri.foundry.main.dataset.6042f8e6-7713-4d40-96ed-124069f4365a&quot;
+&quot;ri.foundry.main.dataset.00000000-0000-0000-0000-000000000003&quot;
 # agent: plan is right; start the build and watch it
 $ B=$(orthanc orchestration builds create &quot;$T&quot; --apply \
 &gt;   | jq -r .build.rid); echo $B
-ri.foundry.main.build.41b4e619-a3cb-4fee-862d-c59a7fda68a1
+ri.foundry.main.build.00000000-0000-0000-0000-000000000004
 $ while sleep 3; do s=$(orthanc orchestration builds get $B \
 &gt;   | jq -r .build.status); echo &quot;$(date +%T) $s&quot;
 &gt;   [ &quot;$s&quot; = RUNNING ] || break; done
@@ -165,7 +165,7 @@ AA630      AA       2611         4201
 $ jq &quot;.objectTypes[].create.objectType.apiName&quot; flight.json
 &quot;Flight&quot;
 $ jq &quot;..|.datasetRid? // empty&quot; flight.json
-&quot;ri.foundry.main.dataset.6042f8e6-7713-4d40-96ed-124069f4365a&quot;
+&quot;ri.foundry.main.dataset.00000000-0000-0000-0000-000000000003&quot;
 $ FL=dsutbk8l.flight; CA=dsutbk8l.carrier
 # agent: dry run first, then apply
 $ orthanc ontology object-type-create $ONT \
@@ -312,12 +312,11 @@ $ orthanc functions versions $FN | jq -c &quot;{display_name,
   <script src="/demo.js" defer></script>
 </section>
 
-
 <section class="properties" aria-label="What the demo shows">
   <div class="part"><span>ORT-02</span>Guarantees</div>
   <div class="points">
     <div><h3>Plan first</h3><p>Every command that changes Foundry prints the exact request as a plan and changes nothing until you add <code>--apply</code>.</p><a class="see" href="#demo" data-show-demo="basics">See it in Basics</a></div>
-    <div><h3>One envelope</h3><p>Add <code>--agent</code> and any command, including a parse error, returns one <code>foundry-agent-v1</code> object: data, errors, warnings, pagination, always in the same place.</p></div>
+    <div><h3>One envelope</h3><p>Add <code>--agent</code> and any command, including a parse error, returns one <code>foundry-agent-v1</code> object: data, errors, warnings, pagination, always in the same place.</p><a class="see" href="/vs/">Orthanc vs MCP &amp; pltr-cli</a></div>
     <div><h3>Typed errors</h3><p>Every error has a type and a nonzero exit code. API errors carry Foundry's error name and say whether a retry can help.</p></div>
     <div><h3>Credentials out of band</h3><p>Tokens are stored once per profile, in the macOS Keychain or the Linux Secret Service (a 0600 file on a headless host), and read from stdin or the environment. They never enter argv, logs, or output.</p><a class="see" href="/security/">Security &amp; credentials</a></div>
   </div>
@@ -337,7 +336,7 @@ orthanc --version</code></pre><button class="copy" type="button" data-copy>Copy<
 &quot;$HOME/.local/orthanc-nightly/bin/orthanc&quot; --version</code></pre><button class="copy" type="button" data-copy>Copy</button></div></div>
     <div class="row"><div class="row-head"><h3>Pinned</h3><p>Any stable tag via <code>ORTHANC_VERSION</code>.</p></div>
       <div class="cmd"><pre><code>curl -fsSL https://github.com/zaycruz/orthanc/releases/latest/download/install.sh | \
-  ORTHANC_VERSION=v0.7.19 sh</code></pre><button class="copy" type="button" data-copy>Copy</button></div></div>
+  ORTHANC_VERSION=v0.7.21 sh</code></pre><button class="copy" type="button" data-copy>Copy</button></div></div>
     <div class="row"><div class="row-head"><h3>First run</h3><p>In an interactive terminal the installer starts onboarding: it creates a profile and stores the token once, in the Keychain on macOS and in the Secret Service on Linux, or in a 0600 file on a headless Linux host. Set <code>ORTHANC_SKIP_ONBOARDING=1</code> to defer.</p></div>
       <div class="cmd"><pre><code>orthanc onboarding
 orthanc configure set-active PROFILE</code></pre><button class="copy" type="button" data-copy>Copy</button></div></div>
@@ -360,7 +359,7 @@ install -m 755 orthanc ~/.local/bin/orthanc</code></pre><button class="copy" typ
 
 <section id="agent-docs">
   <div class="part"><span>ORT-03B</span>Documentation &amp; agent discovery</div>
-  <div class="head"><h2>Human &amp; agent docs</h2><p>Browse all 572 commands or point an agent directly at the plain-text and JSON endpoints.</p></div>
+  <div class="head"><h2>Human &amp; agent docs</h2><p>Browse all 591 commands or point an agent directly at the plain-text and JSON endpoints.</p></div>
   <div class="agent-endpoints">
     <a class="endpoint-card" href="/docs/">
       <span class="label accent">HTML</span>
@@ -388,7 +387,7 @@ install -m 755 orthanc ~/.local/bin/orthanc</code></pre><button class="copy" typ
   </main>
   <footer><div class="wrap">
     <p>Orthanc is proprietary software distributed as compiled binaries under the <a href="https://github.com/zaycruz/orthanc/blob/main/LICENSE" rel="noopener">license</a> in each archive. Palantir and Foundry are trademarks of Palantir Technologies Inc. Not affiliated.</p>
-    <nav aria-label="Footer"><a href="/docs/">Docs</a><a href="/security/">Security</a><a href="https://github.com/zaycruz/orthanc" rel="noopener">GitHub</a><a href="https://github.com/zaycruz/orthanc/releases" rel="noopener">Releases</a><a href="https://github.com/zaycruz/orthanc/issues" rel="noopener">Issues</a></nav>
+    <nav aria-label="Footer"><a href="/vs/">Compare</a><a href="/docs/">Docs</a><a href="/security/">Security</a><a href="https://github.com/zaycruz/orthanc" rel="noopener">GitHub</a><a href="https://github.com/zaycruz/orthanc/releases" rel="noopener">Releases</a><a href="https://github.com/zaycruz/orthanc/issues" rel="noopener">Issues</a></nav>
   </div></footer>
   <script src="/site.js" defer></script>
 </body>
