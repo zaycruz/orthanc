@@ -205,8 +205,11 @@ def build_llms_txt(version_tag: str, site_url: str, groups: list[dict], manifest
         f"- [Agent Command Manifest]({site_url}/agent-manifest.json): Raw `orthanc --agent agent-manifest` JSON schema ({len(cmds)} commands, args, auth, approval gates).",
         f"- [Interactive Documentation]({site_url}/docs/): Searchable HTML reference grouped by Foundry resource.",
         f"- [Orthanc vs Palantir MCP & pltr-cli]({site_url}/vs/): Empirical latency, token, safety, and feature comparison.",
+        f"- [Compare & FAQ]({site_url}/compare/): Orthanc vs Palantir MCP, Ontology MCP, the Foundry Platform SDK and OSDK, and pltr-cli, plus answers on licensing, data flow, platforms and trying it without Foundry.",
         f"- [Security & Credentials]({site_url}/security/): Token storage (macOS Keychain, Linux Secret Service, 0600 file fallback), hosts contacted, and install verification.",
         f"- [Changelog]({site_url}/changelog/): Release history and breaking changes.",
+        "- [claude-foundry](https://github.com/zaycruz/claude-foundry): MIT plugin that lets Claude Code work in Foundry through Orthanc (install Orthanc separately).",
+        "- [orthanc-cursor](https://github.com/zaycruz/orthanc-cursor): MIT plugin that lets Grok Bots and Cursor agents work in Foundry through Orthanc (install Orthanc separately).",
         "",
         "## Command Groups",
         "",
@@ -535,6 +538,9 @@ def render_docs_html(
     error_items = "".join(f"<code>{html.escape(e)}</code> " for e in contract.get("error_types", []))
     warn_items = "".join(f"<code>{html.escape(w)}</code> " for w in contract.get("warning_codes", []))
     env_items = "".join(f"<li><code>{html.escape(ev)}</code></li>" for ev in env_vars)
+    og_image_alt = html.escape(
+        f"Orthanc: a Foundry CLI built for agents. {len(cmds)} commands, plan-first writes, {version_tag}."
+    )
 
     return f"""<!doctype html>
 <html lang="en">
@@ -543,9 +549,20 @@ def render_docs_html(
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Docs · Orthanc</title>
   <meta name="description" content="Complete command reference, --agent JSON envelope contract, and plan-first safety guide for Orthanc {html.escape(version_tag)}.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Orthanc">
   <meta property="og:title" content="Docs · Orthanc">
   <meta property="og:description" content="Complete command reference, --agent JSON envelope contract, and plan-first safety guide for Orthanc {html.escape(version_tag)}.">
   <meta property="og:url" content="https://orthanc.sh/docs/">
+  <meta property="og:image" content="https://orthanc.sh/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{og_image_alt}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Docs · Orthanc">
+  <meta name="twitter:description" content="Complete command reference, --agent JSON envelope contract, and plan-first safety guide for Orthanc {html.escape(version_tag)}.">
+  <meta name="twitter:image" content="https://orthanc.sh/assets/og.png">
+  <meta name="twitter:image:alt" content="{og_image_alt}">
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/style.css">
@@ -753,6 +770,7 @@ def build_sitemap_xml(site_url: str) -> str:
         "/",
         "/vs/",
         "/docs/",
+        "/compare/",
         "/changelog/",
         "/security/",
         "/llms.txt",
