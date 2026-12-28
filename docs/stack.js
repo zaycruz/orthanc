@@ -11,7 +11,6 @@
   var plateGroups = Array.prototype.slice.call(document.querySelectorAll("[data-plate]"));
   var inspectorPanels = Array.prototype.slice.call(document.querySelectorAll("[data-inspector]"));
   var detailPanels = Array.prototype.slice.call(document.querySelectorAll("[data-detail]"));
-  var matrixCols = Array.prototype.slice.call(document.querySelectorAll("[data-matrix]"));
   var envelopeBox = document.getElementById("envelope-box");
   var boundaryBox = document.getElementById("boundary-box");
 
@@ -40,10 +39,6 @@
 
     detailPanels.forEach(function (p) {
       p.hidden = p.getAttribute("data-detail") !== id;
-    });
-
-    matrixCols.forEach(function (col) {
-      col.classList.toggle("is-selected", col.getAttribute("data-matrix") === id);
     });
 
     if (envelopeBox) envelopeBox.classList.toggle("is-active", id === "l1");

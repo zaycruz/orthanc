@@ -158,30 +158,30 @@
               <line x1="400" y1="286" x2="400" y2="338" stroke="#9AA0A6" stroke-width="1.2" stroke-dasharray="4 3"/>
               <line x1="400" y1="446" x2="400" y2="498" stroke="#9AA0A6" stroke-width="1.2" stroke-dasharray="4 3"/>
 
-              <!-- Connector labels -->
-              <g transform="translate(292,141)">
-                <rect width="216" height="22" fill="#FFFFFF" stroke="#D6D8DB" stroke-width="1"/>
-                <text x="108" y="14" text-anchor="middle" fill="#41464C" font-family="IBM Plex Mono, monospace" font-size="9" letter-spacing="0.08em">ONE HARNESS PROCESS PER TAB</text>
+              <!-- Connector labels (>=11px rendered at 1440px, hidden at 390px) -->
+              <g class="svg-label" transform="translate(262,139)">
+                <rect width="276" height="26" fill="#FFFFFF" stroke="#D6D8DB" stroke-width="1"/>
+                <text x="138" y="17" text-anchor="middle" fill="#41464C" font-family="IBM Plex Mono, monospace" font-size="11.5">ONE HARNESS PROCESS PER THREAD</text>
               </g>
-              <g transform="translate(284,301)">
-                <rect width="232" height="22" fill="#FFFFFF" stroke="#D6D8DB" stroke-width="1"/>
-                <text x="116" y="14" text-anchor="middle" fill="#41464C" font-family="IBM Plex Mono, monospace" font-size="9" letter-spacing="0.04em">orthanc --agent --non-interactive</text>
+              <g class="svg-label" transform="translate(262,299)">
+                <rect width="276" height="26" fill="#FFFFFF" stroke="#D6D8DB" stroke-width="1"/>
+                <text x="138" y="17" text-anchor="middle" fill="#41464C" font-family="IBM Plex Mono, monospace" font-size="11.5">orthanc --agent --non-interactive</text>
               </g>
-              <g transform="translate(274,461)">
-                <rect width="252" height="22" fill="#FFFFFF" stroke="#D6D8DB" stroke-width="1"/>
-                <text x="126" y="14" text-anchor="middle" fill="#41464C" font-family="IBM Plex Mono, monospace" font-size="8.8" letter-spacing="0.07em">REST · GRAPHQL · 603 TYPED COMMANDS</text>
+              <g class="svg-label" transform="translate(226,459)">
+                <rect width="348" height="26" fill="#FFFFFF" stroke="#D6D8DB" stroke-width="1"/>
+                <text x="174" y="17" text-anchor="middle" fill="#41464C" font-family="IBM Plex Mono, monospace" font-size="11.5">REST · GRAPHQL · LIVE-CAPTURED CONTRACTS</text>
               </g>
 
               <!-- Side Loop Cobalt Arrows (Flywheel <-> L2 Foundry Harness) -->
-              <path d="M 104 182 C 108 142, 224 148, 240 198" fill="none" stroke="#1A3FCB" stroke-width="1.35" marker-end="url(#arrow-cobalt)"/>
-              <path d="M 244 268 C 216 322, 114 326, 102 280" fill="none" stroke="#1A3FCB" stroke-width="1.35" marker-end="url(#arrow-cobalt)"/>
-              <g transform="translate(88,136)">
-                <rect width="144" height="19" fill="#FFFFFF" stroke="#1A3FCB" stroke-width="0.9"/>
-                <text x="72" y="12.5" text-anchor="middle" fill="#1A3FCB" font-family="IBM Plex Mono, monospace" font-size="8.2" letter-spacing="0.08em">TRACES OUT · REDACTED</text>
+              <path d="M 104 182 C 108 140, 224 146, 240 198" fill="none" stroke="#1A3FCB" stroke-width="1.35" marker-end="url(#arrow-cobalt)"/>
+              <path d="M 244 268 C 216 322, 114 328, 102 280" fill="none" stroke="#1A3FCB" stroke-width="1.35" marker-end="url(#arrow-cobalt)"/>
+              <g class="svg-label" transform="translate(46,129)">
+                <rect width="174" height="24" fill="#FFFFFF" stroke="#1A3FCB" stroke-width="1"/>
+                <text x="87" y="16" text-anchor="middle" fill="#1A3FCB" font-family="IBM Plex Mono, monospace" font-size="11.5" letter-spacing="0.01em">GRANULAR TRACES OUT</text>
               </g>
-              <g transform="translate(96,306)">
-                <rect width="150" height="19" fill="#FFFFFF" stroke="#1A3FCB" stroke-width="0.9"/>
-                <text x="75" y="12.5" text-anchor="middle" fill="#1A3FCB" font-family="IBM Plex Mono, monospace" font-size="8.2" letter-spacing="0.08em">EVALS &amp; SFT DATA IN</text>
+              <g class="svg-label" transform="translate(64,307)">
+                <rect width="186" height="24" fill="#FFFFFF" stroke="#1A3FCB" stroke-width="1"/>
+                <text x="93" y="16" text-anchor="middle" fill="#1A3FCB" font-family="IBM Plex Mono, monospace" font-size="11.5" letter-spacing="0.01em">BENCHMARKS &amp; SFT DATA</text>
               </g>
 
               <!-- PLATE: L3 TITAN -->
@@ -213,8 +213,10 @@
                 <line x1="516" y1="57" x2="528" y2="57" stroke="#111214" stroke-width="0.9"/>
                 <line x1="523" y1="64" x2="523" y2="72" stroke="#111214" stroke-width="0.9"/>
 
-                <rect class="plate-tag-bg" x="224" y="102" width="88" height="17"/>
-                <text class="plate-tag-text" x="232" y="114">L3 · TITAN</text>
+                <g class="svg-label">
+                  <rect class="plate-tag-bg" x="220" y="99" width="102" height="22"/>
+                  <text class="plate-tag-text" x="229" y="114">L3 · TITAN</text>
+                </g>
               </g>
 
               <!-- PLATE: SIDE LOOP FLYWHEEL -->
@@ -222,11 +224,13 @@
                 <polygon class="plate-poly" points="30,204 174,204 196,278 12,278"/>
                 <rect x="44" y="216" width="52" height="20" fill="#FFFFFF" stroke="#111214" stroke-width="0.9"/>
                 <rect x="104" y="216" width="56" height="20" fill="#FFFFFF" stroke="#111214" stroke-width="0.9"/>
-                <rect x="36" y="242" width="58" height="20" fill="#FFFFFF" stroke="#111214" stroke-width="0.9"/>
-                <rect x="102" y="242" width="66" height="20" fill="#F1F4FD" stroke="#1A3FCB" stroke-width="1.2"/>
-                <text x="135" y="255" text-anchor="middle" fill="#1A3FCB" font-family="IBM Plex Mono, monospace" font-size="7.5" font-weight="600">SFT / EVAL</text>
-                <rect class="plate-tag-bg" x="20" y="182" width="118" height="17"/>
-                <text class="plate-tag-text" x="28" y="194">LOOP · FLYWHEEL</text>
+                <rect x="34" y="242" width="52" height="22" fill="#FFFFFF" stroke="#111214" stroke-width="0.9"/>
+                <rect x="94" y="242" width="84" height="22" fill="#F1F4FD" stroke="#1A3FCB" stroke-width="1.2"/>
+                <text class="svg-label" x="136" y="257" text-anchor="middle" fill="#1A3FCB" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="600">SFT / EVAL</text>
+                <g class="svg-label">
+                  <rect class="plate-tag-bg" x="18" y="177" width="138" height="22"/>
+                  <text class="plate-tag-text" x="26" y="192">LOOP · FLYWHEEL</text>
+                </g>
               </g>
 
               <!-- PLATE: L2 FOUNDRY HARNESS -->
@@ -246,10 +250,12 @@
                 <ellipse cx="352" cy="256" rx="10" ry="6" fill="#FFFFFF" stroke="#111214" stroke-width="1"/>
                 <ellipse cx="452" cy="256" rx="10" ry="6" fill="#FFFFFF" stroke="#111214" stroke-width="1"/>
                 <ellipse cx="400" cy="226" rx="34" ry="18" fill="#1A3FCB" stroke="#111214" stroke-width="1"/>
-                <text x="400" y="230" text-anchor="middle" fill="#FFFFFF" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" letter-spacing="0.06em">FH</text>
+                <text class="svg-label" x="400" y="230" text-anchor="middle" fill="#FFFFFF" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" letter-spacing="0.06em">PI</text>
 
-                <rect class="plate-tag-bg" x="224" y="262" width="154" height="17"/>
-                <text class="plate-tag-text" x="232" y="274">L2 · FOUNDRY HARNESS</text>
+                <g class="svg-label">
+                  <rect class="plate-tag-bg" x="220" y="259" width="182" height="22"/>
+                  <text class="plate-tag-text" x="229" y="274">L2 · FOUNDRY HARNESS</text>
+                </g>
               </g>
 
               <!-- PLATE: L1 ORTHANC -->
@@ -261,14 +267,16 @@
                 <line x1="280" y1="392" x2="348" y2="392" stroke="#6B7076" stroke-width="1.2"/>
                 <line x1="280" y1="402" x2="332" y2="402" stroke="#1A3FCB" stroke-width="1.4"/>
 
-                <rect x="406" y="358" width="104" height="24" fill="#FFFFFF" stroke="#111214" stroke-width="1"/>
-                <text x="458" y="373" text-anchor="middle" fill="#111214" font-family="IBM Plex Mono, monospace" font-size="9.5">plan</text>
+                <rect x="406" y="356" width="104" height="26" fill="#FFFFFF" stroke="#111214" stroke-width="1"/>
+                <text class="svg-label" x="458" y="373" text-anchor="middle" fill="#111214" font-family="IBM Plex Mono, monospace" font-size="12">plan</text>
                 <line x1="458" y1="382" x2="458" y2="394" stroke="#1A3FCB" stroke-width="1.3"/>
-                <rect x="424" y="394" width="104" height="24" fill="#F1F4FD" stroke="#1A3FCB" stroke-width="1.2"/>
-                <text x="476" y="409" text-anchor="middle" fill="#1A3FCB" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600">apply</text>
+                <rect x="424" y="394" width="104" height="26" fill="#F1F4FD" stroke="#1A3FCB" stroke-width="1.2"/>
+                <text class="svg-label" x="476" y="411" text-anchor="middle" fill="#1A3FCB" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600">apply</text>
 
-                <rect class="plate-tag-bg" x="224" y="422" width="102" height="17"/>
-                <text class="plate-tag-text" x="232" y="434">L1 · ORTHANC</text>
+                <g class="svg-label">
+                  <rect class="plate-tag-bg" x="220" y="419" width="120" height="22"/>
+                  <text class="plate-tag-text" x="229" y="434">L1 · ORTHANC</text>
+                </g>
               </g>
 
               <!-- PLATE: L0 PALANTIR FOUNDRY -->
@@ -288,8 +296,10 @@
                 <ellipse cx="348" cy="582" rx="16" ry="9" fill="#FFFFFF" stroke="#41464C" stroke-width="1"/>
                 <ellipse cx="418" cy="588" rx="16" ry="9" fill="#FFFFFF" stroke="#41464C" stroke-width="1"/>
 
-                <rect class="plate-tag-bg" x="224" y="592" width="160" height="17"/>
-                <text class="plate-tag-text" x="232" y="604">L0 · PALANTIR FOUNDRY</text>
+                <g class="svg-label">
+                  <rect class="plate-tag-bg" x="220" y="589" width="192" height="22"/>
+                  <text class="plate-tag-text" x="229" y="604">L0 · PALANTIR FOUNDRY</text>
+                </g>
               </g>
             </svg>
           </div>
@@ -325,11 +335,11 @@
               <div class="cap-cell"><strong>Native Trace Flywheel</strong><span>local, Langfuse, or Foundry push</span></div>
             </div>
             <div class="inspector-stat-row">
-              <div class="mini-stat"><b>102.3 ms</b><span>Returning app boot (-78.2%)</span></div>
-              <div class="mini-stat"><b>299.2 ms</b><span>Cold session open (-20.6%)</span></div>
+              <div class="mini-stat"><b>102.3 ms</b><span>Returning app settled (v0.5.3, -78.2%)</span></div>
+              <div class="mini-stat"><b>299.2 ms</b><span>Cold session open to ready (v0.5.3, -20.6%)</span></div>
             </div>
             <div class="inspector-foot">
-              <button class="btn btn-primary btn-sm" type="button" data-open-waitlist>Join Early Access</button>
+              <button class="btn btn-primary btn-sm" type="button" data-open-waitlist>Request Early Access</button>
               <a class="inspector-link" href="#detail-anchor">Watch keynote</a>
             </div>
           </div>
@@ -341,7 +351,7 @@
                 <span class="eyebrow">Layer 2 · The Harness · Built on Pi</span>
                 <span class="chip">Shipped · v0.11.0</span>
               </div>
-              <h2 class="inspector-title mono">foundry-harness</h2>
+              <h2 class="inspector-title">Foundry Harness</h2>
               <p class="inspector-desc">Pi, purpose-built for Palantir Foundry. Holds scope, approval gates, context pins, and traces. Replaces legacy pi-palantir. Fails closed without the OS sandbox.</p>
             </div>
             <div class="cap-grid cols-3">
@@ -434,13 +444,13 @@
               <div class="cap-cell"><strong>SFT Data Factory</strong><span>approved runs to datasets</span></div>
               <div class="cap-cell"><strong>SOO modeling</strong><span>Task → Subtask hierarchy</span></div>
             </div>
-            <div class="inspector-stat-row">
-              <div class="mini-stat"><b>Batch + v2</b><span>Dataset &amp; Streams export</span></div>
-              <div class="mini-stat"><b>Client-owned</b><span>Zero traces leave perimeter</span></div>
+            <div class="inspector-fact-list">
+              <div class="inspector-fact"><strong>Transport</strong><span>Batch dataset push or Foundry Streams v2, or local on disk</span></div>
+              <div class="inspector-fact"><strong>Ownership</strong><span>Opt-in and client-owned; zero traces leave the perimeter</span></div>
             </div>
             <div class="inspector-foot">
+              <button class="btn btn-primary btn-sm" type="button" data-open-waitlist>Request Early Access</button>
               <a class="inspector-link" href="#detail-anchor">See 5-step loop</a>
-              <button class="btn btn-primary btn-sm" type="button" data-open-waitlist>Request preview</button>
             </div>
           </div>
         </aside>
@@ -476,13 +486,13 @@
 
             <div>
               <div class="spec-stack">
-                <div class="spec-item"><span>Returning app settled (v0.5.3)</span><b class="accent">102.3 ms</b></div>
-                <div class="spec-item"><span>Cold session open to ready</span><b>299.2 ms</b></div>
-                <div class="spec-item"><span>Resumed session open</span><b>302.1 ms</b></div>
-                <div class="spec-item"><span>Engine start to hello</span><b>71.1 ms</b></div>
-                <div class="spec-item"><span>Dashboard filter (5,000 x 4)</span><b class="accent">0.207 ms</b></div>
-                <div class="spec-item"><span>Blast-radius layout (200 x 100)</span><b>2.001 ms</b></div>
-                <div class="spec-item"><span>Release verification</span><b>24/24 · 11/11</b></div>
+                <div class="spec-item"><span>Returning app settled (v0.5.3)</span><b>102.3 ms</b></div>
+                <div class="spec-item"><span>Cold session open to ready (v0.5.3)</span><b>299.2 ms</b></div>
+                <div class="spec-item"><span>Resumed session open (v0.5.3)</span><b>302.1 ms</b></div>
+                <div class="spec-item"><span>Engine start to hello (v0.5.3)</span><b>71.1 ms</b></div>
+                <div class="spec-item"><span>Dashboard filter (5,000 × 4, v0.5.1)</span><b>0.207 ms</b></div>
+                <div class="spec-item"><span>Blast-radius layout (200 × 100, v0.5.1)</span><b>2.001 ms</b></div>
+                <div class="spec-item"><span>Release verification (v0.5.4)</span><b>24/24 · 11/11</b></div>
               </div>
               <div class="spec-note">
                 Direct public downloads stay paused while Early Access cohorts onboard one team at a time. Signed Apple Silicon builds bundle Orthanc v0.7.25 and Foundry Harness v0.11.0.
@@ -515,13 +525,13 @@
                 <tbody>
                   <tr>
                     <td><code>pi v0.11.0</code> vs <code>codex-plain</code></td>
-                    <td class="num accent">20/21 vs 18/21</td>
-                    <td class="num accent">-26.8% tok · 0 reg</td>
+                    <td class="num strong">20/21 vs 18/21</td>
+                    <td class="num strong">-26.8% tok · 0 reg</td>
                   </tr>
                   <tr>
                     <td><code>pi v0.11.0</code> vs <code>v0.10.2</code></td>
-                    <td class="num accent">20/21 vs 17/21</td>
-                    <td class="num accent">-52.5% tok · -41.8% $</td>
+                    <td class="num strong">20/21 vs 17/21</td>
+                    <td class="num strong">-52.5% tok · -41.8% $</td>
                   </tr>
                   <tr>
                     <td><code>pi v0.11.0</code> (all 25 tasks)</td>
@@ -530,8 +540,8 @@
                   </tr>
                   <tr>
                     <td><code>cc v0.10.2</code> vs <code>cc-plain</code> (core 21)</td>
-                    <td class="num accent">21/21 vs 20/21</td>
-                    <td class="num accent">100% · -44.9% cli</td>
+                    <td class="num strong">21/21 vs 20/21</td>
+                    <td class="num strong">100% · -44.9% cli</td>
                   </tr>
                   <tr>
                     <td><code>cc v0.10.2</code> vs <code>cc-plain</code> (all 25)</td>
@@ -541,7 +551,7 @@
                   <tr>
                     <td><code>foundry-shell</code> load + init</td>
                     <td class="num">339.4 → 60.4 ms</td>
-                    <td class="num accent">-82.2% latency</td>
+                    <td class="num strong">-82.2% latency</td>
                   </tr>
                 </tbody>
               </table>
@@ -566,7 +576,7 @@
             </div>
           </div>
 
-          <p class="method-note">Method note: core 21 excludes non-branchable datasets. On the fixed PR #45 scorer, gpt-6.3-astra with foundry-harness v0.11.0 reached 20/21 (95.2%, 5.96M vs 8.14M tokens, -26.8% and 0 regressions vs codex-plain; -52.5% tokens vs v0.10.2). Claude Code with v0.10.2 reached 21/21 (100%, -7.1% tokens, -8.6% cost, -17.5% mean wall). All live runs are k=1 on ZaP Sandbox with overlapping 95% intervals.</p>
+          <p class="method-note">Method note: core 21 excludes non-branchable datasets. On the fixed PR #45 scorer, gpt-6.3-astra with foundry-harness v0.11.0 reached 20/21 (95.2%, 5.96M vs 8.14M tokens, -26.8% and 0 regressions vs codex-plain; -52.5% tokens vs v0.10.2). Claude Code with v0.10.2 reached 21/21 on core 21 (100%, -44.9% CLI calls) and 21/25 on all 25 tasks (-7.1% tokens, -8.6% cost vs cc-plain). All live runs are k=1 on ZaP Sandbox with overlapping 95% intervals.</p>
         </div>
 
         <!-- L1 Orthanc Deep Dive (JSON Contract + Install) -->
@@ -646,7 +656,7 @@
                 <button class="copy-btn" type="button" data-copy-target="#cmd-nightly">Copy</button>
               </div>
               <div class="spec-stack" style="margin-top:4px;">
-                <div class="spec-item"><span><code>--version</code></span><b class="accent">4.43 ms</b></div>
+                <div class="spec-item"><span><code>--version</code></span><b>4.43 ms</b></div>
                 <div class="spec-item"><span><code>--agent hello</code></span><b>6.37 ms</b></div>
                 <div class="spec-item"><span><code>agent-manifest</code> (696 KB)</span><b>13.49 ms</b></div>
                 <div class="spec-item"><span>Verified egress allowlist</span><b>28 hosts</b></div>
@@ -702,78 +712,36 @@
 
           <div class="loop-steps">
             <div class="loop-step">
-              <span class="step-num">01 · TRACE</span>
+              <span class="step-num">01 · CAPTURE</span>
               <h3>Capture</h3>
-              <p>Full non-null inputs, outputs, extended thinking, tool args/results, exit codes, span tree, model, cost, and branch context with strict secret redaction.</p>
+              <p>Non-null inputs, outputs, extended thinking, tool args/results, exit codes, span tree, model, cost, and branch context.</p>
             </div>
             <div class="loop-step">
-              <span class="step-num">02 · STORE</span>
-              <h3>Ingest</h3>
-              <p>Push redacted records to the client's Foundry via batch dataset upload or Foundry Streams v2, or keep them local on disk.</p>
+              <span class="step-num">02 · REDACT</span>
+              <h3>Redact</h3>
+              <p>Strip secrets, tokens, and URL/base64 variants while recording integer hit counts and respecting client opt-in rights.</p>
             </div>
             <div class="loop-step">
-              <span class="step-num">03 · BENCHMARK</span>
-              <h3>Evaluate</h3>
-              <p>Benchmark Factory replays real Ontology tasks and compares harness versions, models, and prompts against deterministic scorers.</p>
+              <span class="step-num">03 · MINE</span>
+              <h3>Mine</h3>
+              <p>Extract hierarchical Task → Subtask trajectories via batch dataset push or Foundry Streams v2 inside client Foundry.</p>
             </div>
             <div class="loop-step">
-              <span class="step-num">04 · TRAIN</span>
-              <h3>Curate SFT</h3>
-              <p>SFT Training Data Factory filters approved, high-scoring Task → Subtask runs into clean client-owned fine-tuning datasets.</p>
+              <span class="step-num">04 · VERIFY</span>
+              <h3>Verify</h3>
+              <p>Score real Ontology tasks against deterministic verifiers and attach pass, regression, and cost outcomes.</p>
             </div>
             <div class="loop-step">
-              <span class="step-num">05 · RECALL</span>
-              <h3>Improve</h3>
-              <p>Updated skills, context rules, and validated evals flow right back into Foundry Harness on the next run.</p>
+              <span class="step-num">05 · PRODUCE</span>
+              <h3>Produce</h3>
+              <p>Feed verified runs into Benchmark Factory and SFT Training Data Factory as clean client-owned datasets.</p>
             </div>
           </div>
 
           <div class="soo-note">
             <span><strong>Design principle:</strong> opt-in client ownership. Zero traces are collected, pooled, or reused across clients.</span>
-            <button class="btn btn-primary btn-sm" type="button" data-open-waitlist>Request Flywheel spec</button>
+            <button class="btn btn-primary btn-sm" type="button" data-open-waitlist>Request Early Access</button>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Persistent Scannable Layer Matrix -->
-    <section class="matrix-section" aria-label="Layer summary matrix">
-      <div class="wrap">
-        <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:10px;">
-          <span class="eyebrow">Stack at a glance</span>
-          <span class="eyebrow">Select any column to inspect</span>
-        </div>
-        <div class="matrix-grid">
-          <button class="matrix-col" type="button" data-matrix="l0" data-select-layer="l0" data-scroll-detail>
-            <span class="eyebrow">Layer 0</span>
-            <h3>Palantir Foundry</h3>
-            <p>Ontology, datasets, pipelines, AIP, and token permissions.</p>
-            <span class="m-foot">PLATFORM</span>
-          </button>
-          <button class="matrix-col" type="button" data-matrix="l1" data-select-layer="l1" data-scroll-detail>
-            <span class="eyebrow">Layer 1</span>
-            <h3>Orthanc</h3>
-            <p>Rust CLI · 603 typed commands · plan-first JSON contract.</p>
-            <span class="m-foot">SHIPPED · v0.7.25</span>
-          </button>
-          <button class="matrix-col" type="button" data-matrix="l2" data-select-layer="l2" data-scroll-detail>
-            <span class="eyebrow">Layer 2</span>
-            <h3>Foundry Harness</h3>
-            <p>Pi runtime · sandboxed bash · branch gate · 20/21 core.</p>
-            <span class="m-foot">SHIPPED · v0.11.0</span>
-          </button>
-          <button class="matrix-col is-selected" type="button" data-matrix="l3" data-select-layer="l3" data-scroll-detail>
-            <span class="eyebrow">Layer 3</span>
-            <h3>Titan</h3>
-            <p>Native macOS GPUI app · Plan It First · Agent Threads.</p>
-            <span class="m-foot">SHIPPED · v0.5.4</span>
-          </button>
-          <button class="matrix-col" type="button" data-matrix="flywheel" data-select-layer="flywheel" data-scroll-detail>
-            <span class="eyebrow">Side Loop</span>
-            <h3>Flywheel</h3>
-            <p>Granular traces → Benchmark Factory &amp; SFT datasets.</p>
-            <span class="m-foot">IN FLIGHT · SOO</span>
-          </button>
         </div>
       </div>
     </section>
