@@ -3,470 +3,850 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Orthanc · agent-native CLI for Palantir Foundry</title>
-  <meta name="description" content="Orthanc is a fast, agent-native command-line interface for Palantir Foundry. Install the stable or nightly build in one command.">
-  <meta property="og:title" content="Orthanc · agent-native CLI for Palantir Foundry">
-  <meta property="og:description" content="Orthanc is a fast, agent-native command-line interface for Palantir Foundry. Install the stable or nightly build in one command.">
+  <title>The Foundry Agent Stack · orthanc.sh preview</title>
+  <meta name="description" content="Four layers from Palantir Foundry permissions to a native macOS app, plus a closed trace-to-eval flywheel. Explore L0 Foundry, L1 Orthanc, L2 Foundry Harness, and L3 Titan.">
+  <meta property="og:title" content="The Foundry Agent Stack · orthanc.sh preview">
+  <meta property="og:description" content="Interactive architecture explorer for Palantir Foundry, Orthanc v0.7.25, Foundry Harness v0.11.0, Titan v0.5.4, and the Flywheel.">
   <meta property="og:url" content="https://orthanc.sh/">
   <meta name="theme-color" content="#ffffff">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/style.css">
-  <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM Documentation">
-  <link rel="alternate" type="application/json" href="/agent-manifest.json" title="Agent Command Manifest">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="stack.css">
+  <link rel="alternate" type="text/plain" href="llms.txt" title="LLM Documentation">
+  <link rel="alternate" type="application/json" href="agent-manifest.json" title="Agent Command Manifest">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <header class="masthead"><div class="wrap">
-    <a class="brand" href="/">orthanc.sh</a>
-    <nav class="nav" aria-label="Primary"><a href="/#demo">Demo</a><a href="/#install">Install</a><a href="/vs/">Compare</a><a href="/docs/">Docs</a><a href="/changelog/">Changelog</a><a href="/security/">Security</a><a href="https://github.com/zaycruz/orthanc">GitHub</a></nav>
-  </div></header>
-  <main id="main" class="wrap">
 
-<div class="hero">
-  <div>
-    <h1>A Foundry CLI<br>built for agents.</h1>
-    <p class="lede">One Rust binary for Palantir Foundry, with structured JSON output and plan-first writes.</p>
-    <div class="quick hero-install" aria-label="Install command">
-      <div class="tabs" role="tablist">
-        <button role="tab" aria-selected="true" aria-controls="cmd-stable" id="tab-stable">Stable</button>
-        <button role="tab" aria-selected="false" aria-controls="cmd-nightly" id="tab-nightly">Nightly</button>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <div class="brand-group">
+        <a class="brand" href="./">
+          <img class="brand-mark" src="assets/icon.svg" alt="" width="18" height="18">
+          <span>orthanc.sh</span>
+        </a>
+        <span class="chip accent">Preview · Stack v2</span>
       </div>
-      <div id="cmd-stable" role="tabpanel" aria-labelledby="tab-stable"><div class="cmd"><pre><code>curl -fsSL https://github.com/zaycruz/orthanc/releases/latest/download/install.sh | sh</code></pre><button class="copy" type="button" data-copy>Copy</button></div></div>
-      <div id="cmd-nightly" role="tabpanel" aria-labelledby="tab-nightly" hidden><div class="cmd"><pre><code>curl -fsSL https://github.com/zaycruz/orthanc/releases/download/nightly/install.sh | \
-  ORTHANC_CHANNEL=nightly ORTHANC_INSTALL_DIR=&quot;$HOME/.local/orthanc-nightly/bin&quot; sh</code></pre><button class="copy" type="button" data-copy>Copy</button></div></div>
-      <p class="note">SHA-256 verified. Installs to <code>~/.local/bin</code>. No GitHub account required. <a href="#install">More install options</a></p>
+      <nav class="nav" aria-label="Primary">
+        <a href="#architecture" aria-current="page">Architecture</a>
+        <a href="#detail-anchor">Inspect</a>
+        <a href="vs/">Compare</a>
+        <a href="docs/">Docs</a>
+        <a href="changelog/">Changelog</a>
+        <a href="security/">Security</a>
+        <a href="https://github.com/zaycruz/orthanc">GitHub</a>
+      </nav>
+      <div class="masthead-actions">
+        <button class="btn btn-primary btn-sm" type="button" data-open-waitlist>Early Access</button>
+      </div>
     </div>
-  </div>
-  <aside class="specs" aria-label="Orthanc at a glance">
-    <div class="specs-head"><span>Orthanc</span><a href="/changelog/" data-stable-version>v0.7.21</a></div>
-    <dl>
-      <div><dt>Commands</dt><dd>591</dd></div>
-      <div><dt>Writes</dt><dd>257, all plan-first</dd></div>
-      <div><dt>Live tests</dt><dd>2,932 cases</dd></div>
-      <div><dt>Nightly</dt><dd id="nightly-date">tracks main</dd></div>
-      <div><dt>Platforms</dt><dd>macOS arm64 · x86_64, Linux x86_64</dd></div>
-      <div><dt>Written in</dt><dd>Rust, no runtime deps</dd></div>
-      <div><dt>Compare</dt><dd><a href="/vs/">vs Palantir MCP &amp; pltr-cli →</a></dd></div>
-    </dl>
-  </aside>
-</div>
+  </header>
 
-<section id="demo" class="demo">
-  <link rel="stylesheet" href="/assets/asciinema-player.css">
-  <div class="part"><span>ORT-01</span>Live runs · recorded against Foundry</div>
-  <div class="tabs demo-tabs" role="tablist" aria-label="Demo workflows"><button role="tab" aria-selected="true" aria-controls="demo-stage" id="demo-tab-basics" data-demo="basics" data-caption="Plan-first writes: create a folder, read it back, delete it.">Basics</button><button role="tab" aria-selected="false" aria-controls="demo-stage" id="demo-tab-pipeline" data-demo="pipeline" data-caption="Push a Python transform, wait for CI, build it on Foundry, and read the output.">Pipeline</button><button role="tab" aria-selected="false" aria-controls="demo-stage" id="demo-tab-ontology" data-demo="ontology" data-caption="Create object types on the pipeline output, add a property, link them, then remove it all.">Ontology</button><button role="tab" aria-selected="false" aria-controls="demo-stage" id="demo-tab-functions" data-demo="functions" data-caption="Preview a TypeScript function, tag it to publish, watch the check, and list versions.">Functions</button><button role="tab" aria-selected="false" aria-controls="demo-stage" id="demo-tab-devops-marketplace" data-demo="devops-marketplace" data-cols="120" data-ui="steps" data-ui-address="Marketplace · step tracker" data-ui-caption="Each step lights up as the run reaches it, on the same clock" data-caption="Build a Marketplace store and product, publish 0.1.0, install it into a customer project, ship 0.2.0, upgrade the install, then clean up: 23 steps." data-suffix=" A scripted live run against a Foundry sandbox: 53 orthanc calls, and every write prints its plan before --apply. At the end both demo projects are trashed and the product is deprecated; the store stays, because no command deletes a store. Resource IDs in this run are masked, and waits over 2 seconds are cut to 2.">DevOps &amp; Marketplace</button></div>
-  <div class="stage" id="demo-stage" role="tabpanel">
-    <div class="window term-window">
-      <div class="titlebar" aria-hidden="true"><span class="lights"><i></i><i></i><i></i></span><span class="title" id="demo-title">orthanc — basics</span></div>
-      <div class="player" id="demo-player" aria-label="Terminal recording of an Orthanc session"></div>
+  <main id="main">
+    <!-- Hero Strip -->
+    <section class="hero-head" id="architecture">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow">Personal project · Agent stack for Palantir Foundry</p>
+          <h1 class="hero-title">The Foundry Agent Stack<span class="hero-sub">Layers 0–3</span></h1>
+        </div>
+        <div>
+          <p class="hero-lede">How I work with Foundry through my own agent stack: four layers from platform permissions to a native macOS app, and a trace-to-eval flywheel on the side. Select any plate below.</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" type="button" data-open-waitlist>Request Early Access</button>
+            <button class="btn" type="button" data-select-layer="l1" data-scroll-detail>Install Orthanc CLI</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mobile layer selector pills -->
+    <div class="wrap">
+      <div class="mobile-layer-bar" role="tablist" aria-label="Select stack layer">
+        <button class="mob-pill" role="tab" type="button" data-select-layer="l3" aria-selected="true">L3 · Titan</button>
+        <button class="mob-pill" role="tab" type="button" data-select-layer="l2" aria-selected="false">L2 · Harness</button>
+        <button class="mob-pill" role="tab" type="button" data-select-layer="l1" aria-selected="false">L1 · Orthanc</button>
+        <button class="mob-pill" role="tab" type="button" data-select-layer="l0" aria-selected="false">L0 · Foundry</button>
+        <button class="mob-pill" role="tab" type="button" data-select-layer="flywheel" aria-selected="false">Flywheel</button>
+      </div>
     </div>
-    <figure class="window ui-window" aria-live="polite">
-      <div class="titlebar light" aria-hidden="true"><span class="lights"><i></i><i></i><i></i></span><span class="address" id="demo-ui-address">Palantir Foundry</span></div>
-      <div class="shot"><video id="demo-video" muted playsinline preload="auto" src="/assets/demos/basics.mp4" aria-label="Synchronized video companion for the active Orthanc recording"></video><ol class="ui-steps" id="demo-steps" hidden aria-label="DevOps and Marketplace steps, highlighted as the run plays"><li class="phase"><span class="phase-name">Build & publish 0.1.0</span><ol><li data-t="1.73"><b>01</b><span><em>project</em> product project &lt;project-2&gt;</span></li><li data-t="2.47"><b>02</b><span><em>module</em> v1 Workshop module &lt;module-1&gt; created in the product project</span></li><li data-t="4.39"><b>03</b><span><em>store</em> Marketplace store &lt;store-1&gt; created in the product project</span></li><li data-t="6.40"><b>04</b><span><em>product</em> product &lt;id-1&gt; started draft &lt;id-2&gt;</span></li><li data-t="8.14"><b>05</b><span><em>draft set</em> draft &lt;id-2&gt; has its title, install mode, changelog and docs</span></li><li data-t="12.26"><b>06</b><span><em>publish</em> v1 published: version 0.1.0 (&lt;id-2&gt;)</span></li><li data-t="12.48"><b>07</b><span><em>shapes</em> v1 packages 1 output shape(s) and needs 1 input(s)</span></li></ol></li><li class="phase"><span class="phase-name">Install into a customer project</span><ol><li data-t="12.89"><b>08</b><span><em>locations</em> this stack can install into 3 folder(s) and 3 ontology(ies)</span></li><li data-t="14.39"><b>09</b><span><em>project</em> customer project &lt;project-3&gt; is empty and ready</span></li><li data-t="16.68"><b>10</b><span><em>create</em> install &lt;installation-1&gt; submitted, job &lt;job-1&gt;</span></li><li data-t="18.82"><b>11</b><span><em>job</em> installation job &lt;job-1&gt; reached state success</span></li><li data-t="19.78"><b>12</b><span><em>read-back</em> the customer project holds 1 module (&lt;module-2&gt;) whose note reads: 'Installed by the Orthanc demo. Version 1 of the product ship'</span></li></ol></li><li class="phase"><span class="phase-name">Ship 0.2.0</span><ol><li data-t="20.54"><b>13</b><span><em>module</em> v2 module &lt;module-3&gt; added to the product project</span></li><li data-t="22.72"><b>14</b><span><em>version</em> draft &lt;id-3&gt; started from v1 &lt;id-2&gt;</span></li><li data-t="25.09"><b>15</b><span><em>draft set</em> draft &lt;id-3&gt; now packages the new module</span></li><li data-t="27.83"><b>16</b><span><em>publish</em> v2 published: version 0.2.0 (&lt;id-3&gt;)</span></li><li data-t="28.31"><b>17</b><span><em>diff</em> the shapes each version adds, read by product diff: v2 adds 1 output(s) (workshopApplication ops-board-v2-112421575770), 0 dropped</span></li></ol></li><li class="phase"><span class="phase-name">Upgrade the install</span><ol><li data-t="30.27"><b>18</b><span><em>plan</em> plan: 0.1.0 to 0.2.0, direction upgrade, nothing sent</span></li><li data-t="32.27"><b>19</b><span><em>apply</em> installation &lt;installation-1&gt; moved 0.1.0 to 0.2.0, job &lt;job-2&gt;</span></li><li data-t="33.16"><b>20</b><span><em>read-back</em> the customer project now holds 2 modules; the new note reads: 'Added in version 2: the on-call note.'</span></li></ol></li><li class="phase"><span class="phase-name">Clean up</span><ol><li data-t="35.57"><b>21</b><span><em>uninstall</em> installation &lt;installation-1&gt; uninstalled, outputs deleted</span></li><li data-t="37.87"><b>22</b><span><em>deprecate</em> product &lt;id-1&gt; deprecated</span></li><li data-t="39.47"><b>23</b><span><em>trash</em> both demo projects read trash_status DIRECTLY_TRASHED; the product's newest version reads DEPRECATED; the store &lt;store-1&gt; still reads by RID, because no command deletes a store</span></li></ol></li></ol></div>
-      <figcaption id="demo-ui-caption">Foundry, recorded live during the run</figcaption>
-    </figure>
-  </div>
-  <p class="note" id="demo-caption">Plan-first writes: create a folder, read it back, delete it. Real commands and output, recorded live against a Foundry sandbox with Orthanc 0.3.0. The Foundry window beside it was recorded during the same run, on the same clock; long waits play at 20× on both sides. Everything created is deleted afterwards.</p>
-  <details class="manual transcript"><summary>Transcript</summary><div class="cmd" data-transcript="devops-marketplace" hidden><pre><code>orthanc demo run 112421575770 on profile sandbox: every write is a plan first, any stop cleans up
-    $ orthanc --profile sandbox --non-interactive --agent project create orthanc-demo-product-112421575770 --space-rid &lt;project-1&gt; --description Orthanc demo product side; the demo trashes it
-    $ orthanc --profile sandbox --non-interactive --agent project create orthanc-demo-product-112421575770 --space-rid &lt;project-1&gt; --description Orthanc demo product side; the demo trashes it --apply
- 1/23  build    project       product project &lt;project-2&gt;
-    $ orthanc --profile sandbox --non-interactive --agent workshop module create --name ops-board-112421575770 --folder-rid &lt;project-2&gt; --definition &lt;work&gt;/ops-board-112421575770.json
-    $ orthanc --profile sandbox --non-interactive --agent workshop module create --name ops-board-112421575770 --folder-rid &lt;project-2&gt; --definition &lt;work&gt;/ops-board-112421575770.json --apply --yes
- 2/23  build    module        v1 Workshop module &lt;module-1&gt; created in the product project
-    $ orthanc --profile sandbox --non-interactive --agent devops store create &lt;project-2&gt; orthanc-demo-store-112421575770
-    $ orthanc --profile sandbox --non-interactive --agent devops store create &lt;project-2&gt; orthanc-demo-store-112421575770 --apply --yes
- 3/23  build    store         Marketplace store &lt;store-1&gt; created in the product project
-    $ orthanc --profile sandbox --non-interactive --agent devops product create &lt;store-1&gt; --title Orthanc demo product 112421575770 --description Built by scripts/demo/devops_marketplace.py; deprecated and trashed when the run ends. --resource &lt;module-1&gt;
-    $ orthanc --profile sandbox --non-interactive --agent devops product create &lt;store-1&gt; --title Orthanc demo product 112421575770 --description Built by scripts/demo/devops_marketplace.py; deprecated and trashed when the run ends. --resource &lt;module-1&gt; --apply --yes
- 4/23  build    product       product &lt;id-1&gt; started draft &lt;id-2&gt;
-    $ orthanc --profile sandbox --non-interactive --agent devops draft set &lt;store-1&gt; &lt;id-2&gt; --title Orthanc demo product 112421575770 --description A Workshop ops board, packaged and installed by an agent with no UI open. --install-mode production --increment MINOR --changelog Version 1: the ops board. --docs # Orthanc demo product. Built, installed and upgraded from the command line, with no Foundry UI.
-    $ orthanc --profile sandbox --non-interactive --agent devops draft set &lt;store-1&gt; &lt;id-2&gt; --title Orthanc demo product 112421575770 --description A Workshop ops board, packaged and installed by an agent with no UI open. --install-mode production --increment MINOR --changelog Version 1: the ops board. --docs # Orthanc demo product. Built, installed and upgraded from the command line, with no Foundry UI. --apply --yes
- 5/23  build    draft set     draft &lt;id-2&gt; has its title, install mode, changelog and docs
-    $ orthanc --profile sandbox --non-interactive --agent devops draft publish &lt;store-1&gt; &lt;id-2&gt; --wait
-    $ orthanc --profile sandbox --non-interactive --agent devops draft publish &lt;store-1&gt; &lt;id-2&gt; --wait --apply --yes
-    $ orthanc --profile sandbox --non-interactive --agent marketplace product versions &lt;store-1&gt; &lt;id-1&gt;
- 6/23  build    publish       v1 published: version 0.1.0 (&lt;id-2&gt;)
-    $ orthanc --profile sandbox --non-interactive --agent marketplace product shapes &lt;store-1&gt; &lt;id-2&gt;
- 7/23  build    shapes        v1 packages 1 output shape(s) and needs 1 input(s)
-    $ orthanc --profile sandbox --non-interactive --agent marketplace install-locations
- 8/23  install  locations     this stack can install into 3 folder(s) and 3 ontology(ies)
-    $ orthanc --profile sandbox --non-interactive --agent project create orthanc-demo-customer-112421575770 --space-rid &lt;project-1&gt; --description Orthanc demo customer side; the demo trashes it
-    $ orthanc --profile sandbox --non-interactive --agent project create orthanc-demo-customer-112421575770 --space-rid &lt;project-1&gt; --description Orthanc demo customer side; the demo trashes it --apply
- 9/23  install  project       customer project &lt;project-3&gt; is empty and ready
-    $ orthanc --profile sandbox --non-interactive --agent marketplace installation create &lt;store-1&gt; &lt;id-2&gt; --folder &lt;project-3&gt; --name demo112421575770
-    $ orthanc --profile sandbox --non-interactive --agent marketplace installation create &lt;store-1&gt; &lt;id-2&gt; --folder &lt;project-3&gt; --name demo112421575770 --apply --yes
-10/23  install  create        install &lt;installation-1&gt; submitted, job &lt;job-1&gt;
-    $ orthanc --profile sandbox --non-interactive --agent marketplace job get &lt;job-1&gt;
-    $ orthanc --profile sandbox --non-interactive --agent marketplace job get &lt;job-1&gt;
-           install: job polled 2 time(s); state success
-11/23  install  job           installation job &lt;job-1&gt; reached state success
-    $ orthanc --profile sandbox --non-interactive --agent marketplace installation get &lt;installation-1&gt; --entities
-    $ orthanc --profile sandbox --non-interactive --agent workshop module list --folder-rid &lt;project-3&gt;
-    $ orthanc --profile sandbox --non-interactive --agent workshop module get &lt;module-2&gt;
-12/23  install  read-back     the customer project holds 1 module (&lt;module-2&gt;) whose note reads: 'Installed by the Orthanc demo. Version 1 of the product ship'
-    $ orthanc --profile sandbox --non-interactive --agent workshop module create --name ops-board-v2-112421575770 --folder-rid &lt;project-2&gt; --definition &lt;work&gt;/ops-board-v2-112421575770.json
-    $ orthanc --profile sandbox --non-interactive --agent workshop module create --name ops-board-v2-112421575770 --folder-rid &lt;project-2&gt; --definition &lt;work&gt;/ops-board-v2-112421575770.json --apply --yes
-13/23  change   module        v2 module &lt;module-3&gt; added to the product project
-    $ orthanc --profile sandbox --non-interactive --agent devops version create &lt;store-1&gt; &lt;id-2&gt;
-    $ orthanc --profile sandbox --non-interactive --agent devops version create &lt;store-1&gt; &lt;id-2&gt; --apply --yes
-14/23  change   version       draft &lt;id-3&gt; started from v1 &lt;id-2&gt;
-    $ orthanc --profile sandbox --non-interactive --agent devops draft set &lt;store-1&gt; &lt;id-3&gt; --add-resource &lt;module-3&gt; --changelog Version 2: added the on-call note, a second Workshop module. --increment MINOR
-    $ orthanc --profile sandbox --non-interactive --agent devops draft set &lt;store-1&gt; &lt;id-3&gt; --add-resource &lt;module-3&gt; --changelog Version 2: added the on-call note, a second Workshop module. --increment MINOR --apply --yes
-15/23  change   draft set     draft &lt;id-3&gt; now packages the new module
-    $ orthanc --profile sandbox --non-interactive --agent devops draft publish &lt;store-1&gt; &lt;id-3&gt; --wait
-    $ orthanc --profile sandbox --non-interactive --agent devops draft publish &lt;store-1&gt; &lt;id-3&gt; --wait --apply --yes
-    $ orthanc --profile sandbox --non-interactive --agent marketplace product versions &lt;store-1&gt; &lt;id-1&gt;
-16/23  change   publish       v2 published: version 0.2.0 (&lt;id-3&gt;)
-    $ orthanc --profile sandbox --non-interactive --agent marketplace product diff &lt;store-1&gt; &lt;id-2&gt;
-    $ orthanc --profile sandbox --non-interactive --agent marketplace product diff &lt;store-1&gt; &lt;id-3&gt;
-    $ orthanc --profile sandbox --non-interactive --agent marketplace product shapes &lt;store-1&gt; &lt;id-3&gt;
-17/23  change   diff          the shapes each version adds, read by product diff: v2 adds 1 output(s) (workshopApplication ops-board-v2-112421575770), 0 dropped
-    $ orthanc --profile sandbox --non-interactive --agent marketplace installation get &lt;installation-1&gt;
-    $ orthanc --profile sandbox --non-interactive --agent marketplace installation upgrade &lt;installation-1&gt; &lt;id-3&gt; --wait
-18/23  upgrade  plan          plan: 0.1.0 to 0.2.0, direction upgrade, nothing sent
-    $ orthanc --profile sandbox --non-interactive --agent marketplace installation upgrade &lt;installation-1&gt; &lt;id-3&gt; --wait --apply --yes
-19/23  upgrade  apply         installation &lt;installation-1&gt; moved 0.1.0 to 0.2.0, job &lt;job-2&gt;
-    $ orthanc --profile sandbox --non-interactive --agent marketplace installation get &lt;installation-1&gt;
-    $ orthanc --profile sandbox --non-interactive --agent workshop module list --folder-rid &lt;project-3&gt;
-    $ orthanc --profile sandbox --non-interactive --agent workshop module get &lt;module-4&gt;
-20/23  upgrade  read-back     the customer project now holds 2 modules; the new note reads: 'Added in version 2: the on-call note.'
-    $ orthanc --profile sandbox --non-interactive --agent marketplace installation uninstall &lt;installation-1&gt; --mode delete
-    $ orthanc --profile sandbox --non-interactive --agent marketplace installation uninstall &lt;installation-1&gt; --mode delete --expect &lt;digest&gt; --apply --yes
-21/23  cleanup  uninstall     installation &lt;installation-1&gt; uninstalled, outputs deleted
-    $ orthanc --profile sandbox --non-interactive --agent devops product deprecate &lt;store-1&gt; &lt;id-1&gt;
-    $ orthanc --profile sandbox --non-interactive --agent devops product deprecate &lt;store-1&gt; &lt;id-1&gt; --apply --yes
-    $ orthanc --profile sandbox --non-interactive --agent marketplace product versions &lt;store-1&gt; &lt;id-1&gt;
-22/23  cleanup  deprecate     product &lt;id-1&gt; deprecated
-    $ orthanc --profile sandbox --non-interactive --agent resource delete &lt;project-2&gt;
-    $ orthanc --profile sandbox --non-interactive --agent resource delete &lt;project-2&gt; --apply
-    $ orthanc --profile sandbox --non-interactive --agent resource get &lt;project-2&gt;
-    $ orthanc --profile sandbox --non-interactive --agent resource delete &lt;project-3&gt;
-    $ orthanc --profile sandbox --non-interactive --agent resource delete &lt;project-3&gt; --apply
-    $ orthanc --profile sandbox --non-interactive --agent resource get &lt;project-3&gt;
-23/23  cleanup  trash         both demo projects read trash_status DIRECTLY_TRASHED; the product's newest version reads DEPRECATED; the store &lt;store-1&gt; still reads by RID, because no command deletes a store
-RESULT ok run 112421575770; 53 orthanc calls</code></pre></div><div class="cmd" data-transcript="basics"><pre><code># agent: make a folder for Q3 docs. Plan first.
-$ orthanc folder create q3-docs -p $P
-{
-  &quot;mode&quot;: &quot;plan&quot;,
-  &quot;request&quot;: {
-    &quot;body&quot;: {
-      &quot;displayName&quot;: &quot;q3-docs&quot;,
-      &quot;parentFolderRid&quot;: &quot;ri.compass.main.folder.00000000-0000-0000-0000-000000000001&quot;
-    },
-    &quot;path&quot;: &quot;/v2/filesystem/folders&quot;,
-    &quot;verb&quot;: &quot;POST&quot;
-  }
-}
-# agent: plan looks right; apply it
-$ F=$(orthanc folder create q3-docs -p $P --apply | jq -r .rid)
-$ orthanc folder get $F | jq &quot;{display_name, path}&quot;
-{
-  &quot;display_name&quot;: &quot;q3-docs&quot;,
-  &quot;path&quot;: &quot;/Sandbox/orthanc-e2e/q3-docs&quot;
-}
-# agent: done with it. Plan the delete.
-$ orthanc resource delete $F
-{
-  &quot;mode&quot;: &quot;plan&quot;,
-  &quot;request&quot;: {
-    &quot;body&quot;: null,
-    &quot;path&quot;: &quot;/v2/filesystem/resources/ri.compass.main.folder.00000000-0000-0000-0000-000000000002&quot;,
-    &quot;verb&quot;: &quot;DELETE&quot;
-  }
-}
-# agent: apply the delete (moves it to trash)
-$ orthanc resource delete $F --apply &gt;/dev/null
-$ orthanc resource get $F | jq .trash_status
-&quot;DIRECTLY_TRASHED&quot;
-# agent: the project is back as it was</code></pre></div><div class="cmd" data-transcript="pipeline" hidden><pre><code># agent: add distance_km to the flights transform
-$ git status -s
- M transforms-python/src/myproject/datasets/flights_enriched.py
-$ cat */src/*/datasets/flights_enriched.py
-import polars as pl
-from transforms.api import Input, Output, transform
 
-ROOT = &quot;/Sandbox/orthanc-e2e/flights-demo&quot;
+    <!-- Interactive 3-Column CC-0 Stage -->
+    <section class="stage-section" aria-label="Interactive architecture stack">
+      <div class="wrap stage-grid">
+        <!-- Left column: Layer Navigation + Envelope + Boundary -->
+        <aside class="stage-left">
+          <div class="layer-nav" role="tablist" aria-label="Stack layers" aria-orientation="vertical">
+            <button class="layer-btn" role="tab" type="button" data-select-layer="l3" aria-selected="true">
+              <span class="layer-code">L3</span>
+              <span class="layer-label-wrap">
+                <span class="layer-name">Titan</span>
+                <span class="layer-role">Rust / GPUI macOS app</span>
+              </span>
+              <span class="layer-ver">v0.5.4</span>
+            </button>
+            <button class="layer-btn" role="tab" type="button" data-select-layer="l2" aria-selected="false">
+              <span class="layer-code">L2</span>
+              <span class="layer-label-wrap">
+                <span class="layer-name">Foundry Harness</span>
+                <span class="layer-role">Pi runtime &amp; safety gates</span>
+              </span>
+              <span class="layer-ver">v0.11.0</span>
+            </button>
+            <button class="layer-btn" role="tab" type="button" data-select-layer="l1" aria-selected="false">
+              <span class="layer-code">L1</span>
+              <span class="layer-label-wrap">
+                <span class="layer-name">Orthanc</span>
+                <span class="layer-role">Rust CLI · 603 commands</span>
+              </span>
+              <span class="layer-ver">v0.7.25</span>
+            </button>
+            <button class="layer-btn" role="tab" type="button" data-select-layer="l0" aria-selected="false">
+              <span class="layer-code">L0</span>
+              <span class="layer-label-wrap">
+                <span class="layer-name">Palantir Foundry</span>
+                <span class="layer-role">Permissions boundary</span>
+              </span>
+              <span class="layer-ver">Platform</span>
+            </button>
+            <button class="layer-btn" role="tab" type="button" data-select-layer="flywheel" aria-selected="false">
+              <span class="layer-code">LOOP</span>
+              <span class="layer-label-wrap">
+                <span class="layer-name">Flywheel</span>
+                <span class="layer-role">Traces · Evals · SFT</span>
+              </span>
+              <span class="layer-ver">In flight</span>
+            </button>
+          </div>
 
+          <div class="callout-box" id="envelope-box">
+            <div class="callout-head">
+              <span>Every call returns</span>
+              <span>stdout</span>
+            </div>
+            <dl class="kv-table">
+              <div class="kv-row"><dt>schema</dt><dd class="strong">foundry-agent-v1</dd></div>
+              <div class="kv-row"><dt>data</dt><dd>{ ... }</dd></div>
+              <div class="kv-row"><dt>errors</dt><dd>typed · retryable?</dd></div>
+              <div class="kv-row"><dt>mode</dt><dd class="cobalt">plan → apply</dd></div>
+              <div class="kv-row"><dt>exit</dt><dd class="strong">0 · 1 · 2</dd></div>
+            </dl>
+          </div>
 
-@transform.using(
-    out=Output(f&quot;{ROOT}/flights_enriched&quot;),
-    flights=Input(f&quot;{ROOT}/flights&quot;),
-)
-def compute(flights, out):
-    km = (pl.col(&quot;distance_mi&quot;) * 1.609).round().cast(pl.Int64)
-    out.write_table(flights.polars(lazy=True).select(
-        &quot;flight_id&quot;, &quot;carrier&quot;, &quot;origin&quot;, &quot;dest&quot;, &quot;distance_mi&quot;,
-        km.alias(&quot;distance_km&quot;), &quot;dep_delay_min&quot;,
-    ))
-# agent: commit and push to the Foundry repo
-$ git commit -am &quot;flights: add distance_km&quot;
-[master 159cf9c] flights: add distance_km
- 1 file changed, 5 insertions(+), 1 deletion(-)
-$ orthanc repository push $R $M $M --allow-default-branch \
-&gt;   --apply | jq &quot;{status, remote_commit}&quot;
-{
-  &quot;status&quot;: &quot;pushed&quot;,
-  &quot;remote_commit&quot;: &quot;159cf9c30372c41dcc24d86e129c626c0c0ef95a&quot;
-}
-# agent: wait for CI (ci/foundry-publish registers the job)
-$ C=$(git rev-parse HEAD)
-$ orthanc repository checks wait $R $C | cut -d&quot; &quot; -f1-3
-state: passed
-ci/foundry-publish OK refs/heads/master
-# agent: plan the build of the output dataset
-$ orthanc orchestration builds create &quot;$T&quot; \
-&gt;   | jq &quot;.mode, .request.body.target.targetRids[]&quot;
-&quot;plan&quot;
-&quot;ri.foundry.main.dataset.00000000-0000-0000-0000-000000000003&quot;
-# agent: plan is right; start the build and watch it
-$ B=$(orthanc orchestration builds create &quot;$T&quot; --apply \
-&gt;   | jq -r .build.rid); echo $B
-ri.foundry.main.build.00000000-0000-0000-0000-000000000004
-$ while sleep 3; do s=$(orthanc orchestration builds get $B \
-&gt;   | jq -r .build.status); echo &quot;$(date +%T) $s&quot;
-&gt;   [ &quot;$s&quot; = RUNNING ] || break; done
-08:17:56 RUNNING
-08:17:59 RUNNING
-08:18:02 SUCCEEDED
-# agent: check the new column in the output
-$ orthanc dataset preview $OUT | jq -r .content \
-&gt;   | tr -d \&quot; | cut -d, -f1,2,5,6 | column -ts,
-flight_id  carrier  distance_mi  distance_km
-UA101      UA       2586         4161
-UA204      UA       888          1429
-DL310      DL       1946         3131
-DL422      DL       2421         3895
-AA515      AA       1121         1804
-AA630      AA       2611         4201
-# agent: done; distance_km is live in flights_enriched</code></pre></div><div class="cmd" data-transcript="ontology" hidden><pre><code># agent: model the pipeline output as a Flight object type
-$ jq &quot;.objectTypes[].create.objectType.apiName&quot; flight.json
-&quot;Flight&quot;
-$ jq &quot;..|.datasetRid? // empty&quot; flight.json
-&quot;ri.foundry.main.dataset.00000000-0000-0000-0000-000000000003&quot;
-$ FL=dsutbk8l.flight; CA=dsutbk8l.carrier
-# agent: dry run first, then apply
-$ orthanc ontology object-type-create $ONT \
-&gt;   --request-file flight.json | jq &quot;{mode, validation}&quot;
-{
-  &quot;mode&quot;: &quot;dry-run&quot;,
-  &quot;validation&quot;: {
-    &quot;success&quot;: {},
-    &quot;type&quot;: &quot;success&quot;
-  }
-}
-$ orthanc ontology object-type-create $ONT \
-&gt;   --request-file flight.json --apply \
-&gt;   | jq -c &quot;{created: .result.created_object_types | keys}&quot;
-{&quot;created&quot;:[&quot;dsutbk8l.flight&quot;]}
-$ orthanc ontology object-type-create $ONT \
-&gt;   --request-file carrier.json --apply | jq .change_status
-&quot;changed&quot;
-# agent: read the Flight definition back
-$ orthanc ontology definition $ONT --object-type $FL \
-&gt;   | jq -c &quot;.definition.objectType.propertyTypes[]
-&gt;   | [.apiName, .displayMetadata.displayName]&quot;
-[&quot;depDelayMin&quot;,&quot;Delay (min)&quot;]
-[&quot;flightId&quot;,&quot;Flight ID&quot;]
-[&quot;dest&quot;,&quot;Dest&quot;]
-[&quot;distanceMi&quot;,&quot;Distance (mi)&quot;]
-[&quot;carrier&quot;,&quot;Carrier&quot;]
-[&quot;origin&quot;,&quot;Origin&quot;]
-# agent: expose the new distance_km column
-$ orthanc ontology object-type-add-property $ONT --apply \
-&gt;   --object-type $FL --api-name distanceKm --type long \
-&gt;   --column distance_km --display-name &quot;Distance (km)&quot; \
-&gt;   | jq &quot;{mode, change_status}&quot;
-{
-  &quot;mode&quot;: &quot;applied&quot;,
-  &quot;change_status&quot;: &quot;changed&quot;
-}
-$ orthanc ontology definition $ONT --object-type $FL \
-&gt;   | jq -c &quot;.definition.objectType.propertyTypes[]
-&gt;   | [.apiName, .displayMetadata.displayName]&quot; | grep -i km
-[&quot;distanceKm&quot;,&quot;Distance (km)&quot;]
-# agent: link Carrier -&gt; Flights, dry run then apply
-$ LK=dsutbk8l.carrier-flights
-$ orthanc ontology link-type-create $ONT \
-&gt;   --request-file link.json | jq .validation.type
-&quot;success&quot;
-$ orthanc ontology link-type-create $ONT \
-&gt;   --request-file link.json --apply \
-&gt;   | jq -c &quot;{created: .result.created_link_types | keys}&quot;
-{&quot;created&quot;:[&quot;dsutbk8l.carrier-flights&quot;]}
-$ orthanc ontology definition $ONT --link-type $LK \
-&gt;   | jq -c &quot;.definition.linkType.definition.oneToMany
-&gt;   | [.cardinalityHint, (..|.apiName? // empty)]&quot;
-[&quot;ONE_TO_MANY&quot;,&quot;operatedBy&quot;,&quot;flights&quot;]
-# agent: clean up. Dry-run the link delete first.
-$ orthanc ontology link-type-delete $ONT \
-&gt;   --request-file del-link.json | jq .validation.type
-&quot;success&quot;
-$ orthanc ontology link-type-delete $ONT \
-&gt;   --request-file del-link.json --apply | jq .change_status
-&quot;changed&quot;
-$ orthanc ontology object-type-delete $ONT \
-&gt;   --request-file del-types.json --apply | jq .change_status
-&quot;changed&quot;
-# agent: confirm all three are gone
-$ for t in $FL $CA; do orthanc ontology definition $ONT \
-&gt;   --object-type $t 2&gt;&amp;1 | grep -o &quot;has no.*&quot;; done
-has no object-type &#x27;dsutbk8l.flight&#x27;.
-has no object-type &#x27;dsutbk8l.carrier&#x27;.
-$ orthanc ontology definition $ONT --link-type $LK \
-&gt;   2&gt;&amp;1 | grep -o &quot;has no.*&quot;
-has no link-type &#x27;dsutbk8l.carrier-flights&#x27;.
-# agent: done; the Sandbox Ontology is empty again</code></pre></div><div class="cmd" data-transcript="functions" hidden><pre><code># agent: setBedStatus v2 also fixes the case. The source:
-$ orthanc container exec $D &quot;cat $F&quot; --apply | jq -r .stdout
-import { Client, Osdk } from &quot;@osdk/client&quot;;
-import { createEditBatch, Edits } from &quot;@osdk/functions&quot;;
-import { BedStatus } from &quot;@ontology/sdk&quot;;
+          <div class="boundary-note" id="boundary-box">
+            <span class="eyebrow">The real boundary</span>
+            <p>Foundry permissions. Every layer above can only narrow what the token already allows.</p>
+          </div>
+        </aside>
 
-type Edit = Edits.Object&lt;BedStatus&gt;;
+        <!-- Center: Interactive Isometric CC-0 SVG Plate Stack -->
+        <div class="stage-diagram">
+          <div class="diagram-top-note">
+            <span class="eyebrow">Architecture plate · CC-0</span>
+            <span class="eyebrow accent">Click any plate to inspect</span>
+          </div>
 
-export default function setBedStatus(
-    client: Client,
-    bed: Osdk.Instance&lt;BedStatus&gt;,
-    status: string,
-): Edit[] {
-    const batch = createEditBatch&lt;Edit&gt;(client);
-    const t = status.trim().toLowerCase();
-    const next = t.charAt(0).toUpperCase() + t.slice(1);
-    if (bed.status !== next) {
-        batch.update(bed, { status: next });
-    }
-    return batch.getEdits();
-}
+          <div class="stack-svg-wrap">
+            <svg class="stack-svg" viewBox="0 0 640 650" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Interactive Foundry Agent Stack diagram">
+              <defs>
+                <marker id="arrow-cobalt" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M1 1 L7 4 L1 7" fill="none" stroke="#1A3FCB" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+                </marker>
+              </defs>
 
-# agent: preview W10-B16 (Vacant), status &quot;  cLEANING &quot;
-$ orthanc functions preview $D --file-path $F \
-&gt;   --method-name setBedStatus --parameters &quot;$P&quot; | jq -c \
-&gt;   &quot;.outcome, (..|.modify_object?|values|.locator.primary_key,
-&gt;   .property_values)&quot;
-&quot;success&quot;
-{&quot;bed_id&quot;:&quot;W10-B16&quot;}
-{&quot;status&quot;:&quot;Cleaning&quot;}
-# agent: commit and push it to master
-$ orthanc container exec $D --apply &quot;git add $F &amp;&amp;
-&gt;   git commit -qm \&quot;setBedStatus: fix the case\&quot; &amp;&amp;
-&gt;   git push -q origin HEAD:master &amp;&amp; git log --oneline -1&quot; \
-&gt;   | jq -r .stdout
-c484a67 setBedStatus: fix the case
+              <!-- Vertical inter-layer connectors -->
+              <line x1="400" y1="126" x2="400" y2="178" stroke="#9AA0A6" stroke-width="1.2" stroke-dasharray="4 3"/>
+              <line x1="400" y1="286" x2="400" y2="338" stroke="#9AA0A6" stroke-width="1.2" stroke-dasharray="4 3"/>
+              <line x1="400" y1="446" x2="400" y2="498" stroke="#9AA0A6" stroke-width="1.2" stroke-dasharray="4 3"/>
 
-$ C=$(orthanc container exec $D &quot;git rev-parse HEAD&quot; \
-&gt;   --apply | jq -r .stdout); echo $C
-c484a67e619252e20bada0a5ca374f99466b2793
-# agent: 0.0.2 is the last release. Tag 0.0.3, plan first.
-$ orthanc repository tag create $R refs/tags/0.0.3 \
-&gt;   --commit-hash $C | jq -c &quot;{status, tag: .intended_body
-&gt;   | .requests[].variables.tagName}&quot;
-{&quot;status&quot;:&quot;dry-run&quot;,&quot;tag&quot;:&quot;refs/tags/0.0.3&quot;}
-$ orthanc repository tag create $R refs/tags/0.0.3 \
-&gt;   --commit-hash $C --apply | jq -c &quot;{status, tag: .tag.name}&quot;
-{&quot;status&quot;:&quot;created&quot;,&quot;tag&quot;:&quot;refs/tags/0.0.3&quot;}
-# agent: wait for ci/functions-publish on the tag
-$ orthanc repository checks wait $R refs/tags/0.0.3 \
-&gt;   --timeout 600 | tee w.txt | sed -E &quot;s/ 20[0-9-]+T.*//
-&gt;   s/^ +//; s/(tion\.[0-9a-f]{8})[^ ]*/\1.../&quot;
-state: passed
-ci/functions-publish OK refs/tags/0.0.3
-published ri.function-registry.main.function.ccb26f67... 0.0.3
-# agent: which function version did the build publish?
-$ B=$(grep -o &quot;build=[^ ]*&quot; w.txt | cut -d= -f2)
-$ for i in $(seq 60); do orthanc repository build-status $B \
-&gt;   | sed -E &quot;s/^ +//; s/(tion\.[0-9a-f]{8})[^ ]*/\1.../&quot; \
-&gt;   | grep published &amp;&amp; break; sleep 5; done
-published ri.function-registry.main.function.ccb26f67... 0.0.3
-$ FN=$(orthanc repository build-status $B \
-&gt;   | grep -o &quot;ri.function-registry[^ ]*&quot;)
-# agent: list the function&#x27;s published versions
-$ orthanc functions versions $FN | jq -c &quot;{display_name,
-&gt;   count}, (.versions[] | {version, time: .registered_time})&quot;
-{&quot;display_name&quot;:&quot;setBedStatus&quot;,&quot;count&quot;:2}
-{&quot;version&quot;:&quot;0.0.3&quot;,&quot;time&quot;:&quot;2026-09-25T12:23:00.637653891Z&quot;}
-{&quot;version&quot;:&quot;0.0.2&quot;,&quot;time&quot;:&quot;2026-09-25T02:46:25.365453142Z&quot;}
-# agent: done; setBedStatus 0.0.3 is published</code></pre></div></details>
-  <script src="/assets/asciinema-player.min.js"></script>
-  <script src="/demo.js" defer></script>
-</section>
+              <!-- Connector labels -->
+              <g transform="translate(292,141)">
+                <rect width="216" height="22" fill="#FFFFFF" stroke="#D6D8DB" stroke-width="1"/>
+                <text x="108" y="14" text-anchor="middle" fill="#41464C" font-family="IBM Plex Mono, monospace" font-size="9" letter-spacing="0.08em">ONE HARNESS PROCESS PER TAB</text>
+              </g>
+              <g transform="translate(284,301)">
+                <rect width="232" height="22" fill="#FFFFFF" stroke="#D6D8DB" stroke-width="1"/>
+                <text x="116" y="14" text-anchor="middle" fill="#41464C" font-family="IBM Plex Mono, monospace" font-size="9" letter-spacing="0.04em">orthanc --agent --non-interactive</text>
+              </g>
+              <g transform="translate(274,461)">
+                <rect width="252" height="22" fill="#FFFFFF" stroke="#D6D8DB" stroke-width="1"/>
+                <text x="126" y="14" text-anchor="middle" fill="#41464C" font-family="IBM Plex Mono, monospace" font-size="8.8" letter-spacing="0.07em">REST · GRAPHQL · 603 TYPED COMMANDS</text>
+              </g>
 
-<section class="properties" aria-label="What the demo shows">
-  <div class="part"><span>ORT-02</span>Guarantees</div>
-  <div class="points">
-    <div><h3>Plan first</h3><p>Every command that changes Foundry prints the exact request as a plan and changes nothing until you add <code>--apply</code>.</p><a class="see" href="#demo" data-show-demo="basics">See it in Basics</a></div>
-    <div><h3>One envelope</h3><p>Add <code>--agent</code> and any command, including a parse error, returns one <code>foundry-agent-v1</code> object: data, errors, warnings, pagination, always in the same place.</p><a class="see" href="/vs/">Orthanc vs MCP &amp; pltr-cli</a></div>
-    <div><h3>Typed errors</h3><p>Every error has a type and a nonzero exit code. API errors carry Foundry's error name and say whether a retry can help.</p></div>
-    <div><h3>Credentials out of band</h3><p>Tokens are stored once per profile, in the macOS Keychain or the Linux Secret Service (a 0600 file on a headless host), and read from stdin or the environment. They never enter argv, logs, or output.</p><a class="see" href="/security/">Security &amp; credentials</a></div>
-  </div>
-</section>
+              <!-- Side Loop Cobalt Arrows (Flywheel <-> L2 Foundry Harness) -->
+              <path d="M 104 182 C 108 142, 224 148, 240 198" fill="none" stroke="#1A3FCB" stroke-width="1.35" marker-end="url(#arrow-cobalt)"/>
+              <path d="M 244 268 C 216 322, 114 326, 102 280" fill="none" stroke="#1A3FCB" stroke-width="1.35" marker-end="url(#arrow-cobalt)"/>
+              <g transform="translate(88,136)">
+                <rect width="144" height="19" fill="#FFFFFF" stroke="#1A3FCB" stroke-width="0.9"/>
+                <text x="72" y="12.5" text-anchor="middle" fill="#1A3FCB" font-family="IBM Plex Mono, monospace" font-size="8.2" letter-spacing="0.08em">TRACES OUT · REDACTED</text>
+              </g>
+              <g transform="translate(96,306)">
+                <rect width="150" height="19" fill="#FFFFFF" stroke="#1A3FCB" stroke-width="0.9"/>
+                <text x="75" y="12.5" text-anchor="middle" fill="#1A3FCB" font-family="IBM Plex Mono, monospace" font-size="8.2" letter-spacing="0.08em">EVALS &amp; SFT DATA IN</text>
+              </g>
 
-<section id="install">
-  <div class="part"><span>ORT-03</span>Install</div>
-  <div class="head"><h2>Install</h2><p>Two channels, one installer.</p></div>
-  <div class="rows">
-    <div class="row"><div class="row-head"><h3>Stable</h3><p>Latest tagged release.</p></div>
-      <div class="cmd"><pre><code>curl -fsSL https://github.com/zaycruz/orthanc/releases/latest/download/install.sh | sh
-export PATH=&quot;$HOME/.local/bin:$PATH&quot;
-orthanc --version</code></pre><button class="copy" type="button" data-copy>Copy</button></div></div>
-    <div class="row"><div class="row-head"><h3>Nightly</h3><p>Rebuilt after every merge to <code>main</code>. Published as a prerelease. Installs beside stable.</p></div>
-      <div class="cmd"><pre><code>curl -fsSL https://github.com/zaycruz/orthanc/releases/download/nightly/install.sh | \
-  ORTHANC_CHANNEL=nightly ORTHANC_INSTALL_DIR=&quot;$HOME/.local/orthanc-nightly/bin&quot; sh
-&quot;$HOME/.local/orthanc-nightly/bin/orthanc&quot; --version</code></pre><button class="copy" type="button" data-copy>Copy</button></div></div>
-    <div class="row"><div class="row-head"><h3>Pinned</h3><p>Any stable tag via <code>ORTHANC_VERSION</code>.</p></div>
-      <div class="cmd"><pre><code>curl -fsSL https://github.com/zaycruz/orthanc/releases/latest/download/install.sh | \
-  ORTHANC_VERSION=v0.7.21 sh</code></pre><button class="copy" type="button" data-copy>Copy</button></div></div>
-    <div class="row"><div class="row-head"><h3>First run</h3><p>In an interactive terminal the installer starts onboarding: it creates a profile and stores the token once, in the Keychain on macOS and in the Secret Service on Linux, or in a 0600 file on a headless Linux host. Set <code>ORTHANC_SKIP_ONBOARDING=1</code> to defer.</p></div>
-      <div class="cmd"><pre><code>orthanc onboarding
-orthanc configure set-active PROFILE</code></pre><button class="copy" type="button" data-copy>Copy</button></div></div>
-  </div>
-  <details class="manual">
-    <summary>Manual download and verification</summary>
-    <table>
-      <thead><tr><th>Target</th><th>Archive</th><th>Checksum</th></tr></thead>
-      <tbody>
-        <tr><td>macOS, Apple Silicon</td><td><a href="https://github.com/zaycruz/orthanc/releases/latest/download/orthanc-aarch64-apple-darwin.tar.gz">orthanc-aarch64-apple-darwin.tar.gz</a></td><td><a href="https://github.com/zaycruz/orthanc/releases/latest/download/orthanc-aarch64-apple-darwin.tar.gz.sha256">.sha256</a></td></tr>
-        <tr><td>macOS, Intel</td><td><a href="https://github.com/zaycruz/orthanc/releases/latest/download/orthanc-x86_64-apple-darwin.tar.gz">orthanc-x86_64-apple-darwin.tar.gz</a></td><td><a href="https://github.com/zaycruz/orthanc/releases/latest/download/orthanc-x86_64-apple-darwin.tar.gz.sha256">.sha256</a></td></tr>
-        <tr><td>Linux x86_64, glibc ≥ 2.35</td><td><a href="https://github.com/zaycruz/orthanc/releases/latest/download/orthanc-x86_64-unknown-linux-gnu.tar.gz">orthanc-x86_64-unknown-linux-gnu.tar.gz</a></td><td><a href="https://github.com/zaycruz/orthanc/releases/latest/download/orthanc-x86_64-unknown-linux-gnu.tar.gz.sha256">.sha256</a></td></tr>
-      </tbody>
-    </table>
-    <div class="cmd"><pre><code>shasum -a 256 -c orthanc-aarch64-apple-darwin.tar.gz.sha256
-tar -xzf orthanc-aarch64-apple-darwin.tar.gz
-install -m 755 orthanc ~/.local/bin/orthanc</code></pre><button class="copy" type="button" data-copy>Copy</button></div>
-  </details>
-</section>
+              <!-- PLATE: L3 TITAN -->
+              <g class="plate-group is-selected" data-plate="l3" role="button" tabindex="0" aria-pressed="true" aria-label="Select Layer 3 Titan">
+                <polygon class="plate-poly" points="256,18 544,18 592,126 208,126"/>
+                <!-- Wireframe 3-window macOS UI -->
+                <rect x="278" y="34" width="110" height="62" fill="#FFFFFF" stroke="#111214" stroke-width="1"/>
+                <line x1="278" y1="45" x2="388" y2="45" stroke="#D6D8DB" stroke-width="1"/>
+                <circle cx="285" cy="39.5" r="1.6" fill="#9AA0A6"/>
+                <circle cx="291" cy="39.5" r="1.6" fill="#9AA0A6"/>
+                <circle cx="297" cy="39.5" r="1.6" fill="#9AA0A6"/>
+                <rect x="284" y="51" width="24" height="38" fill="#F0F0EE" stroke="#D6D8DB" stroke-width="0.8"/>
+                <line x1="315" y1="55" x2="378" y2="55" stroke="#9AA0A6" stroke-width="1.2"/>
+                <line x1="315" y1="64" x2="365" y2="64" stroke="#D6D8DB" stroke-width="1"/>
+                <line x1="315" y1="73" x2="372" y2="73" stroke="#D6D8DB" stroke-width="1"/>
+                <line x1="315" y1="82" x2="352" y2="82" stroke="#1A3FCB" stroke-width="1.2"/>
 
-<section id="agent-docs">
-  <div class="part"><span>ORT-03B</span>Documentation &amp; agent discovery</div>
-  <div class="head"><h2>Human &amp; agent docs</h2><p>Browse all 591 commands or point an agent directly at the plain-text and JSON endpoints.</p></div>
-  <div class="agent-endpoints">
-    <a class="endpoint-card" href="/docs/">
-      <span class="label accent">HTML</span>
-      <strong>/docs/</strong>
-      <span>Searchable command reference, envelope contract, and safety guide</span>
-    </a>
-    <a class="endpoint-card" href="/llms.txt">
-      <span class="label accent">llmstxt.org</span>
-      <strong>/llms.txt</strong>
-      <span>Concise markdown index and group links for LLM agents</span>
-    </a>
-    <a class="endpoint-card" href="/llms-full.txt">
-      <span class="label accent">Markdown</span>
-      <strong>/llms-full.txt</strong>
-      <span>Complete self-contained command and flag reference</span>
-    </a>
-    <a class="endpoint-card" href="/agent-manifest.json">
-      <span class="label accent">JSON</span>
-      <strong>/agent-manifest.json</strong>
-      <span>Machine-readable <code>foundry-agent-v1</code> command manifest</span>
-    </a>
-  </div>
-</section>
+                <rect x="398" y="30" width="76" height="66" fill="#FFFFFF" stroke="#111214" stroke-width="1"/>
+                <line x1="398" y1="41" x2="474" y2="41" stroke="#D6D8DB" stroke-width="1"/>
+                <line x1="406" y1="51" x2="462" y2="51" stroke="#D6D8DB" stroke-width="1"/>
+                <line x1="406" y1="60" x2="452" y2="60" stroke="#D6D8DB" stroke-width="1"/>
+                <line x1="406" y1="69" x2="466" y2="69" stroke="#D6D8DB" stroke-width="1"/>
+                <line x1="406" y1="78" x2="444" y2="78" stroke="#D6D8DB" stroke-width="1"/>
 
+                <rect x="484" y="38" width="74" height="58" fill="#FFFFFF" stroke="#111214" stroke-width="1"/>
+                <rect x="494" y="50" width="22" height="14" fill="#F0F0EE" stroke="#111214" stroke-width="0.9"/>
+                <rect x="528" y="50" width="22" height="14" fill="#F1F4FD" stroke="#1A3FCB" stroke-width="1"/>
+                <rect x="510" y="72" width="26" height="14" fill="#FFFFFF" stroke="#111214" stroke-width="0.9"/>
+                <line x1="516" y1="57" x2="528" y2="57" stroke="#111214" stroke-width="0.9"/>
+                <line x1="523" y1="64" x2="523" y2="72" stroke="#111214" stroke-width="0.9"/>
+
+                <rect class="plate-tag-bg" x="224" y="102" width="88" height="17"/>
+                <text class="plate-tag-text" x="232" y="114">L3 · TITAN</text>
+              </g>
+
+              <!-- PLATE: SIDE LOOP FLYWHEEL -->
+              <g class="plate-group" data-plate="flywheel" role="button" tabindex="0" aria-pressed="false" aria-label="Select Side Loop Flywheel">
+                <polygon class="plate-poly" points="30,204 174,204 196,278 12,278"/>
+                <rect x="44" y="216" width="52" height="20" fill="#FFFFFF" stroke="#111214" stroke-width="0.9"/>
+                <rect x="104" y="216" width="56" height="20" fill="#FFFFFF" stroke="#111214" stroke-width="0.9"/>
+                <rect x="36" y="242" width="58" height="20" fill="#FFFFFF" stroke="#111214" stroke-width="0.9"/>
+                <rect x="102" y="242" width="66" height="20" fill="#F1F4FD" stroke="#1A3FCB" stroke-width="1.2"/>
+                <text x="135" y="255" text-anchor="middle" fill="#1A3FCB" font-family="IBM Plex Mono, monospace" font-size="7.5" font-weight="600">SFT / EVAL</text>
+                <rect class="plate-tag-bg" x="20" y="182" width="118" height="17"/>
+                <text class="plate-tag-text" x="28" y="194">LOOP · FLYWHEEL</text>
+              </g>
+
+              <!-- PLATE: L2 FOUNDRY HARNESS -->
+              <g class="plate-group" data-plate="l2" role="button" tabindex="0" aria-pressed="false" aria-label="Select Layer 2 Foundry Harness">
+                <polygon class="plate-poly" points="256,178 544,178 592,286 208,286"/>
+                <ellipse cx="400" cy="226" rx="126" ry="34" fill="none" stroke="#D6D8DB" stroke-width="1"/>
+                <line x1="400" y1="226" x2="310" y2="202" stroke="#9AA0A6" stroke-width="1"/>
+                <line x1="400" y1="226" x2="492" y2="202" stroke="#9AA0A6" stroke-width="1"/>
+                <line x1="400" y1="226" x2="292" y2="244" stroke="#9AA0A6" stroke-width="1"/>
+                <line x1="400" y1="226" x2="510" y2="244" stroke="#9AA0A6" stroke-width="1"/>
+                <line x1="400" y1="226" x2="352" y2="256" stroke="#9AA0A6" stroke-width="1"/>
+                <line x1="400" y1="226" x2="452" y2="256" stroke="#9AA0A6" stroke-width="1"/>
+                <ellipse cx="310" cy="202" rx="10" ry="6" fill="#FFFFFF" stroke="#111214" stroke-width="1"/>
+                <ellipse cx="492" cy="202" rx="10" ry="6" fill="#FFFFFF" stroke="#111214" stroke-width="1"/>
+                <ellipse cx="292" cy="244" rx="10" ry="6" fill="#FFFFFF" stroke="#111214" stroke-width="1"/>
+                <ellipse cx="510" cy="244" rx="10" ry="6" fill="#FFFFFF" stroke="#111214" stroke-width="1"/>
+                <ellipse cx="352" cy="256" rx="10" ry="6" fill="#FFFFFF" stroke="#111214" stroke-width="1"/>
+                <ellipse cx="452" cy="256" rx="10" ry="6" fill="#FFFFFF" stroke="#111214" stroke-width="1"/>
+                <ellipse cx="400" cy="226" rx="34" ry="18" fill="#1A3FCB" stroke="#111214" stroke-width="1"/>
+                <text x="400" y="230" text-anchor="middle" fill="#FFFFFF" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" letter-spacing="0.06em">FH</text>
+
+                <rect class="plate-tag-bg" x="224" y="262" width="154" height="17"/>
+                <text class="plate-tag-text" x="232" y="274">L2 · FOUNDRY HARNESS</text>
+              </g>
+
+              <!-- PLATE: L1 ORTHANC -->
+              <g class="plate-group" data-plate="l1" role="button" tabindex="0" aria-pressed="false" aria-label="Select Layer 1 Orthanc">
+                <polygon class="plate-poly" points="256,338 544,338 592,446 208,446"/>
+                <rect x="272" y="356" width="110" height="58" fill="#111214"/>
+                <rect x="280" y="366" width="52" height="6" fill="#FFFFFF"/>
+                <line x1="280" y1="382" x2="364" y2="382" stroke="#6B7076" stroke-width="1.2"/>
+                <line x1="280" y1="392" x2="348" y2="392" stroke="#6B7076" stroke-width="1.2"/>
+                <line x1="280" y1="402" x2="332" y2="402" stroke="#1A3FCB" stroke-width="1.4"/>
+
+                <rect x="406" y="358" width="104" height="24" fill="#FFFFFF" stroke="#111214" stroke-width="1"/>
+                <text x="458" y="373" text-anchor="middle" fill="#111214" font-family="IBM Plex Mono, monospace" font-size="9.5">plan</text>
+                <line x1="458" y1="382" x2="458" y2="394" stroke="#1A3FCB" stroke-width="1.3"/>
+                <rect x="424" y="394" width="104" height="24" fill="#F1F4FD" stroke="#1A3FCB" stroke-width="1.2"/>
+                <text x="476" y="409" text-anchor="middle" fill="#1A3FCB" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600">apply</text>
+
+                <rect class="plate-tag-bg" x="224" y="422" width="102" height="17"/>
+                <text class="plate-tag-text" x="232" y="434">L1 · ORTHANC</text>
+              </g>
+
+              <!-- PLATE: L0 PALANTIR FOUNDRY -->
+              <g class="plate-group" data-plate="l0" role="button" tabindex="0" aria-pressed="false" aria-label="Select Layer 0 Palantir Foundry">
+                <polygon class="plate-poly-dashed" points="256,498 544,498 592,616 208,616"/>
+                <!-- Ontology object graph -->
+                <line x1="306" y1="548" x2="368" y2="526" stroke="#9AA0A6" stroke-width="1"/>
+                <line x1="368" y1="526" x2="438" y2="544" stroke="#9AA0A6" stroke-width="1"/>
+                <line x1="438" y1="544" x2="496" y2="572" stroke="#9AA0A6" stroke-width="1"/>
+                <line x1="306" y1="548" x2="348" y2="582" stroke="#9AA0A6" stroke-width="1"/>
+                <line x1="348" y1="582" x2="438" y2="544" stroke="#9AA0A6" stroke-width="1"/>
+                <line x1="438" y1="544" x2="418" y2="588" stroke="#9AA0A6" stroke-width="1"/>
+                <ellipse cx="306" cy="548" rx="18" ry="10" fill="#FFFFFF" stroke="#41464C" stroke-width="1"/>
+                <ellipse cx="368" cy="526" rx="18" ry="10" fill="#FFFFFF" stroke="#41464C" stroke-width="1"/>
+                <ellipse cx="438" cy="544" rx="20" ry="11" fill="#F0F0EE" stroke="#111214" stroke-width="1.1"/>
+                <ellipse cx="496" cy="572" rx="18" ry="10" fill="#FFFFFF" stroke="#41464C" stroke-width="1"/>
+                <ellipse cx="348" cy="582" rx="16" ry="9" fill="#FFFFFF" stroke="#41464C" stroke-width="1"/>
+                <ellipse cx="418" cy="588" rx="16" ry="9" fill="#FFFFFF" stroke="#41464C" stroke-width="1"/>
+
+                <rect class="plate-tag-bg" x="224" y="592" width="160" height="17"/>
+                <text class="plate-tag-text" x="232" y="604">L0 · PALANTIR FOUNDRY</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="diagram-legend" aria-label="Diagram legend">
+            <span class="legend-item"><span class="chip">Shipped</span> works today</span>
+            <span class="legend-item"><span class="chip accent">In flight</span> being built</span>
+            <span class="legend-item"><span class="chip dark">Platform</span> not ours</span>
+            <span class="legend-item"><span class="lg-dash"></span> calls between layers</span>
+            <span class="legend-item"><span class="lg-cobalt"></span> flywheel loop</span>
+            <span class="legend-item"><span class="lg-rule"></span> real boundary</span>
+          </div>
+        </div>
+
+        <!-- Right column: Dynamic Layer Inspector -->
+        <aside class="stage-right" aria-live="polite">
+          <!-- L3 Titan -->
+          <div data-inspector="l3">
+            <div class="inspector-head">
+              <div class="inspector-meta">
+                <span class="eyebrow">Layer 3 · The App · Rust &amp; GPUI</span>
+                <span class="chip">Shipped · v0.5.4</span>
+              </div>
+              <h2 class="inspector-title">Titan</h2>
+              <p class="inspector-desc">Native macOS app in Rust and GPUI with zero web views. Ships with pinned Node, Orthanc, and Foundry Harness inside one signed bundle. Replaces Mirdain.</p>
+            </div>
+            <div class="cap-grid">
+              <div class="cap-cell"><strong>Plan It First</strong><span>co-edited architecture diff before apply</span></div>
+              <div class="cap-cell"><strong>Impact &amp; Change Graph</strong><span>blast radius before any write</span></div>
+              <div class="cap-cell"><strong>Context Inspector</strong><span>exact tokens, pins, and sources</span></div>
+              <div class="cap-cell"><strong>Agent Threads</strong><span>coordinator and worker threads</span></div>
+              <div class="cap-cell"><strong>Keychain Profiles</strong><span>per-client tokens, zero argv</span></div>
+              <div class="cap-cell"><strong>Native Trace Flywheel</strong><span>local, Langfuse, or Foundry push</span></div>
+            </div>
+            <div class="inspector-stat-row">
+              <div class="mini-stat"><b>102.3 ms</b><span>Returning app boot (-78.2%)</span></div>
+              <div class="mini-stat"><b>299.2 ms</b><span>Cold session open (-20.6%)</span></div>
+            </div>
+            <div class="inspector-foot">
+              <button class="btn btn-primary btn-sm" type="button" data-open-waitlist>Join Early Access</button>
+              <a class="inspector-link" href="#detail-anchor">Watch keynote</a>
+            </div>
+          </div>
+
+          <!-- L2 Foundry Harness -->
+          <div data-inspector="l2" hidden>
+            <div class="inspector-head">
+              <div class="inspector-meta">
+                <span class="eyebrow">Layer 2 · The Harness · Built on Pi</span>
+                <span class="chip">Shipped · v0.11.0</span>
+              </div>
+              <h2 class="inspector-title mono">foundry-harness</h2>
+              <p class="inspector-desc">Pi, purpose-built for Palantir Foundry. Holds scope, approval gates, context pins, and traces. Replaces legacy pi-palantir. Fails closed without the OS sandbox.</p>
+            </div>
+            <div class="cap-grid cols-3">
+              <div class="cap-cell"><strong>Scope &amp; context</strong><span>injected every turn</span></div>
+              <div class="cap-cell"><strong>Orthanc tools</strong><span>one typed path</span></div>
+              <div class="cap-cell"><strong>Approval ladder</strong><span>ask, edits, branch</span></div>
+              <div class="cap-cell"><strong>Branch gate</strong><span>protects main</span></div>
+              <div class="cap-cell"><strong>Jev risk judge</strong><span>scores writes</span></div>
+              <div class="cap-cell"><strong>Loop guard</strong><span>stops repeats</span></div>
+              <div class="cap-cell"><strong>Subagents / Threads</strong><span>scout, build, review</span></div>
+              <div class="cap-cell"><strong>Foundry skills</strong><span>8 workflow playbooks</span></div>
+              <div class="cap-cell"><strong>Traces &amp; Evals</strong><span>redacted, granular</span></div>
+            </div>
+            <div class="inspector-stat-row">
+              <div class="mini-stat"><b>20 / 21</b><span>Core tasks vs 18/21 plain</span></div>
+              <div class="mini-stat"><b>-52.5%</b><span>Tokens vs v0.10.2</span></div>
+            </div>
+            <div class="inspector-foot">
+              <a class="inspector-link" href="#detail-anchor">Inspect benchmarks</a>
+              <span class="eyebrow">codemode default ON</span>
+            </div>
+          </div>
+
+          <!-- L1 Orthanc -->
+          <div data-inspector="l1" hidden>
+            <div class="inspector-head">
+              <div class="inspector-meta">
+                <span class="eyebrow">Layer 1 · The CLI · Written in Rust</span>
+                <span class="chip">Shipped · v0.7.25</span>
+              </div>
+              <h2 class="inspector-title">Orthanc</h2>
+              <p class="inspector-desc">Agent-native Foundry CLI. Holds execution with one JSON contract and zero model logic. Nothing changes without a plan and explicit apply.</p>
+            </div>
+            <div class="cap-grid">
+              <div class="cap-cell"><strong>Agent contract</strong><span>foundry-agent-v1 envelope</span></div>
+              <div class="cap-cell"><strong>Plan-first writes</strong><span>plan, apply, read back</span></div>
+              <div class="cap-cell"><strong>Profiles &amp; Keychain</strong><span>no tokens in argv or logs</span></div>
+              <div class="cap-cell"><strong>603 commands</strong><span>73 groups · live-captured</span></div>
+              <div class="cap-cell"><strong>Impact graph</strong><span>bounded dependency blast</span></div>
+              <div class="cap-cell"><strong>Typed errors</strong><span>retryable flag and fix hint</span></div>
+            </div>
+            <div class="inspector-stat-row">
+              <div class="mini-stat"><b>4.43 ms</b><span>--version startup (-61.2%)</span></div>
+              <div class="mini-stat"><b>13.49 ms</b><span>696 KB manifest read</span></div>
+            </div>
+            <div class="inspector-foot">
+              <a class="inspector-link" href="#detail-anchor">Open JSON contract</a>
+              <a class="inspector-link" href="docs/">Docs</a>
+            </div>
+          </div>
+
+          <!-- L0 Palantir Foundry -->
+          <div data-inspector="l0" hidden>
+            <div class="inspector-head">
+              <div class="inspector-meta">
+                <span class="eyebrow">Layer 0 · The Platform · Not ours</span>
+                <span class="chip dark">Platform</span>
+              </div>
+              <h2 class="inspector-title">Palantir Foundry</h2>
+              <p class="inspector-desc">Ontology, data, pipelines, and operational apps. Its permissions remain the real security boundary: every layer above can only narrow what the token allows.</p>
+            </div>
+            <div class="cap-grid cols-3">
+              <div class="cap-cell"><strong>Ontology</strong><span>objects, links, actions</span></div>
+              <div class="cap-cell"><strong>Data</strong><span>datasets and pipelines</span></div>
+              <div class="cap-cell"><strong>AIP</strong><span>LLMs and Functions</span></div>
+            </div>
+            <div class="inspector-stat-row">
+              <div class="mini-stat"><b>4 hosts</b><span>Only outbound host types</span></div>
+              <div class="mini-stat"><b>96 / 96</b><span>Sealing egress checks</span></div>
+            </div>
+            <div class="inspector-foot">
+              <a class="inspector-link" href="#detail-anchor">Review boundary</a>
+              <a class="inspector-link" href="security/">Security page</a>
+            </div>
+          </div>
+
+          <!-- Side Loop Flywheel -->
+          <div data-inspector="flywheel" hidden>
+            <div class="inspector-head">
+              <div class="inspector-meta">
+                <span class="eyebrow">Side Loop · South of the Ontology</span>
+                <span class="chip accent">In flight</span>
+              </div>
+              <h2 class="inspector-title">Flywheel</h2>
+              <p class="inspector-desc">Closed loop turning granular, redacted agent traces inside the client's own Foundry perimeter into reusable benchmarks and SFT training datasets.</p>
+            </div>
+            <div class="cap-grid">
+              <div class="cap-cell"><strong>Granular traces</strong><span>non-null I/O, thinking, spans</span></div>
+              <div class="cap-cell"><strong>Benchmark Factory</strong><span>replay real Ontology tasks</span></div>
+              <div class="cap-cell"><strong>SFT Data Factory</strong><span>approved runs to datasets</span></div>
+              <div class="cap-cell"><strong>SOO modeling</strong><span>Task → Subtask hierarchy</span></div>
+            </div>
+            <div class="inspector-stat-row">
+              <div class="mini-stat"><b>Batch + v2</b><span>Dataset &amp; Streams export</span></div>
+              <div class="mini-stat"><b>Client-owned</b><span>Zero traces leave perimeter</span></div>
+            </div>
+            <div class="inspector-foot">
+              <a class="inspector-link" href="#detail-anchor">See 5-step loop</a>
+              <button class="btn btn-primary btn-sm" type="button" data-open-waitlist>Request preview</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Dynamic Deep-Dive Band -->
+    <section class="detail-band" id="detail-anchor">
+      <div class="wrap">
+        <!-- L3 Titan Deep Dive (with interim aviation keynote video) -->
+        <div data-detail="l3">
+          <div class="band-head">
+            <div>
+              <span class="eyebrow accent">Layer 3 · Titan v0.5.4</span>
+              <h2>Native macOS workspace for Foundry teams.</h2>
+              <p>Built in Rust and GPUI with zero web views, zero extra runtimes, and hard per-client process isolation. Every session runs in its own Foundry Harness subprocess locked to one client token.</p>
+            </div>
+            <span class="chip">macOS 14+ · Apple Silicon</span>
+          </div>
+
+          <div class="video-layout">
+            <div class="video-shell">
+              <div class="video-bar">
+                <span><strong>TITAN KEYNOTE</strong> · INTERIM CAPTURE</span>
+                <span>1080p · 60 fps · 1:28</span>
+              </div>
+              <video src="assets/video/05-titan-aviation-demo-keynote.mp4" poster="assets/video/05-titan-aviation-poster.jpg" controls playsinline preload="metadata" aria-label="Titan v0.5.4 aviation ontology keynote capture"></video>
+              <div class="video-caption">
+                <span>Interim v0.5.4 GPUI capture on the ZaP Aviation Ontology (1,660,475 flights).</span>
+                <span>Next cut: live v0.5.5-nightly.4 demo</span>
+              </div>
+            </div>
+
+            <div>
+              <div class="spec-stack">
+                <div class="spec-item"><span>Returning app settled (v0.5.3)</span><b class="accent">102.3 ms</b></div>
+                <div class="spec-item"><span>Cold session open to ready</span><b>299.2 ms</b></div>
+                <div class="spec-item"><span>Resumed session open</span><b>302.1 ms</b></div>
+                <div class="spec-item"><span>Engine start to hello</span><b>71.1 ms</b></div>
+                <div class="spec-item"><span>Dashboard filter (5,000 x 4)</span><b class="accent">0.207 ms</b></div>
+                <div class="spec-item"><span>Blast-radius layout (200 x 100)</span><b>2.001 ms</b></div>
+                <div class="spec-item"><span>Release verification</span><b>24/24 · 11/11</b></div>
+              </div>
+              <div class="spec-note">
+                Direct public downloads stay paused while Early Access cohorts onboard one team at a time. Signed Apple Silicon builds bundle Orthanc v0.7.25 and Foundry Harness v0.11.0.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- L2 Foundry Harness Deep Dive (Benchmarks) -->
+        <div data-detail="l2" hidden>
+          <div class="band-head">
+            <div>
+              <span class="eyebrow accent">Layer 2 · Foundry Harness v0.11.0</span>
+              <h2>Measured live on the ZaP Sandbox Ontology.</h2>
+              <p>Every figure below comes directly from saved k=1 runs with codemode default ON. Foundry Harness holds the approval ladder, branch gate, context pins, OS sandbox, and redacted traces.</p>
+            </div>
+            <span class="chip">Fixed PR #45 Scorer</span>
+          </div>
+
+          <div class="bench-layout">
+            <div class="data-table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Comparison</th>
+                    <th class="num">Pass</th>
+                    <th class="num">Key delta</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>pi v0.11.0</code> vs <code>codex-plain</code></td>
+                    <td class="num accent">20/21 vs 18/21</td>
+                    <td class="num accent">-26.8% tok · 0 reg</td>
+                  </tr>
+                  <tr>
+                    <td><code>pi v0.11.0</code> vs <code>v0.10.2</code></td>
+                    <td class="num accent">20/21 vs 17/21</td>
+                    <td class="num accent">-52.5% tok · -41.8% $</td>
+                  </tr>
+                  <tr>
+                    <td><code>pi v0.11.0</code> (all 25 tasks)</td>
+                    <td class="num">20/25 (80%)</td>
+                    <td class="num">23/23 auto-CLOSED</td>
+                  </tr>
+                  <tr>
+                    <td><code>cc v0.10.2</code> vs <code>cc-plain</code> (core 21)</td>
+                    <td class="num accent">21/21 vs 20/21</td>
+                    <td class="num accent">100% · -44.9% cli</td>
+                  </tr>
+                  <tr>
+                    <td><code>cc v0.10.2</code> vs <code>cc-plain</code> (all 25)</td>
+                    <td class="num">21/25 vs 20/25</td>
+                    <td class="num">-7.1% tok · -8.6% $</td>
+                  </tr>
+                  <tr>
+                    <td><code>foundry-shell</code> load + init</td>
+                    <td class="num">339.4 → 60.4 ms</td>
+                    <td class="num accent">-82.2% latency</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="bar-card">
+              <span class="eyebrow">Core 21 tokens · gpt-6.3-astra</span>
+              <div class="bar-group">
+                <div class="bar-meta"><span>pi v0.11.0 (codemode)</span><span>5.96M tok · 20/21</span></div>
+                <div class="bar-track"><div class="bar-fill accent" style="width:47.5%"></div></div>
+              </div>
+              <div class="bar-group">
+                <div class="bar-meta"><span>codex-plain</span><span>8.14M tok · 18/21</span></div>
+                <div class="bar-track"><div class="bar-fill" style="width:64.9%"></div></div>
+              </div>
+              <div class="bar-group">
+                <div class="bar-meta"><span>pi v0.10.2 baseline</span><span>12.55M tok · 17/21</span></div>
+                <div class="bar-track"><div class="bar-fill muted" style="width:100%"></div></div>
+              </div>
+              <span class="eyebrow" style="margin-top:6px;">5 registered tools</span>
+              <p style="font-size:12.5px;line-height:18px;color:var(--ink-body);"><code>codemode</code>, <code>cli</code>, <code>help</code>, <code>manage_context</code>, and sandboxed <code>bash</code>. Read fan-out runs in parallel while writes serialize through the branch gate.</p>
+            </div>
+          </div>
+
+          <p class="method-note">Method note: core 21 excludes non-branchable datasets. On the fixed PR #45 scorer, gpt-6.3-astra with foundry-harness v0.11.0 reached 20/21 (95.2%, 5.96M vs 8.14M tokens, -26.8% and 0 regressions vs codex-plain; -52.5% tokens vs v0.10.2). Claude Code with v0.10.2 reached 21/21 (100%, -7.1% tokens, -8.6% cost, -17.5% mean wall). All live runs are k=1 on ZaP Sandbox with overlapping 95% intervals.</p>
+        </div>
+
+        <!-- L1 Orthanc Deep Dive (JSON Contract + Install) -->
+        <div data-detail="l1" hidden>
+          <div class="band-head">
+            <div>
+              <span class="eyebrow accent">Layer 1 · Orthanc v0.7.25</span>
+              <h2>One JSON contract across 603 typed commands.</h2>
+              <p>Written in Rust with zero runtime dependencies. Every mutating command returns a dry-run plan first, then applies only with explicit confirmation and reads the result back.</p>
+            </div>
+            <span class="chip">73 command groups</span>
+          </div>
+
+          <div class="contract-layout">
+            <div class="code-panel">
+              <div class="code-tabs">
+                <div class="tab-group" role="tablist" aria-label="Contract examples">
+                  <button class="tab-btn" role="tab" type="button" data-contract-tab="plan" aria-selected="true">Plan</button>
+                  <button class="tab-btn" role="tab" type="button" data-contract-tab="apply" aria-selected="false">Apply</button>
+                  <button class="tab-btn" role="tab" type="button" data-contract-tab="error" aria-selected="false">Typed error</button>
+                </div>
+                <button class="copy-btn" type="button" data-copy-target=".contract-active:not([hidden])">Copy</button>
+              </div>
+              <pre class="contract-active" data-contract-pane="plan"><code>{
+  <span class="k">"schema"</span>: <span class="s">"foundry-agent-v1"</span>,
+  <span class="k">"ok"</span>: <span class="n">true</span>,
+  <span class="k">"command"</span>: <span class="s">"ontology.property.add"</span>,
+  <span class="k">"mode"</span>: <span class="s">"plan"</span>,
+  <span class="k">"profile"</span>: <span class="s">"northwind-sandbox"</span>,
+  <span class="k">"data"</span>: {
+    <span class="k">"branch"</span>: <span class="s">"feat/delay-tracking"</span>,
+    <span class="k">"target"</span>: <span class="s">"Shipment"</span>,
+    <span class="k">"change"</span>: { <span class="k">"add"</span>: <span class="s">"delay_minutes"</span>, <span class="k">"type"</span>: <span class="s">"integer"</span> },
+    <span class="k">"breaking"</span>: <span class="n">false</span>
+  },
+  <span class="k">"errors"</span>: [],
+  <span class="k">"exit"</span>: <span class="n">0</span>
+}</code></pre>
+              <pre class="contract-active" data-contract-pane="apply" hidden><code>{
+  <span class="k">"schema"</span>: <span class="s">"foundry-agent-v1"</span>,
+  <span class="k">"ok"</span>: <span class="n">true</span>,
+  <span class="k">"command"</span>: <span class="s">"ontology.property.add"</span>,
+  <span class="k">"mode"</span>: <span class="s">"apply"</span>,
+  <span class="k">"profile"</span>: <span class="s">"northwind-sandbox"</span>,
+  <span class="k">"data"</span>: {
+    <span class="k">"branch"</span>: <span class="s">"feat/delay-tracking"</span>,
+    <span class="k">"applied"</span>: <span class="n">true</span>,
+    <span class="k">"readBack"</span>: { <span class="k">"property"</span>: <span class="s">"delay_minutes"</span>, <span class="k">"status"</span>: <span class="s">"present"</span> }
+  },
+  <span class="k">"errors"</span>: [],
+  <span class="k">"exit"</span>: <span class="n">0</span>
+}</code></pre>
+              <pre class="contract-active" data-contract-pane="error" hidden><code>{
+  <span class="k">"schema"</span>: <span class="s">"foundry-agent-v1"</span>,
+  <span class="k">"ok"</span>: <span class="n">false</span>,
+  <span class="k">"command"</span>: <span class="s">"ontology.property.add"</span>,
+  <span class="k">"mode"</span>: <span class="s">"plan"</span>,
+  <span class="k">"data"</span>: <span class="n">null</span>,
+  <span class="k">"errors"</span>: [{
+    <span class="k">"code"</span>: <span class="s">"branch_required"</span>,
+    <span class="k">"retryable"</span>: <span class="n">false</span>,
+    <span class="k">"fix"</span>: <span class="s">"Pass --branch feat/&lt;name&gt;. Main is protected."</span>
+  }],
+  <span class="k">"exit"</span>: <span class="n">2</span>
+}</code></pre>
+            </div>
+
+            <div class="install-box">
+              <span class="eyebrow">Install stable · macOS &amp; Linux</span>
+              <div class="cmd-block">
+                <code id="cmd-stable">curl -fsSL https://github.com/zaycruz/orthanc/releases/latest/download/install.sh | sh</code>
+                <button class="copy-btn" type="button" data-copy-target="#cmd-stable">Copy</button>
+              </div>
+              <span class="eyebrow">Nightly channel</span>
+              <div class="cmd-block">
+                <code id="cmd-nightly">curl -fsSL https://github.com/zaycruz/orthanc/releases/download/nightly/install.sh | ORTHANC_CHANNEL=nightly sh</code>
+                <button class="copy-btn" type="button" data-copy-target="#cmd-nightly">Copy</button>
+              </div>
+              <div class="spec-stack" style="margin-top:4px;">
+                <div class="spec-item"><span><code>--version</code></span><b class="accent">4.43 ms</b></div>
+                <div class="spec-item"><span><code>--agent hello</code></span><b>6.37 ms</b></div>
+                <div class="spec-item"><span><code>agent-manifest</code> (696 KB)</span><b>13.49 ms</b></div>
+                <div class="spec-item"><span>Verified egress allowlist</span><b>28 hosts</b></div>
+              </div>
+              <p style="font-size:12px;line-height:17px;color:var(--ink-muted);">SHA-256 verified archive. Credentials stored in macOS Keychain, Linux Secret Service, or 0600 file on headless hosts. Reference <a href="docs/">docs</a> and <a href="vs/">comparisons</a> reflect published v0.7.21 until the next manifest sync.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- L0 Foundry Deep Dive (Boundary & Egress) -->
+        <div data-detail="l0" hidden>
+          <div class="band-head">
+            <div>
+              <span class="eyebrow">Layer 0 · Palantir Foundry</span>
+              <h2>Nothing comes to us. Foundry stays the boundary.</h2>
+              <p>Every prompt, branch edit, ontology change, and trace stays inside the client's own perimeter. Release builds watch outbound connections and fail if an unexpected host appears.</p>
+            </div>
+            <span class="chip dark">96 / 96 sealing checks</span>
+          </div>
+
+          <div class="boundary-layout">
+            <div class="boundary-card allow">
+              <h3>Four allowed outbound host types</h3>
+              <ul class="boundary-list">
+                <li><span class="mk">+</span><span>Your configured client Foundry hostname over HTTPS</span></li>
+                <li><span class="mk">+</span><span>The model provider or local endpoint you explicitly chose</span></li>
+                <li><span class="mk">+</span><span>Your own tracing destination (Langfuse, Braintrust, OTLP, or Foundry dataset)</span></li>
+                <li><span class="mk">+</span><span>Public documentation pages on <code>www.palantir.com</code> when looked up</span></li>
+              </ul>
+            </div>
+            <div class="boundary-card deny">
+              <h3>Never sent to us</h3>
+              <ul class="boundary-list">
+                <li><span class="mk">x</span><span>Prompts, replies, diffs, code, or ontology definitions</span></li>
+                <li><span class="mk">x</span><span>Foundry bearer tokens, API keys, or client hostnames</span></li>
+                <li><span class="mk">x</span><span>Usage analytics, cookies, crash beacons, or device IDs</span></li>
+                <li><span class="mk">x</span><span>Cross-client summaries or shared evaluation datasets</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Side Loop Flywheel Deep Dive -->
+        <div data-detail="flywheel" hidden>
+          <div class="band-head">
+            <div>
+              <span class="eyebrow accent">Side Loop · In flight</span>
+              <h2>Granular traces feed benchmarks and SFT datasets.</h2>
+              <p>Modeled South of the Ontology (SOO) with hierarchical Task → Subtask spans — no Workshop layer required. Everything runs inside the client's own Foundry account.</p>
+            </div>
+            <span class="chip accent">SOO Marketplace Product</span>
+          </div>
+
+          <div class="loop-steps">
+            <div class="loop-step">
+              <span class="step-num">01 · TRACE</span>
+              <h3>Capture</h3>
+              <p>Full non-null inputs, outputs, extended thinking, tool args/results, exit codes, span tree, model, cost, and branch context with strict secret redaction.</p>
+            </div>
+            <div class="loop-step">
+              <span class="step-num">02 · STORE</span>
+              <h3>Ingest</h3>
+              <p>Push redacted records to the client's Foundry via batch dataset upload or Foundry Streams v2, or keep them local on disk.</p>
+            </div>
+            <div class="loop-step">
+              <span class="step-num">03 · BENCHMARK</span>
+              <h3>Evaluate</h3>
+              <p>Benchmark Factory replays real Ontology tasks and compares harness versions, models, and prompts against deterministic scorers.</p>
+            </div>
+            <div class="loop-step">
+              <span class="step-num">04 · TRAIN</span>
+              <h3>Curate SFT</h3>
+              <p>SFT Training Data Factory filters approved, high-scoring Task → Subtask runs into clean client-owned fine-tuning datasets.</p>
+            </div>
+            <div class="loop-step">
+              <span class="step-num">05 · RECALL</span>
+              <h3>Improve</h3>
+              <p>Updated skills, context rules, and validated evals flow right back into Foundry Harness on the next run.</p>
+            </div>
+          </div>
+
+          <div class="soo-note">
+            <span><strong>Design principle:</strong> opt-in client ownership. Zero traces are collected, pooled, or reused across clients.</span>
+            <button class="btn btn-primary btn-sm" type="button" data-open-waitlist>Request Flywheel spec</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Persistent Scannable Layer Matrix -->
+    <section class="matrix-section" aria-label="Layer summary matrix">
+      <div class="wrap">
+        <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:10px;">
+          <span class="eyebrow">Stack at a glance</span>
+          <span class="eyebrow">Select any column to inspect</span>
+        </div>
+        <div class="matrix-grid">
+          <button class="matrix-col" type="button" data-matrix="l0" data-select-layer="l0" data-scroll-detail>
+            <span class="eyebrow">Layer 0</span>
+            <h3>Palantir Foundry</h3>
+            <p>Ontology, datasets, pipelines, AIP, and token permissions.</p>
+            <span class="m-foot">PLATFORM</span>
+          </button>
+          <button class="matrix-col" type="button" data-matrix="l1" data-select-layer="l1" data-scroll-detail>
+            <span class="eyebrow">Layer 1</span>
+            <h3>Orthanc</h3>
+            <p>Rust CLI · 603 typed commands · plan-first JSON contract.</p>
+            <span class="m-foot">SHIPPED · v0.7.25</span>
+          </button>
+          <button class="matrix-col" type="button" data-matrix="l2" data-select-layer="l2" data-scroll-detail>
+            <span class="eyebrow">Layer 2</span>
+            <h3>Foundry Harness</h3>
+            <p>Pi runtime · sandboxed bash · branch gate · 20/21 core.</p>
+            <span class="m-foot">SHIPPED · v0.11.0</span>
+          </button>
+          <button class="matrix-col is-selected" type="button" data-matrix="l3" data-select-layer="l3" data-scroll-detail>
+            <span class="eyebrow">Layer 3</span>
+            <h3>Titan</h3>
+            <p>Native macOS GPUI app · Plan It First · Agent Threads.</p>
+            <span class="m-foot">SHIPPED · v0.5.4</span>
+          </button>
+          <button class="matrix-col" type="button" data-matrix="flywheel" data-select-layer="flywheel" data-scroll-detail>
+            <span class="eyebrow">Side Loop</span>
+            <h3>Flywheel</h3>
+            <p>Granular traces → Benchmark Factory &amp; SFT datasets.</p>
+            <span class="m-foot">IN FLIGHT · SOO</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Early Access CTA Band -->
+    <section class="cta-band">
+      <div class="wrap cta-inner">
+        <div>
+          <h2>Early Access opens in small cohorts.</h2>
+          <p>Install Orthanc today on macOS or Linux, or join the waitlist for Titan and Foundry Harness builds.</p>
+        </div>
+        <div class="hero-actions" style="margin-top:0;">
+          <button class="btn btn-primary" type="button" data-open-waitlist>Request Early Access</button>
+          <a class="btn" href="docs/">Read CLI docs</a>
+        </div>
+      </div>
+    </section>
   </main>
-  <footer><div class="wrap">
-    <p>Orthanc is proprietary software distributed as compiled binaries under the <a href="https://github.com/zaycruz/orthanc/blob/main/LICENSE" rel="noopener">license</a> in each archive. Palantir and Foundry are trademarks of Palantir Technologies Inc. Not affiliated.</p>
-    <nav aria-label="Footer"><a href="/vs/">Compare</a><a href="/docs/">Docs</a><a href="/security/">Security</a><a href="https://github.com/zaycruz/orthanc" rel="noopener">GitHub</a><a href="https://github.com/zaycruz/orthanc/releases" rel="noopener">Releases</a><a href="https://github.com/zaycruz/orthanc/issues" rel="noopener">Issues</a></nav>
-  </div></footer>
-  <script src="/site.js" defer></script>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <a class="brand" href="./">
+          <img class="brand-mark" src="assets/icon.svg" alt="" width="18" height="18">
+          <span>orthanc.sh</span>
+        </a>
+        <p class="footer-note">Zero cookies. Zero trackers. Zero telemetry sent to us.</p>
+        <p class="footer-note">Palantir and Foundry are trademarks of Palantir Technologies Inc. Not affiliated.</p>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="#architecture">Architecture</a>
+        <a href="vs/">Compare</a>
+        <a href="docs/">Docs</a>
+        <a href="changelog/">Changelog</a>
+        <a href="security/">Security</a>
+        <a href="https://github.com/zaycruz/orthanc">GitHub</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- Early Access Dialog -->
+  <dialog class="ea-dialog" id="ea-dialog" aria-labelledby="ea-title">
+    <div class="ea-head">
+      <div>
+        <h2 id="ea-title">Request Early Access</h2>
+        <p>macOS Apple Silicon builds roll out to one Foundry team at a time.</p>
+      </div>
+      <button class="ea-close" type="button" data-close-waitlist aria-label="Close dialog">x</button>
+    </div>
+    <form class="ea-body" id="ea-form" novalidate>
+      <div class="field">
+        <label for="ea-email">Work email</label>
+        <input id="ea-email" name="email" type="email" autocomplete="email" placeholder="you@northwind.example" required>
+      </div>
+      <div class="field">
+        <label for="ea-company">Team or organization</label>
+        <input id="ea-company" name="company" type="text" autocomplete="organization" placeholder="Northwind Foods">
+      </div>
+      <div class="field">
+        <label for="ea-note">What are you building on Foundry? (optional)</label>
+        <textarea id="ea-note" name="note" placeholder="Ontology changes, Python transforms, or trace evaluation pipelines."></textarea>
+      </div>
+      <div class="ea-actions">
+        <span class="eyebrow">No cookies · No trackers</span>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-sm" id="ea-copy-request" type="button" hidden>Copy JSON</button>
+          <button class="btn btn-primary btn-sm" type="submit">Join waitlist</button>
+        </div>
+      </div>
+      <div class="ea-status" id="ea-status" role="status" aria-live="polite" hidden></div>
+    </form>
+  </dialog>
+
+  <script src="stack.js" defer></script>
 </body>
 </html>
