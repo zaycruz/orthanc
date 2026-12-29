@@ -127,7 +127,11 @@
     });
   });
 
-  select(tabs[0], false);
+  // The stack story links directly to the flight pipeline recording.
+  var requested = new URLSearchParams(location.search).get('demo');
+  var initial = tabs.find(function (tab) { return tab.dataset.demo === requested; });
+  if (initial) autoAdvance = false;
+  select(initial || tabs[0], false);
   // Start the first recording when the demo scrolls into view, once.
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(function (entries) {

@@ -65,6 +65,7 @@ body:has(.intro) { width: 100%; background: white; color: #41464c; }
   .intro figure { padding: 10px; font-size: 13px; }
   .intro blockquote { margin: 12px 0; padding: 8px; }
   .intro figcaption { gap: 4px; font-size: 13px; }
-  .intro td i { transform: scaleX(.45); }
+  .intro table { font-size: 11px; }
+  .intro thead { font-size: inherit; }
   #workflow h2 { font-size: 22px; }
 }

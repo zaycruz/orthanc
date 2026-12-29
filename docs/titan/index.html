@@ -24,17 +24,17 @@
       </div>
       <figure>
         <figcaption>Example session <span>Flight operations</span></figcaption>
-        <blockquote>Which flights arrived late yesterday? Group them by airport and save the result as a dataset.</blockquote>
-        <p>I compared actual and scheduled arrivals. Here are the three airports with the most late flights.</p>
+        <blockquote>Add a distance column in kilometers for each flight. Keep the miles for our existing reports.</blockquote>
+        <p>I’ll keep the miles column and round each distance to the nearest kilometer. Here’s a preview.</p>
         <table>
-          <thead><tr><th>Airport</th><th>Late arrivals</th></tr></thead>
+          <thead><tr><th>Flight</th><th>Miles</th><th>Kilometers</th></tr></thead>
           <tbody>
-            <tr><th>Chicago ORD</th><td><i style="width:100%"></i>84</td></tr>
-            <tr><th>Atlanta ATL</th><td><i style="width:75%"></i>63</td></tr>
-            <tr><th>Denver DEN</th><td><i style="width:50%"></i>42</td></tr>
+            <tr><th>UA101</th><td>2,586</td><td>4,161</td></tr>
+            <tr><th>UA204</th><td>888</td><td>1,429</td></tr>
+            <tr><th>DL310</th><td>1,946</td><td>3,131</td></tr>
           </tbody>
         </table>
-        <div class="plan">Create dataset <code>late_arrivals_by_airport</code></div>
+        <div class="plan">Update <code>flights_enriched</code></div>
         <p class="pending">Awaiting your approval</p>
       </figure>
     </div>
@@ -42,14 +42,14 @@
       <h2>From a question to a change</h2>
       <div class="steps">
         <div><h3>Choose the client</h3><p>Connect your Foundry account and choose a model. Titan keeps each client’s conversations and connections separate.</p></div>
-        <div><h3>Inspect the result</h3><p>Titan’s built-in harness runs the agent. The agent uses Orthanc to read flight data from Foundry and returns the counts for you to check.</p></div>
-        <div><h3>Review the plan</h3><p>Reading the flights and saving a new dataset are separate steps. Check the proposed write, ask for a revision, or approve it in Titan.</p></div>
+        <div><h3>Inspect the result</h3><p>Titan’s built-in harness runs the agent. The agent uses Orthanc to read flight data from Foundry and previews the new values for you to check.</p></div>
+        <div><h3>Review the plan</h3><p>Check that the existing miles column stays in place. You can ask for a revision or approve the change in Titan.</p></div>
       </div>
     </section>
   </main>
   <footer>
     <p>Titan includes the harness and the Orthanc CLI. One app install covers both.</p>
-    <a href="/cli/#demo">Watch Orthanc run in a terminal ↗</a>
+    <a href="/cli/?demo=pipeline#demo">Watch Orthanc run in a terminal ↗</a>
   </footer>
 </body>
 </html>

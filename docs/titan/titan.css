@@ -35,9 +35,7 @@ blockquote { margin: 24px 0 24px 8%; padding: 14px 18px; background: #1a1a1a; bo
 table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 th, td { padding: 5px 0; text-align: left; font-weight: 400; }
 thead { font-size: 14px; color: #a3a3a0; }
-tr > :last-child { text-align: right; width: 56%; }
-td { position: relative; }
-i { position: absolute; top: 46%; left: 0; max-width: 100%; transform-origin: left; transform: scaleX(.7); height: 4px; background: #d2d2cf; }
+tr > :not(:first-child) { text-align: right; }
 .plan { margin-top: 24px; padding-top: 18px; border-top: 1px solid #2a2a2a; }
 code { font-size: 14px; overflow-wrap: anywhere; }
 .pending { color: #f5c518; font-size: 14px; margin: 6px 0 0; }
