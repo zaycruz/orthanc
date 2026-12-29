@@ -751,6 +751,7 @@ def build_sitemap_xml(site_url: str) -> str:
     """Build valid XML sitemap for all human and agent-facing routes."""
     paths = [
         "/",
+        "/titan/",
         "/vs/",
         "/docs/",
         "/changelog/",

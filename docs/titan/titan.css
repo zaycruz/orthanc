@@ -1,0 +1,52 @@
+@font-face {
+  font-family: "Inter Tight";
+  src: url("inter-tight.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+* { box-sizing: border-box; }
+body {
+  background: #0a0a0a;
+  color: #d2d2cf;
+  font: 400 17px/1.5 "Inter Tight", system-ui, sans-serif;
+  width: min(1180px, 90%);
+  margin: auto;
+}
+header, nav, footer, figcaption, .brand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+header { padding: 16px 0; border-bottom: 1px solid #2a2a2a; }
+.brand { gap: 6px; font-size: 24px; font-weight: 600; }
+a, h1, h2, h3 { color: #f2f2f0; text-underline-offset: 5px; }
+header a { text-decoration: none; }
+a:hover { text-decoration: underline; }
+nav, footer, figcaption, .platform { font-size: 15px; color: #a3a3a0; }
+.intro, .steps { display: grid; gap: 5vw; }
+.intro { grid-template-columns: 1fr 1fr; align-items: center; padding: clamp(48px, 8vw, 110px) 0; }
+h1 { font-size: clamp(44px, 5.6vw, 80px); line-height: 1; letter-spacing: -.045em; margin: 18px 0; font-weight: 600; }
+.lead { font-size: 21px; max-width: 36ch; margin-bottom: 32px; }
+figure { margin: 0; border: 1px solid #2a2a2a; border-radius: 8px; padding: clamp(16px, 2.5vw, 36px); font-size: 16px; }
+figcaption { padding-bottom: 14px; border-bottom: 1px solid #2a2a2a; }
+blockquote { margin: 24px 0 24px 8%; padding: 14px 18px; background: #1a1a1a; border-radius: 8px; color: #f2f2f0; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { padding: 5px 0; text-align: left; font-weight: 400; }
+thead { font-size: 14px; color: #a3a3a0; }
+tr > :last-child { text-align: right; width: 56%; }
+td { position: relative; }
+i { position: absolute; top: 46%; left: 0; max-width: 100%; transform-origin: left; transform: scaleX(.7); height: 4px; background: #d2d2cf; }
+.plan { margin-top: 24px; padding-top: 18px; border-top: 1px solid #2a2a2a; }
+code { font-size: 14px; overflow-wrap: anywhere; }
+.pending { color: #f5c518; font-size: 14px; margin: 6px 0 0; }
+section, footer { border-top: 1px solid #2a2a2a; padding: 40px 0; }
+h2 { font-size: 32px; letter-spacing: -.02em; margin: 0 0 28px; }
+.steps { grid-template-columns: repeat(3, 1fr); }
+h3, footer p { margin: 0; }
+.steps p { margin: 8px 0; }
+@media (max-width: 850px) {
+  .intro, .steps { grid-template-columns: 1fr; gap: 28px; }
+  nav { font-size: 14px; }
+}

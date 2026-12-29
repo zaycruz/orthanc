@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Titan for Mac · Work with agents in Palantir Foundry</title>
+  <meta name="description" content="Ask agents to investigate data and propose changes in Palantir Foundry. Review their work in Titan, a native Mac app with Orthanc built in.">
+  <link rel="canonical" href="https://orthanc.sh/titan/">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="titan.css">
+</head>
+<body>
+  <header>
+    <a class="brand" href="#main"><img src="icon.svg" width="48" height="48" alt="">Titan</a>
+    <nav aria-label="Primary"><a href="#workflow">How it works</a><a href="https://orthanc.sh/">Orthanc CLI ↗</a></nav>
+  </header>
+  <main id="main">
+    <div class="intro">
+      <div>
+        <p class="platform">Titan for Mac</p>
+        <h1>Work with agents in Palantir Foundry.</h1>
+        <p class="lead">Pick a client, ask a question, and review what the agent wants to change before you approve it.</p>
+        <a class="action" href="#workflow">Follow a change ↓</a>
+      </div>
+      <figure>
+        <figcaption>Example session <span>Flight operations</span></figcaption>
+        <blockquote>Which flights arrived late yesterday? Group them by airport and save the result as a dataset.</blockquote>
+        <p>I compared actual and scheduled arrivals. Here are the three airports with the most late flights.</p>
+        <table>
+          <thead><tr><th>Airport</th><th>Late arrivals</th></tr></thead>
+          <tbody>
+            <tr><th>Chicago ORD</th><td><i style="width:100%"></i>84</td></tr>
+            <tr><th>Atlanta ATL</th><td><i style="width:75%"></i>63</td></tr>
+            <tr><th>Denver DEN</th><td><i style="width:50%"></i>42</td></tr>
+          </tbody>
+        </table>
+        <div class="plan">Create dataset <code>late_arrivals_by_airport</code></div>
+        <p class="pending">Awaiting your approval</p>
+      </figure>
+    </div>
+    <section id="workflow">
+      <h2>From a question to a change</h2>
+      <div class="steps">
+        <div><h3>Choose the client</h3><p>Connect your Foundry account and choose a model. Titan keeps each client’s conversations and connections separate.</p></div>
+        <div><h3>Inspect the result</h3><p>Titan’s built-in harness runs the agent. The agent uses Orthanc to read flight data from Foundry and returns the counts for you to check.</p></div>
+        <div><h3>Review the plan</h3><p>Reading the flights and saving a new dataset are separate steps. Check the proposed write, ask for a revision, or approve it in Titan.</p></div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <p>Titan includes the harness and the Orthanc CLI. One app install covers both.</p>
+    <a href="https://orthanc.sh/#demo">Watch Orthanc run in a terminal ↗</a>
+  </footer>
+</body>
+</html>
