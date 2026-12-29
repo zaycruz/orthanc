@@ -1,27 +1,25 @@
 /* The stack supplies the surrounding navigation. */
 body > :is(header, footer, .skip), .part { display: none; }
 html, body { overscroll-behavior: contain; }
-main.wrap { padding: 0 10px 0 0; }
-main > section, main > .hero { padding-top: 0; }
 main:has(> :is(#demo, #install, #agent-docs):target) > :not(:target) { display: none; }
-.demo .demo-tabs { flex-wrap: wrap; overflow: visible; }
+.demo .demo-tabs { display: grid; grid-template-columns: repeat(4, 1fr) 2fr; overflow: visible; }
 .demo .demo-tabs button { padding: 10px 8px; letter-spacing: .08em; white-space: normal; }
-.demo .stage { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.demo .stage { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding-top: 16px; }
 .demo .stage .window { width: 100%; min-width: 0; }
 .titlebar .address { padding: 3px 8px; }
 .agent-endpoints, .docs-intro .agent-endpoints { grid-template-columns: repeat(2, minmax(0,1fr)); }
 .hero { grid-template-columns: 1fr; }
 .hero h1 { margin-top: 0; }
 .endpoint-card, h1, h2, p, li, .head { overflow-wrap: anywhere; }
+.cmd pre { margin-right: 84px; padding-right: 10px; }
 @media (max-width: 680px) {
   .demo .stage, .agent-endpoints, .docs-intro .agent-endpoints { grid-template-columns: minmax(0,1fr); }
-  .head { gap: 8px; }
   .head h1, .head h2, .hero h1 { font-size: 24px; line-height: 1.1; }
   .demo .player { padding: 2px; }
   .stage .titlebar { padding: 4px; }
   .stage .titlebar .lights { display: none; }
   .endpoint-card { padding: 8px; }
-  .cmd pre { padding: 48px 10px 10px; }
+  .cmd pre { padding: 48px 10px 10px; margin: 0; }
   .cmd .copy { right: 6px; top: 6px; }
 }
 .docs-grid-2 { grid-template-columns: minmax(0, 1fr); }
@@ -29,3 +27,37 @@ main:has(> :is(#demo, #install, #agent-docs):target) > :not(:target) { display: 
 .group-head { flex-wrap: wrap; }
 .group-pill, .group-head, .cmd-sig, .contract-box { overflow-wrap: anywhere; }
 .cmd-chips .chip { white-space: normal; overflow-wrap: anywhere; line-height: 1.35; }
+
+/* All embedded sections use the frame's edges, including Titan. */
+main.wrap { padding: 0; }
+main > section, main > .demo, main > .changelog-page, main > .hero { padding-top: 0; }
+.head { align-items: start; flex-direction: column; gap: 8px; margin-bottom: 20px; }
+.head p { text-align: left; max-width: 64ch; }
+#install .head { margin-bottom: 0; border: 0; }
+.demo .demo-tabs button { border-bottom: 1px solid var(--rule); line-height: 1.4; }
+.demo .stage .window { border: 1px solid var(--rule); border-radius: 6px; box-shadow: none; }
+.ui-window { display: flex; flex-direction: column; }
+.ui-window .shot { flex: 1; display: grid; align-items: center; }
+.ui-window figcaption { margin-top: auto; }
+@media (max-width: 560px) {
+  .demo .demo-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .demo .demo-tabs button { font-size: 10px; padding: 8px 3px; letter-spacing: 0; }
+  .demo .demo-tabs button:nth-child(odd) { border-left: 1px solid var(--rule); }
+  .demo .demo-tabs button:nth-child(n+3) { border-top: 0; }
+  .demo .demo-tabs button:last-child { grid-column: 1 / -1; }
+}
+body:has(.intro) { width: 100%; background: white; color: #41464c; }
+.intro { padding: 0 0 24px; align-items: start; gap: 24px; }
+.intro h1, .intro a, #workflow :is(h2, h3) { color: #111214; }
+.intro h1 { margin: 0 0 12px; font-size: clamp(24px, 5vw, 48px); }
+.intro .platform { display: none; }
+.intro .lead { font-size: 16px; margin: 0 0 16px; }
+.intro figure { background: #0a0a0a; color: #d2d2cf; min-width: 0; }
+#workflow { padding-top: 24px; }
+@media (max-width: 420px) {
+  .intro figure { padding: 10px; font-size: 13px; }
+  .intro blockquote { margin: 12px 0; padding: 8px; }
+  .intro figcaption { gap: 4px; font-size: 13px; }
+  .intro td i { transform: scaleX(.45); }
+  #workflow h2 { font-size: 22px; }
+}

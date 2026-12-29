@@ -1,18 +1,27 @@
+/* The masthead and stage share their outer edges. Paper's plate artwork
+   starts 40 units inside a 680-unit viewBox on both axes. */
+body {
+  --gutter: clamp(16px, 4vw, 72px);
+  --page-width: min(1520px, 100vw - 2 * var(--gutter));
+  --plate: min(31vw, 445px, max(205px, (100svh - 110px) / 2.2));
+  --inset: calc(var(--plate) * 40 / 680);
+  --top: clamp(28px, 5svh, 64px);
+  --column: calc(var(--plate) - 2 * var(--inset) + clamp(44px, 7vw, 130px));
+}
+.masthead .wrap, .stack-stage {
+  width: var(--page-width);
+  max-width: none;
+  margin-inline: auto;
+  padding-inline: 0;
+}
 .stack-stage {
-  width: min(94%, 1580px);
-  margin: auto;
   min-height: calc(100svh - 65px);
   position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: 16px 0;
+  padding-top: calc(var(--top) - var(--inset));
 }
-.stack-layer { width: 29%; }
+.stack-layer { width: var(--plate); margin-left: calc(-1 * var(--inset)); }
 .stack-layer summary {
   display: block;
-  width: min(100%, clamp(210px, calc((100svh - 110px) / 2.2), 460px));
-  margin: auto;
   position: relative;
   list-style: none;
   cursor: pointer;
@@ -37,17 +46,15 @@
 .stack-layer[open] summary span { background: var(--ink); color: white; }
 .stack-intro, .stack-info {
   position: absolute;
-  left: 37%;
-  width: 60%;
-  top: 50%;
-  transform: translateY(-50%);
+  inset: var(--top) 0 auto var(--column);
 }
 .stack-stage:has([open]) .stack-intro { visibility: hidden; }
 .stack-intro h1, .stack-info h2 {
   font: 700 clamp(34px, 4.8vw, 68px)/1 var(--display);
   letter-spacing: -.045em;
-  margin: 14px 0;
+  margin: 0 0 20px;
 }
+.stack-info .label { display: block; margin-bottom: 20px; line-height: 16px; }
 .stack-intro p { color: var(--ink-muted); }
 .stack-info p { max-width: 42ch; }
 .stack-info ul { list-style: none; padding: 0; margin: 24px 0; }
@@ -58,17 +65,21 @@
   .masthead .wrap { height: 64px; padding-block: 0; justify-content: space-between; }
 }
 @media (max-width: 720px) {
-  .stack-layer { width: 39%; }
-  .stack-layer summary { padding-block: 16px; }
+  body {
+    --plate: 37vw;
+    --column: 39vw;
+    --top: 28px;
+  }
+  .stack-layer summary { padding-bottom: 28px; }
   .stack-layer summary span {
     font-size: clamp(9px, 2.4vw, 11px);
     letter-spacing: 0;
     padding: 3px;
     white-space: normal;
     text-align: center;
-    width: 100%;
+    width: calc(100% - 2 * var(--inset));
   }
-  .stack-intro, .stack-info { left: 45%; width: 54%; font-size: 14px; line-height: 1.5; }
+  .stack-intro, .stack-info { font-size: 14px; line-height: 1.5; }
   .stack-intro h1, .stack-info h2 { font-size: 8vw; }
   .stack-info li { font-size: 12px; gap: 6px; }
   .stack-info .label { font-size: 10px; letter-spacing: .08em; }
@@ -77,25 +88,22 @@
 /* Only the right side scrolls. The four layer targets never move. */
 .stack-panel {
   position: absolute;
-  inset: 20px 0 12px 34%;
+  inset: var(--top) 0 16px var(--column);
 }
 .stack-panel:not([hidden]) {
   display: flex;
   flex-direction: column;
   align-items: start;
-  gap: 16px;
+  gap: 20px;
 }
 .stack-stage:has(.stack-panel:not([hidden])) .stack-info { display: none; }
 .stack-back {
   border: 0;
-  padding: 6px 0;
+  padding: 0;
   background: transparent;
-  font: 500 14px var(--body);
+  font: 500 14px/16px var(--body);
   color: var(--ink-body);
   cursor: pointer;
 }
 .stack-back:hover { color: var(--accent); }
 .stack-frame { border: 0; width: 100%; flex: 1; min-height: 0; }
-@media (max-width: 720px) {
-  .stack-panel { left: 42%; }
-}
