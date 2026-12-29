@@ -1,0 +1,31 @@
+/* The stack supplies the surrounding navigation. */
+body > :is(header, footer, .skip), .part { display: none; }
+html, body { overscroll-behavior: contain; }
+main.wrap { padding: 0 10px 0 0; }
+main > section, main > .hero { padding-top: 0; }
+main:has(> :is(#demo, #install, #agent-docs):target) > :not(:target) { display: none; }
+.demo .demo-tabs { flex-wrap: wrap; overflow: visible; }
+.demo .demo-tabs button { padding: 10px 8px; letter-spacing: .08em; white-space: normal; }
+.demo .stage { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.demo .stage .window { width: 100%; min-width: 0; }
+.titlebar .address { padding: 3px 8px; }
+.agent-endpoints, .docs-intro .agent-endpoints { grid-template-columns: repeat(2, minmax(0,1fr)); }
+.hero { grid-template-columns: 1fr; }
+.hero h1 { margin-top: 0; }
+.endpoint-card, h1, h2, p, li, .head { overflow-wrap: anywhere; }
+@media (max-width: 680px) {
+  .demo .stage, .agent-endpoints, .docs-intro .agent-endpoints { grid-template-columns: minmax(0,1fr); }
+  .head { gap: 8px; }
+  .head h1, .head h2, .hero h1 { font-size: 24px; line-height: 1.1; }
+  .demo .player { padding: 2px; }
+  .stage .titlebar { padding: 4px; }
+  .stage .titlebar .lights { display: none; }
+  .endpoint-card { padding: 8px; }
+  .cmd pre { padding: 48px 10px 10px; }
+  .cmd .copy { right: 6px; top: 6px; }
+}
+.docs-grid-2 { grid-template-columns: minmax(0, 1fr); }
+.filter-input, .contract-box { min-width: 0; }
+.group-head { flex-wrap: wrap; }
+.group-pill, .group-head, .cmd-sig, .contract-box { overflow-wrap: anywhere; }
+.cmd-chips .chip { white-space: normal; overflow-wrap: anywhere; line-height: 1.35; }

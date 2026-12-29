@@ -2,6 +2,8 @@
   // Tabbed terminal recordings, each beside a screen recording of the Foundry
   // window from the same run. Switching a tab disposes the old player and
   // loads the new recording and video.
+  var embedded = window.frameElement?.classList.contains('stack-frame');
+  if (embedded && location.hash && location.hash !== '#demo') return;
   var tabs = [].slice.call(document.querySelectorAll('.demo-tabs [role="tab"]'));
   var el = document.getElementById('demo-player');
   if (!tabs.length || !el || !window.AsciinemaPlayer) return;
@@ -61,7 +63,7 @@
     var narrow = window.innerWidth < 760;
     var wideCast = Number(tab.dataset.cols || 64) > 80;
     return {
-      fit: (narrow || wideCast) ? 'width' : false,
+      fit: (embedded || narrow || wideCast) ? 'width' : false,
       terminalFontSize: wideCast ? '12px' : '14px',
       terminalFontFamily: '"IBM Plex Mono", ui-monospace, Menlo, monospace',
       theme: 'orthanc',
