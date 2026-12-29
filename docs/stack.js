@@ -35,6 +35,16 @@ function openPanel(route) {
     sheet.rel = 'stylesheet';
     sheet.href = '/panel.css';
     const reveal = () => {
+      // Size to the rendered document, not the viewport. This also handles
+      // changing demo tabs, expanding transcripts, and late font loads.
+      const content = doc.querySelector('main') || doc.body;
+      const fit = () => {
+        frame.style.height = Math.ceil(content.getBoundingClientRect().height) + 'px';
+      };
+      const observer = new frame.contentWindow.ResizeObserver(fit);
+      observer.observe(content);
+      frame.contentWindow.addEventListener('pagehide', () => observer.disconnect(), { once: true });
+      fit();
       frame.contentWindow.scrollTo(0, 0);
       frame.style.visibility = 'visible';
     };

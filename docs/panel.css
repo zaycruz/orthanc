@@ -12,7 +12,7 @@ main:has(> :is(#demo, #install, #agent-docs):target) > :not(:target) { display: 
 .hero h1 { margin-top: 0; }
 .endpoint-card, h1, h2, p, li, .head { overflow-wrap: anywhere; }
 .cmd pre { margin-right: 84px; padding-right: 10px; }
-@media (max-width: 680px) {
+@media (max-width: 600px) {
   .demo .stage, .agent-endpoints, .docs-intro .agent-endpoints { grid-template-columns: minmax(0,1fr); }
   .head h1, .head h2, .hero h1 { font-size: 24px; line-height: 1.1; }
   .demo .player { padding: 2px; }
@@ -29,6 +29,7 @@ main:has(> :is(#demo, #install, #agent-docs):target) > :not(:target) { display: 
 .cmd-chips .chip { white-space: normal; overflow-wrap: anywhere; line-height: 1.35; }
 
 /* All embedded sections use the frame's edges, including Titan. */
+main { display: flow-root; }
 main.wrap { padding: 0; }
 main > section, main > .demo, main > .changelog-page, main > .hero { padding-top: 0; }
 .head { align-items: start; flex-direction: column; gap: 8px; margin-bottom: 20px; }
@@ -54,6 +55,12 @@ body:has(.intro) { width: 100%; background: white; color: #41464c; }
 .intro .lead { font-size: 16px; margin: 0 0 16px; }
 .intro figure { background: #0a0a0a; color: #d2d2cf; min-width: 0; }
 #workflow { padding-top: 24px; }
+@media (max-width: 240px) {
+  .hero-install .tabs button { flex: 1; padding: 10px 2px; letter-spacing: .06em; }
+  .hero .specs dl > div { display: grid; gap: 2px; }
+  .hero .specs dd { text-align: left; }
+  .demo .demo-tabs button { font-size: 9px; }
+}
 @media (max-width: 420px) {
   .intro figure { padding: 10px; font-size: 13px; }
   .intro blockquote { margin: 12px 0; padding: 8px; }
