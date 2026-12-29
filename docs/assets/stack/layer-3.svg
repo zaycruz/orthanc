@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="360 0 680 374">
+  <path d="M520 244 C520 314 580 344 580 414 M580 244 C580 314 620 344 620 414 M640 244 C640 314 660 344 660 414 M700 244 C700 314 700 344 700 414 M760 244 C760 314 740 344 740 414 M820 244 C820 314 780 344 780 414 M880 244 C880 314 820 344 820 414" fill="none" stroke="#9AA0A6" stroke-dasharray="4 4" />
+  <path d="M520 618 C520 688 580 718 580 788 M580 618 C580 688 620 718 620 788 M640 618 C640 688 660 718 660 788 M700 618 C700 688 700 718 700 788 M760 618 C760 688 740 718 740 788 M820 618 C820 688 780 718 780 788 M880 618 C880 688 820 718 820 788" fill="none" stroke="#9AA0A6" stroke-dasharray="4 4" />
+  <path d="M520 992 C520 1062 580 1080 580 1150 M580 992 C580 1062 620 1080 620 1150 M640 992 C640 1062 660 1080 660 1150 M700 992 C700 1062 700 1080 700 1150 M760 992 C760 1062 740 1080 740 1150 M820 992 C820 1062 780 1080 780 1150 M880 992 C880 1062 820 1080 820 1150" fill="none" stroke="#9AA0A6" stroke-dasharray="4 4" />
+
+  <polygon points="400,230 1000,230 1000,244 400,244" fill="#FFFFFF" stroke="#111214" stroke-width="1.5" />
+  <polygon points="514,40 886,40 1000,230 400,230" fill="#FBFBFA" stroke="#111214" stroke-width="1.5" />
+  <rect x="455" y="78" width="160" height="100" fill="#FFFFFF" stroke="#111214" stroke-width="1.2" />
+  <path d="M455 92 H615" fill="#000000" stroke="#111214" />
+  <circle cx="463" cy="85" r="2" fill="#9AA0A6" />
+  <circle cx="470" cy="85" r="2" fill="#9AA0A6" />
+  <circle cx="477" cy="85" r="2" fill="#9AA0A6" />
+  <rect x="459" y="98" width="34" height="8" fill="#111214" />
+  <rect x="497" y="98" width="34" height="8" fill="none" stroke="#9AA0A6" />
+  <path d="M535 112 V174" fill="#000000" stroke="#9AA0A6" />
+  <rect x="461" y="116" width="60" height="4" fill="#E4E4E1" />
+  <rect x="461" y="125" width="48" height="4" fill="#E4E4E1" />
+  <rect x="461" y="134" width="66" height="4" fill="#E4E4E1" />
+  <rect x="461" y="143" width="40" height="4" fill="#E4E4E1" />
+  <rect x="461" y="152" width="56" height="4" fill="#E4E4E1" />
+  <rect x="541" y="116" width="60" height="4" fill="#E4E4E1" />
+  <rect x="541" y="125" width="44" height="4" fill="#E4E4E1" />
+  <rect x="541" y="134" width="52" height="4" fill="#E4E4E1" />
+  <rect x="541" y="143" width="66" height="4" fill="#E4E4E1" />
+  <rect x="541" y="152" width="30" height="4" fill="#E4E4E1" />
+  <rect x="628" y="56" width="150" height="104" fill="#FFFFFF" stroke="#111214" stroke-width="1.2" />
+  <path d="M628 70 H778" fill="#000000" stroke="#111214" />
+  <circle cx="636" cy="63" r="2" fill="#9AA0A6" />
+  <circle cx="643" cy="63" r="2" fill="#9AA0A6" />
+  <circle cx="650" cy="63" r="2" fill="#9AA0A6" />
+  <rect x="636" y="80" width="110" height="4" fill="#E4E4E1" />
+  <rect x="636" y="90" width="90" height="4" fill="#E4E4E1" />
+  <rect x="636" y="100" width="120" height="4" fill="#E4E4E1" />
+  <rect x="636" y="110" width="70" height="4" fill="#E4E4E1" />
+  <rect x="636" y="120" width="100" height="4" fill="#E4E4E1" />
+  <rect x="636" y="130" width="84" height="4" fill="#E4E4E1" />
+  <rect x="636" y="140" width="60" height="4" fill="#E4E4E1" />
+  <rect x="792" y="78" width="158" height="100" fill="#FFFFFF" stroke="#111214" stroke-width="1.2" />
+  <path d="M792 92 H950" fill="#000000" stroke="#111214" />
+  <circle cx="800" cy="85" r="2" fill="#9AA0A6" />
+  <circle cx="807" cy="85" r="2" fill="#9AA0A6" />
+  <circle cx="814" cy="85" r="2" fill="#9AA0A6" />
+  <rect x="806" y="100" width="44" height="18" fill="#FFFFFF" stroke="#111214" />
+  <rect x="890" y="100" width="44" height="18" fill="#FFFFFF" stroke="#111214" />
+  <rect x="848" y="140" width="44" height="18" fill="#111214" />
+  <path d="M828 118 V130 H870 V140 M912 118 V130 H870" fill="none" stroke="#111214" />
+  </svg>

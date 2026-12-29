@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="360 374 680 374">
+  <path d="M520 244 C520 314 580 344 580 414 M580 244 C580 314 620 344 620 414 M640 244 C640 314 660 344 660 414 M700 244 C700 314 700 344 700 414 M760 244 C760 314 740 344 740 414 M820 244 C820 314 780 344 780 414 M880 244 C880 314 820 344 820 414" fill="none" stroke="#9AA0A6" stroke-dasharray="4 4" />
+  <path d="M520 618 C520 688 580 718 580 788 M580 618 C580 688 620 718 620 788 M640 618 C640 688 660 718 660 788 M700 618 C700 688 700 718 700 788 M760 618 C760 688 740 718 740 788 M820 618 C820 688 780 718 780 788 M880 618 C880 688 820 718 820 788" fill="none" stroke="#9AA0A6" stroke-dasharray="4 4" />
+  <path d="M520 992 C520 1062 580 1080 580 1150 M580 992 C580 1062 620 1080 620 1150 M640 992 C640 1062 660 1080 660 1150 M700 992 C700 1062 700 1080 700 1150 M760 992 C760 1062 740 1080 740 1150 M820 992 C820 1062 780 1080 780 1150 M880 992 C880 1062 820 1080 820 1150" fill="none" stroke="#9AA0A6" stroke-dasharray="4 4" />
+
+  <polygon points="400,604 1000,604 1000,618 400,618" fill="#FFFFFF" stroke="#111214" stroke-width="1.5" />
+  <polygon points="514,414 886,414 1000,604 400,604" fill="#F1F4FD" stroke="#111214" stroke-width="1.5" />
+  <path d="M700.0 509.0 L583.1 452.0 M700.0 509.0 L816.9 452.0 M700.0 509.0 L501.0 518.5 M700.0 509.0 L899.0 518.5 M700.0 509.0 L569.3 577.4 M700.0 509.0 L830.7 577.4" fill="none" stroke="#1A3FCB" />
+  <ellipse cx="583.1" cy="452.0" rx="27" ry="12" fill="#FFFFFF" stroke="#1A3FCB" stroke-width="1.2" />
+  <ellipse cx="583.1" cy="452.0" rx="10" ry="4.5" fill="#AFC0F5" />
+  <ellipse cx="816.9" cy="452.0" rx="27" ry="12" fill="#FFFFFF" stroke="#1A3FCB" stroke-width="1.2" />
+  <ellipse cx="816.9" cy="452.0" rx="10" ry="4.5" fill="#AFC0F5" />
+  <ellipse cx="501.0" cy="518.5" rx="27" ry="12" fill="#FFFFFF" stroke="#1A3FCB" stroke-width="1.2" />
+  <ellipse cx="501.0" cy="518.5" rx="10" ry="4.5" fill="#AFC0F5" />
+  <ellipse cx="899.0" cy="518.5" rx="27" ry="12" fill="#FFFFFF" stroke="#1A3FCB" stroke-width="1.2" />
+  <ellipse cx="899.0" cy="518.5" rx="10" ry="4.5" fill="#AFC0F5" />
+  <ellipse cx="569.3" cy="577.4" rx="27" ry="12" fill="#FFFFFF" stroke="#1A3FCB" stroke-width="1.2" />
+  <ellipse cx="569.3" cy="577.4" rx="10" ry="4.5" fill="#AFC0F5" />
+  <ellipse cx="830.7" cy="577.4" rx="27" ry="12" fill="#FFFFFF" stroke="#1A3FCB" stroke-width="1.2" />
+  <ellipse cx="830.7" cy="577.4" rx="10" ry="4.5" fill="#AFC0F5" />
+  <ellipse cx="700.0" cy="509.0" rx="38" ry="17" fill="#1A3FCB" />
+  <text x="700.0" y="513.0" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" font-weight="600" letter-spacing="1.5" fill="#FFFFFF">PI</text>
+  </svg>
