@@ -1,39 +1,29 @@
-(() => {
-  const stage = document.querySelector('.stack-stage');
-  const layers = [...stage.querySelectorAll('details')];
-  const desktop = matchMedia('(min-width: 901px)');
-  let pinned = null;
-
-  function show(selected) {
-    for (const layer of layers) layer.open = layer === selected;
+// Keep existing links to the original CLI sections working.
+function routeCliSection() {
+  if (['#install', '#demo', '#agent-docs'].includes(location.hash)) {
+    location.replace('/cli/' + location.hash);
   }
+}
+window.addEventListener('hashchange', routeCliSection);
+routeCliSection();
 
-  stage.classList.add('enhanced');
-  for (const layer of layers) {
-    const summary = layer.querySelector('summary');
-    summary.addEventListener('pointermove', event => {
-      if (event.pointerType === 'mouse' && desktop.matches && !pinned && !layer.open) show(layer);
-    });
-    summary.addEventListener('click', event => {
-      event.preventDefault();
-      pinned = pinned === layer ? null : layer;
-      show(pinned);
-      if (pinned && !desktop.matches) layer.scrollIntoView({ block: 'nearest' });
-    });
+const layers = document.querySelectorAll('.stack-layer');
+for (const layer of layers) {
+  const summary = layer.querySelector('summary');
+  summary.addEventListener('pointermove', event => {
+    if (event.pointerType === 'mouse' && !layer.open) layer.open = true;
+  });
+  // A click after hover keeps the selected layer available for reading.
+  summary.addEventListener('click', event => {
+    if (event.pointerType === 'mouse' && layer.open) event.preventDefault();
+  });
+}
+
+document.addEventListener('keydown', event => {
+  if (event.key !== 'Escape') return;
+  const active = document.querySelector('.stack-layer[open]');
+  if (active) {
+    active.open = false;
+    active.querySelector('summary').focus({ preventScroll: true });
   }
-  stage.addEventListener('pointerleave', () => {
-    if (!stage.contains(document.activeElement)) show(pinned);
-  });
-  stage.addEventListener('keydown', event => {
-    if (event.key !== 'Escape') return;
-    stage.querySelector('details[open] summary')?.focus({ preventScroll: true });
-    pinned = null;
-    show(null);
-  });
-  document.addEventListener('pointerdown', event => {
-    if (!stage.contains(event.target)) {
-      pinned = null;
-      show(null);
-    }
-  });
-})();
+});

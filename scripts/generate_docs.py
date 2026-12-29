@@ -30,8 +30,8 @@ from pathlib import Path
 
 NAV_HTML = (
     '<nav class="nav" aria-label="Primary">'
-    '<a href="/#demo">Demo</a>'
-    '<a href="/#install">Install</a>'
+    '<a href="/cli/#demo">Demo</a>'
+    '<a href="/cli/#install">Install</a>'
     '<a href="/vs/">Compare</a>'
     '<a href="/docs/" aria-current="page">Docs</a>'
     '<a href="/changelog/">Changelog</a>'
@@ -751,6 +751,7 @@ def build_sitemap_xml(site_url: str) -> str:
     """Build valid XML sitemap for all human and agent-facing routes."""
     paths = [
         "/",
+        "/cli/",
         "/titan/",
         "/vs/",
         "/docs/",
